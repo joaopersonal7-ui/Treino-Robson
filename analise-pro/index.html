@@ -86,10 +86,6 @@ h1 .thin{color:var(--acc-soft);font-weight:700}
 .phase-def .pd.ecc{border-color:var(--steel)} .phase-def .pd.conc{border-color:var(--acc)}
 .phase-def .pt{font-weight:800;font-size:14.5px}
 .phase-def .pd.ecc .pt{color:var(--steel)} .phase-def .pd.conc .pt{color:var(--acc-soft)}
-.pattern-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pattern-opts button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px}
-.pattern-opts button[aria-pressed="true"]{background:var(--acc-deep);border-color:var(--acc);color:#fff}
 .view-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .view-tabs button{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
   border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;display:inline-flex;gap:8px;align-items:center}
@@ -98,6 +94,27 @@ h1 .thin{color:var(--acc-soft);font-weight:700}
 .context-note{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;
   padding:11px 13px;font-size:14px;line-height:1.55}
 .context-note b{color:var(--acc-soft)}
+/* resumo de contexto da série: por que foi boa, por que não foi, margem */
+.context-summary{margin-bottom:14px;border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.context-summary .verdict{font-size:19px;font-weight:800;line-height:1.3;margin:2px 0 4px}
+.context-summary .verdict-sub{color:var(--mut);font-size:13.5px;line-height:1.5;margin:0 0 12px}
+.context-summary .verdict-sub b{color:var(--ink)}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.summary-col{padding:2px 16px 2px 0;min-width:0}
+.summary-col+.summary-col{border-left:1px solid var(--line);padding-left:16px}
+.summary-col h3{margin:0 0 9px;font-size:15px;font-weight:800;line-height:1.3}
+.summary-col h3 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.summary-col.boa h3 i{background:var(--acc)}
+.summary-col.nao h3 i{background:var(--amber)}
+.summary-col.mais h3 i{background:var(--steel)}
+.summary-col ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.55}
+.summary-col li{margin-bottom:8px}
+.summary-col li:last-child{margin-bottom:0}
+.summary-col b{color:var(--ink)}
+@media (max-width:760px){.summary-grid{grid-template-columns:1fr}
+  .summary-col{padding:12px 0 0}
+  .summary-col:first-child{padding-top:0}
+  .summary-col+.summary-col{border-left:0;border-top:1px solid var(--line);padding-left:0}}
 .joint-card.sel{border-color:var(--acc);outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:-2px}
 .joint-card.dim,.rep-joints .rj.dim{opacity:.45}
 .rep-joints .rj.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel))}
@@ -161,14 +178,13 @@ h1 .thin{color:var(--acc-soft);font-weight:700}
 .pattern-choice{margin:14px 0 12px}
 .pattern-title{font-weight:800;font-size:15.5px;margin-bottom:9px}
 .pattern-title span{display:block;color:var(--mut);font-weight:600;font-size:13px;margin-top:2px}
-.pattern-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pattern-btn{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:13px;
-  padding:11px 12px;text-align:left;line-height:1.3}
-.pattern-btn b{display:block;font-size:15px}
-.pattern-btn small{display:block;color:var(--mut);font-size:12.5px;font-weight:600;margin-top:2px}
-.pattern-btn[aria-pressed="true"]{background:var(--acc-deep);border-color:var(--acc);color:#fff}
-.pattern-btn[aria-pressed="true"] small{color:#ffe3d3}
-.pattern-btn:focus-visible{outline:3px solid var(--acc-soft);outline-offset:2px}
+.pattern-text{width:100%;min-height:78px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--panel2);color:var(--ink);padding:12px 13px;font:inherit;font-size:15px;
+  line-height:1.45;resize:vertical}
+.pattern-text:focus-visible{outline:3px solid var(--acc-soft);outline-offset:2px;border-color:var(--acc)}
+.pattern-text::placeholder{color:var(--mut)}
+.pattern-examples{margin:9px 0 0;color:var(--mut);font-size:13px;line-height:1.55}
+.pattern-examples b{color:var(--acc-soft)}
 .pattern-note{margin:10px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:11px;
   padding:11px 13px;font-size:14px;line-height:1.55}
 .pattern-note b{color:var(--acc-soft)}
@@ -176,7 +192,7 @@ h1 .thin{color:var(--acc-soft);font-weight:700}
 .aluno-row label{font-weight:800;font-size:14px}
 .aluno-row input{flex:1 1 220px;min-height:46px;border-radius:11px;border:1.5px solid var(--line);
   background:var(--panel2);color:var(--ink);padding:10px 13px;font:inherit;font-size:14.5px}
-@media (max-width:760px){.pattern-grid{grid-template-columns:1fr 1fr}}
+
 .comp-alert{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--panel));
   border-radius:16px;padding:15px 17px;margin-bottom:14px;box-shadow:var(--shadow)}
 .comp-alert h2{font-size:17px;margin:0 0 8px}
@@ -551,23 +567,19 @@ body.splash-open{overscroll-behavior:none}
     <button class="sec-toggle mini" type="button" aria-expanded="false" aria-controls="uploadInfo" data-topic-toggle><span>Como funciona e orientação de velocidade</span><span class="chev" aria-hidden="true">+</span></button>
     <div id="uploadInfo" hidden>
     <p class="sub">Análise de execução de qualquer exercício: envie o vídeo da série, sua ou do aluno, e o app escaneia o movimento, conta as repetições e mede os ângulos de todas as articulações que trabalham juntas, além de velocidade, pausas e esforço, com o resultado pronto para compartilhar. Tudo no próprio aparelho, sem enviar o vídeo para servidor nenhum.</p>
-    <p class="sub">Envie o vídeo da série e aguarde a leitura quadro a quadro. Antes de enviar, escolha o padrão de movimento: inferiores, superiores, panturrilha, abdômen ou lombar, ou deixe no automático. Inferiores analisa quadril e joelho, com o tornozelo junto no agachamento e no leg press. Superiores engloba peito, costas, bíceps e tríceps, analisando ombro e cotovelo. Panturrilha analisa só o tornozelo. Abdômen analisa a curvatura do tronco. Lombar analisa o movimento do quadril. Não precisa de corpo inteiro: vale só o braço que trabalha, só as pernas, ou o corpo todo, filmado de lado com o celular parado. A análise roda no próprio aparelho: o vídeo não sai daqui.</p>
+    <p class="sub">Envie o vídeo da série e aguarde a leitura quadro a quadro. Antes de enviar, escreva qual é o padrão do exercício e o que avaliar, do seu jeito: o app interpreta o texto e trava a leitura nas articulações certas. Por exemplo, agachamento em geral avaliando inclinação do tronco, quanto o quadril tem de movimento e o joelho; stiff avaliando inclinação do tronco, quanto o quadril gira e se o joelho está estático; elevação pélvica somente o quadril, pelo ângulo entre o tronco e o fêmur; panturrilha só o tornozelo; abdômen na curvatura do tronco; lombar no quadril; superiores no ombro e no cotovelo. Se deixar em branco, ele detecta pelo vídeo. Não precisa de corpo inteiro: vale só o braço que trabalha, só as pernas, ou o corpo todo, filmado de lado ou em diagonal leve, com o celular parado. Em diagonal, o app usa o lado voltado para a câmera e corrige parte do achatamento do ângulo da perna e do tronco; se passar alguém no fundo, o rastreio fica travado na pessoa principal e ignora quem passa atrás. A análise roda no próprio aparelho: o vídeo não sai daqui.</p>
     <div class="speed-note" role="note">
       <span class="st">Orientação: analise em <span class="mono">0,5×</span> ou <span class="mono">0,25×</span></span>
       Para ter uma análise melhor, deixe o vídeo rodando em câmera lenta, <b>0,5× ou 0,25×</b>, assim dá para analisar o movimento com mais calma, rep por rep. Em velocidade normal (1×) o movimento passa rápido demais e pode ser que a análise não saia tão boa e correta. Depois de enviar o vídeo, ajuste nos botões de <b>Velocidade</b> logo abaixo dele.
     </div>
     </div>
     <div class="pattern-choice">
-      <div class="pattern-title" id="patternTitle">Padrão de movimento do vídeo
-        <span>Escolha antes de enviar. Se a leitura errar, toque no padrão certo depois: a análise refaz sem enviar o vídeo de novo.</span></div>
-      <div class="pattern-grid" id="patternGrid" role="group" aria-labelledby="patternTitle">
-        <button class="pattern-btn" type="button" data-movement-pattern="auto" aria-pressed="true"><b>Automático</b><small>detectar pelo vídeo</small></button>
-        <button class="pattern-btn" type="button" data-movement-pattern="inferiores" aria-pressed="false"><b>Inferiores</b><small>quadril e joelho</small></button>
-        <button class="pattern-btn" type="button" data-movement-pattern="superiores" aria-pressed="false"><b>Superiores</b><small>peito, costas, bíceps e tríceps: ombro e cotovelo</small></button>
-        <button class="pattern-btn" type="button" data-movement-pattern="panturrilha" aria-pressed="false"><b>Panturrilha</b><small>só o tornozelo</small></button>
-        <button class="pattern-btn" type="button" data-movement-pattern="abdomen" aria-pressed="false"><b>Abdômen</b><small>curvatura do tronco</small></button>
-        <button class="pattern-btn" type="button" data-movement-pattern="lombar" aria-pressed="false"><b>Lombar</b><small>movimento do quadril</small></button>
-      </div>
+      <div class="pattern-title"><label for="patternText">Qual é o padrão do exercício?</label>
+        <span>Escreva o exercício e o que avaliar. O app interpreta o texto, escolhe as articulações analisadas e refaz a análise se você mudar o texto depois, sem enviar o vídeo de novo. Em branco, ele detecta pelo vídeo.</span></div>
+      <textarea class="pattern-text" id="patternText" rows="3" autocomplete="off"
+        placeholder="Ex.: stiff, avaliar inclinação do tronco, quanto o quadril gira e se o joelho está estático"
+        aria-describedby="patternExamples patternNote"></textarea>
+      <p class="pattern-examples" id="patternExamples">Exemplos: <b>agachamento em geral, avaliar inclinação do tronco, quanto o quadril tem de movimento e o joelho</b> · <b>elevação pélvica, somente o quadril, ângulo do tronco em relação ao fêmur</b> · <b>panturrilha, só o tornozelo</b> · <b>abdômen, curvatura do tronco</b> · <b>lombar, movimento do quadril</b> · <b>supino, ombro e cotovelo</b></p>
       <p class="pattern-note" id="patternNote" role="status"></p>
       <div class="aluno-row">
         <label for="alunoNome">Aluno:</label>
@@ -614,7 +626,7 @@ body.splash-open{overscroll-behavior:none}
     <div class="guide-panel" role="tabpanel" id="panel-pernas" aria-labelledby="tab-pernas" hidden>
       <div class="guide-list">
         <article class="guide-item"><h3>Agachamentos em geral: livre, sumô, hack, Smith e máquinas (hack articulado)</h3><dl>
-          <dt>Articulações</dt><dd><b>Quadril, joelho e tornozelo, com foco maior em joelho e quadril</b></dd>
+          <dt>Articulações</dt><dd><b>Tronco, quadril e joelho</b>: inclinação do tronco, quanto o quadril tem de movimento e o joelho. Escreva isso no padrão do exercício; se citar o tornozelo, ele entra junto.</dd>
           <dt>Enquadramento</dt><dd>De <b>lado</b>, com o corpo inteiro ou a perna inteira no quadro, da cabeça ou do quadril até os pés, incluindo a barra ou o trenó.</dd>
           <dt>Manter visível</dt><dd><b>Quadril, joelho e tornozelo</b> da perna voltada para a câmera, com os pés inteiros no chão ou na plataforma.</dd>
           <dt>Cuidado</dt><dd>Não deixar o encosto, o rack ou a estrutura da máquina esconderem o quadril no fundo do movimento.</dd></dl></article>
@@ -639,9 +651,9 @@ body.splash-open{overscroll-behavior:none}
           <dt>Manter visível</dt><dd><b>Quadril, joelho e tornozelo da perna da frente</b> e o pé da frente inteiro no chão.</dd>
           <dt>Cuidado</dt><dd>A perna de trás não pode ficar na frente escondendo a da frente; se esconder, filme do outro lado.</dd></dl></article>
         <article class="guide-item"><h3>Stiff</h3><dl>
-          <dt>Articulações</dt><dd><b>Só o quadril</b></dd>
-          <dt>Enquadramento</dt><dd>De <b>lado</b>, corpo inteiro no quadro, da cabeça aos pés, com a barra descendo junto às pernas.</dd>
-          <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho</b>, além dos pés inteiros no chão. A análise é do quadril; o joelho aparece só como referência.</dd>
+          <dt>Articulações</dt><dd><b>Tronco, quadril e joelho estático</b>: inclinação do tronco, quanto o quadril gira e se o joelho está estático. A articulação analisada é o quadril; o joelho é medido para conferir se ficou parado.</dd>
+          <dt>Enquadramento</dt><dd>De <b>lado</b>, corpo inteiro no quadro, da cabeça aos pés, com a barra descendo junto às pernas. Escreva <b>stiff, avaliar inclinação do tronco, quanto o quadril gira e se o joelho está estático</b> no padrão do exercício.</dd>
+          <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho</b>, além dos pés inteiros no chão.</dd>
           <dt>Cuidado</dt><dd>As anilhas não podem esconder o quadril no ponto mais baixo; filme um pouco mais afastado se precisar.</dd></dl></article>
         <article class="guide-item"><h3>Levantamento terra</h3><dl>
           <dt>Articulações</dt><dd><b>Joelho e quadril</b></dd>
@@ -649,9 +661,9 @@ body.splash-open{overscroll-behavior:none}
           <dt>Manter visível</dt><dd><b>Ombro, quadril, joelho e tornozelo</b>, com os pés inteiros no chão. A análise é de joelho e quadril.</dd>
           <dt>Cuidado</dt><dd>As anilhas não podem esconder o joelho nem o quadril na saída do chão.</dd></dl></article>
         <article class="guide-item"><h3>Elevação pélvica</h3><dl>
-          <dt>Articulações</dt><dd><b>Só o quadril</b></dd>
-          <dt>Enquadramento</dt><dd>De <b>lado</b>, na altura do banco, pegando o tronco apoiado, o quadril e as pernas inteiras.</dd>
-          <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho</b>, com os pés inteiros no chão. A análise é do quadril.</dd>
+          <dt>Articulações</dt><dd><b>Somente o quadril</b>, pelo ângulo entre o <b>tronco</b> (ombro até o quadril) e o <b>fêmur</b> (quadril até o joelho). Joelho e tornozelo não entram na análise.</dd>
+          <dt>Enquadramento</dt><dd>De <b>lado</b>, na altura do banco, pegando o tronco apoiado, o quadril e as pernas inteiras. Escreva <b>elevação pélvica, somente o quadril, ângulo do tronco em relação ao fêmur</b> no padrão do exercício antes de enviar.</dd>
+          <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho do mesmo lado</b>, com os pés inteiros no chão: são os três pontos que formam o ângulo do quadril. No topo, perto de 180° é tronco alinhado com o fêmur; embaixo, quanto menor o ângulo, maior a flexão do quadril.</dd>
           <dt>Cuidado</dt><dd>A barra e as anilhas não podem esconder o quadril no topo do movimento.</dd></dl></article>
         <article class="guide-item"><h3>Cadeira extensora</h3><dl>
           <dt>Articulações</dt><dd><b>Só o joelho</b></dd>
@@ -665,7 +677,7 @@ body.splash-open{overscroll-behavior:none}
           <dt>Cuidado</dt><dd>Não cortar o pé quando o joelho dobra tudo; é no ponto de maior flexão do joelho que a leitura mais importa.</dd></dl></article>
         <article class="guide-item"><h3>Panturrilha: em pé, sentado ou no leg press</h3><dl>
           <dt>Articulações</dt><dd><b>Só o tornozelo</b></dd>
-          <dt>Enquadramento</dt><dd>Escolha <b>Panturrilha</b> no padrão de movimento antes de enviar. De <b>lado</b> e mais perto: pode enquadrar só as pernas e os pés, sem precisar do corpo inteiro. No leg press, o pé inteiro na plataforma; sentado, a perna e o pé sem a máquina esconder o calcanhar.</dd>
+          <dt>Enquadramento</dt><dd>Escreva <b>panturrilha, só o tornozelo</b> no padrão do exercício antes de enviar. De <b>lado</b> e mais perto: pode enquadrar só as pernas e os pés, sem precisar do corpo inteiro. No leg press, o pé inteiro na plataforma; sentado, a perna e o pé sem a máquina esconder o calcanhar.</dd>
           <dt>Manter visível</dt><dd><b>Joelho, tornozelo e a ponta do pé</b>, com o calcanhar subindo e descendo sem sair do quadro. A análise é do tornozelo.</dd>
           <dt>Cuidado</dt><dd>Não cortar o calcanhar nem em cima nem embaixo: a amplitude aqui é curta e qualquer corte atrapalha.</dd></dl></article>
         <article class="guide-item"><h3>Glúteo na polia</h3><dl>
@@ -680,12 +692,12 @@ body.splash-open{overscroll-behavior:none}
           <dt>Cuidado</dt><dd>Não cortar o pé quando a perna abre tudo; afaste o celular até sobrar espaço.</dd></dl></article>
         <article class="guide-item"><h3>Abdômen</h3><dl>
           <dt>Articulações</dt><dd><b>Curvatura do tronco</b> (ângulo ombro, quadril e joelho)</dd>
-          <dt>Enquadramento</dt><dd>Escolha <b>Abdômen</b> no padrão de movimento. De <b>lado</b>, com tronco, quadril e joelhos no quadro.</dd>
+          <dt>Enquadramento</dt><dd>Escreva <b>abdômen, curvatura do tronco</b> no padrão do exercício. De <b>lado</b>, com tronco, quadril e joelhos no quadro.</dd>
           <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho</b> o tempo todo: é a curvatura do tronco que conta as reps.</dd>
           <dt>Cuidado</dt><dd>Não cortar a cabeça nem o quadril no ponto de maior curvatura.</dd></dl></article>
         <article class="guide-item"><h3>Lombar: hiperextensão e superman</h3><dl>
           <dt>Articulações</dt><dd><b>Movimento do quadril</b></dd>
-          <dt>Enquadramento</dt><dd>Escolha <b>Lombar</b> no padrão de movimento. De <b>lado</b>, corpo inteiro ou tronco e pernas no quadro.</dd>
+          <dt>Enquadramento</dt><dd>Escreva <b>lombar, movimento do quadril</b> no padrão do exercício. De <b>lado</b>, corpo inteiro ou tronco e pernas no quadro.</dd>
           <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho</b>, da descida do tronco até alinhar com as pernas.</dd>
           <dt>Cuidado</dt><dd>O banco não pode esconder o quadril no ponto mais baixo.</dd></dl></article>
       </div>
@@ -785,19 +797,20 @@ body.splash-open{overscroll-behavior:none}
         <div>
           <h3>Para filmar (você ou o aluno)</h3>
           <ul>
-            <li>Filme <b>de lado</b>. <b>Não precisa de corpo inteiro</b>: basta a parte que trabalha aparecer, num exercício de um braço só (rosca direta, tríceps na polia, remada unilateral), só aquele braço no quadro já resolve; o resto do corpo pode ficar de fora.</li>
+            <li>Filme <b>de lado</b> de preferência; <b>diagonal leve também funciona</b>, o app estima o ângulo da câmera, analisa o lado voltado para ela e corrige parte do achatamento do ângulo da perna e do tronco. Quanto mais de frente, menos precisa fica a leitura. <b>Não precisa de corpo inteiro</b>: basta a parte que trabalha aparecer, num exercício de um braço só (rosca direta, tríceps na polia, remada unilateral), só aquele braço no quadro já resolve; o resto do corpo pode ficar de fora.</li>
             <li>O que precisa estar visível são as <b>articulações do exercício e os segmentos vizinhos</b>: na rosca e no tríceps, ombro, cotovelo e punho do braço que trabalha; na puxada e na remada, ombro e cotovelo (o quadril aparecendo ajuda a medir o ombro); no hack, no agachamento e no leg press, quadril, joelho e tornozelo. Se uma articulação sair do quadro no meio da rep, aquele trecho dela não é lido.</li>
             <li>Celular <b>parado</b> (apoiado ou tripé), sem zoom e sem acompanhar o movimento.</li>
-            <li><b>Boa luz</b>, sem contraluz e sem gente passando na frente.</li>
+            <li><b>Boa luz</b>, sem contraluz e sem gente passando <b>na frente</b> cobrindo a articulação. Gente passando <b>no fundo</b> não atrapalha mais: o rastreio fica travado na pessoa principal e ignora quem passa atrás.</li>
             <li><b>Uma série por vídeo</b>, do posicionamento até guardar a carga.</li>
           </ul>
         </div>
         <div>
           <h3>Como o app mede</h3>
           <ul>
-            <li>O app lê o movimento quadro a quadro <b>no próprio aparelho</b> e conta as repetições pelo fundo de cada rep (ponto de maior flexão) da articulação principal do exercício (joelho, quadril, cotovelo, ombro ou tornozelo), respeitando o <b>padrão de movimento escolhido</b> (inferiores, superiores, panturrilha, abdômen ou lombar; no automático, ele detecta sozinho) e o <b>lado com o ciclo mais limpo</b>, num exercício unilateral, é o braço ou a perna que trabalha, mesmo com o outro lado aparecendo parado. Movimento de posicionamento e ajuste, de amplitude bem menor, fica fora da conta, e rep que trava no meio e volta a descer conta como uma só. Se a contagem não bater, dá para descartar a rep errada ou marcar a que faltou nos cartões, e tudo recalcula.</li>
+            <li>O app lê o movimento quadro a quadro <b>no próprio aparelho</b> e conta as repetições pelo fundo de cada rep (ponto de maior flexão) da articulação principal do exercício (joelho, quadril, cotovelo, ombro ou tornozelo), respeitando o <b>padrão do exercício escrito por você</b> (o app interpreta o texto: agachamento com inclinação do tronco, quadril e joelho; stiff com inclinação do tronco, giro do quadril e joelho estático; elevação pélvica só no quadril, tronco em relação ao fêmur; panturrilha no tornozelo; abdômen na curvatura do tronco; lombar no quadril; superiores em ombro e cotovelo; em branco, ele detecta sozinho) e o <b>lado com o ciclo mais limpo</b>, num exercício unilateral, é o braço ou a perna que trabalha, mesmo com o outro lado aparecendo parado. Movimento de posicionamento e ajuste, de amplitude bem menor, fica fora da conta, e rep que trava no meio e volta a descer conta como uma só. Se a contagem não bater, dá para descartar a rep errada ou marcar a que faltou nos cartões, e tudo recalcula.</li>
             <li><b>Afundo e recuo: a análise é na perna da frente. Búlgaro: na perna que está no chão.</b> É ela que faz a força e recebe o foco do exercício; a outra perna é só apoio e equilíbrio. Quando o app reconhece a base afastada, ele força a contagem, os ângulos e a nota nessa perna (quadril, joelho e tornozelo dela, com foco maior em joelho e quadril) e mostra um aviso grande na tela confirmando isso. Nos outros unilaterais de perna, como o leg press unilateral, a análise é da <b>perna com mais movimento</b>. Para a leitura ficar boa, filme de lado com a perna analisada voltada para a câmera, sem a outra escondendo ela. Vale o mesmo raciocínio nos unilaterais de braço: remada, rosca, tríceps e elevação unilateral são analisados no braço que trabalha.</li>
             <li><b>As articulações analisadas são as da biblioteca de cada exercício</b>, medidas ao mesmo tempo, não só a principal. O app lê o padrão do movimento e aplica a regra daquele exercício: articulação que a biblioteca manda analisar entra na conta, e articulação fora da regra fica fora mesmo se balançar um pouco junto, para não poluir a leitura. A lista completa está logo abaixo, em <b>Biblioteca: articulações de cada exercício</b>.</li>
+            <li><b>Rastreio travado na pessoa principal:</b> o app lê todas as pessoas do quadro e segue só quem está fazendo a série, pela continuidade de posição e tamanho. Quem passa no fundo é ignorado; se alguém cruzar na frente cobrindo o corpo por um instante, aquele trecho é interpolado dos quadros bons, sem a marcação pular para a outra pessoa. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril, a análise vai para o lado voltado para a câmera e o achatamento do ângulo da perna e do tronco é corrigido em parte. Ponto que o detector cola na máquina ou em outra pessoa, esticando um segmento além do plausível, também é descartado e interpolado.</li>
             <li>Movimento pequeno também vale: tríceps na polia, panturrilha e outros exercícios de amplitude curta são analisados do mesmo jeito. O exercício é detectado automaticamente pelo vídeo: o app lê sozinho as articulações que se movem e você confirma o padrão no resultado.</li>
             <li><b>Ângulo</b> é o ângulo interno da articulação: <b>180° = articulação estendida</b> (joelho, quadril ou cotovelo). Quanto menor, maior a flexão dessa articulação: 31°, por exemplo, significa flexão de ~149°, flexão bem grande mesmo. No <b>ombro</b>, o ângulo é entre o tronco e o braço: perto de 0° com o braço ao lado do corpo, ~90° com o braço na horizontal e perto de 180° com o braço acima da cabeça, como no início da puxada alta.</li>
             <li><b>As fases são excêntrica e concêntrica, nomeadas pela articulação</b>: não existe fase de fechamento/abertura. No agachamento, a <b>excêntrica é a descida</b> (flexão de quadril e joelho, dorsiflexão do tornozelo) e a <b>concêntrica é a subida</b> (extensão de quadril e joelho). Na rosca, a <b>concêntrica é a subida da carga</b> (flexão do cotovelo) e a excêntrica é a descida controlada. O tempo parado é pausa (isométrica), medido à parte. A lista completa está em <b>Pesquisar exercícios [JF]</b>, acima.</li>
@@ -810,9 +823,9 @@ body.splash-open{overscroll-behavior:none}
       </div>
       <h3>Biblioteca: articulações de cada exercício</h3>
       <ul>
-        <li><b>Agachamentos em geral</b> (livre, sumô, hack, Smith, variações e máquinas como o hack articulado) e <b>leg press 45, 30, 90 e 180</b> (leg horizontal): <b>quadril, joelho e tornozelo</b>, com <b>foco maior em joelho e quadril</b>.</li>
+        <li><b>Agachamentos em geral</b> (livre, sumô, hack, Smith, variações e máquinas como o hack articulado): <b>tronco, quadril e joelho</b>, inclinação do tronco e quanto o quadril tem de movimento; tornozelo só se você citar no padrão escrito. <b>Leg press 45, 30, 90 e 180</b> (leg horizontal): <b>quadril, joelho e tornozelo</b>, com <b>foco maior em joelho e quadril</b>.</li>
         <li><b>Agachamento unilateral e leg press unilateral</b>: quadril, joelho e tornozelo da <b>perna com mais movimento</b>, com foco maior em joelho e quadril. <b>Búlgaro</b>: a <b>perna que está no chão</b>. <b>Afundo e recuo</b>: a <b>perna da frente</b>.</li>
-        <li><b>Stiff</b>: só o <b>quadril</b>. <b>Levantamento terra</b>: <b>joelho e quadril</b>. <b>Elevação pélvica</b>: só o <b>quadril</b>.</li>
+        <li><b>Stiff</b>: <b>tronco, quadril e joelho estático</b>, inclinação do tronco e quanto o quadril gira. <b>Levantamento terra</b>: <b>joelho e quadril</b>. <b>Elevação pélvica</b>: somente o <b>quadril</b>, pelo ângulo entre o tronco e o fêmur. <b>Bíceps e tríceps</b>: somente o <b>cotovelo</b>. <b>Peitorais e supinos</b>: <b>cotovelo e ombro</b>. <b>Crucifixos de peito ou costas</b>: somente o <b>ombro</b>. <b>Puxadas e remadas</b>: <b>cotovelo e ombro</b>. <b>Agachamento</b>: <b>tronco, quadril e joelho</b>.</li>
         <li><b>Cadeira extensora, cadeira flexora e mesa flexora</b>: só o <b>joelho</b>.</li>
         <li><b>Glúteo na polia</b>: <b>joelho e quadril</b>. <b>Abdução na polia ou em máquinas</b>: só o <b>quadril</b>.</li>
         <li><b>Supino reto e inclinado</b> (halteres, barra livre, Smith ou polia): <b>cotovelos e ombros</b>. <b>Crucifixos</b> (máquina, polia ou livre): só os <b>ombros</b>.</li>
@@ -849,6 +862,25 @@ body.splash-open{overscroll-behavior:none}
   <section class="comp-alert hidden" id="compAlert" role="alert" aria-label="Alerta de compensação">
     <h2>Alerta de compensação</h2>
     <ul id="compAlertList"></ul>
+  </section>
+  <section class="card context-summary hidden" id="contextSummaryCard" aria-label="Resumo de contexto da série">
+    <h2>Resumo de contexto da série</h2>
+    <p class="verdict" id="summaryVerdict"></p>
+    <p class="verdict-sub" id="summaryVerdictSub"></p>
+    <div class="summary-grid">
+      <div class="summary-col boa">
+        <h3><i aria-hidden="true"></i>Por que a série foi boa</h3>
+        <ul id="summaryBoa"></ul>
+      </div>
+      <div class="summary-col nao">
+        <h3><i aria-hidden="true"></i>Por que não foi tão boa</h3>
+        <ul id="summaryNao"></ul>
+      </div>
+      <div class="summary-col mais">
+        <h3><i aria-hidden="true"></i>Daria para ir mais?</h3>
+        <ul id="summaryMais"></ul>
+      </div>
+    </div>
   </section>
   <section class="card" id="viewCard" aria-label="Escolher o que analisar" style="margin-bottom:14px">
     <h2>O que você quer analisar?</h2>
@@ -895,7 +927,7 @@ body.splash-open{overscroll-behavior:none}
       </select>
       <button class="btn-ghost" id="correctToggleBtn" type="button" aria-pressed="false" style="margin-left:0">Marcar ponto no vídeo</button>
       <button class="btn-ghost hidden" id="correctUndoBtn" type="button" style="margin-left:0">Desfazer correção</button>
-      <span class="hint">Detecção errou o ponto? Pause o vídeo no quadro errado, toque em <b>Marcar ponto no vídeo</b> e toque no lugar certo da articulação sobre o vídeo. A análise recalcula na hora com o ponto corrigido.</span>
+      <span class="hint">Detecção errou o ponto? Pause o vídeo no quadro errado, toque em <b>Marcar ponto no vídeo</b>, arraste o marcador até o lugar certo da articulação e solte. A análise recalcula na hora com o ponto corrigido.</span>
     </div>
     <p class="status hidden" id="toolsStatus" role="status"></p>
   </section>
@@ -1049,8 +1081,8 @@ body.splash-open{overscroll-behavior:none}
             <div class="hint">Arraste para estimar quantas reps ainda sairiam se a série parasse ali.</div>
           </div>
           <div>
-            <label for="failLoss">Limiar de falha: perda de <span class="mono" id="failLossV">55%</span> da velocidade</label>
-            <input type="range" id="failLoss" min="45" max="65" step="5" value="55">
+            <label for="failLoss">Limiar de falha: perda de <span class="mono" id="failLossV">70%</span> da velocidade</label>
+            <input type="range" id="failLoss" min="45" max="85" step="5" value="70">
             <div class="hint">Premissa do cálculo: a falha chega quando a fase concêntrica perde essa fração da velocidade da rep mais rápida.</div>
           </div>
         </div>
@@ -1200,8 +1232,8 @@ var LIB217=[
 [87, "Glúteo Coice Estendido [JF]", "gluteos", "Glúteos, abdutores e adutores", "joelho e quadril", "a volta da perna em direção ao corpo, flexionando o quadril com controle.", "o empurrão da perna para trás e para cima, estendendo o quadril e apertando o glúteo.", "terra", ""],
 [88, "Gluteo Coice na polia [JF]", "gluteos", "Glúteos, abdutores e adutores", "joelho e quadril", "a volta da perna em direção ao corpo, flexionando o quadril com controle.", "o empurrão da perna para trás e para cima, estendendo o quadril e apertando o glúteo.", "terra", ""],
 [89, "Glúteo Cross com Branco [JF]", "gluteos", "Glúteos, abdutores e adutores", "joelho e quadril", "a volta da perna em direção ao corpo, flexionando o quadril com controle.", "o empurrão da perna para trás e para cima, estendendo o quadril e apertando o glúteo.", "terra", ""],
-[81, "Agachamento Sumô [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
-[90, "Agachamento Sumô Cavalo [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
+[81, "Agachamento Sumô [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
+[90, "Agachamento Sumô Cavalo [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
 [91, "Cadeira Extensora alternada [JF]", "pernas", "Pernas", "joelho", "a descida da almofada flexionando o joelho com controle.", "a extensão do joelho empurrando a almofada até quase esticar a perna.", "extensora", ""],
 [92, "Cadeira Flexora [JF]", "pernas", "Pernas", "joelho", "a volta da almofada estendendo o joelho com controle.", "a flexão do joelho puxando o calcanhar em direção ao glúteo.", "flexora", ""],
 [93, "Flexão Nórdica com Elástico [JF]", "pernas", "Pernas", "joelho", "a descida do corpo em direção ao chão segurando com o posterior da coxa, sem dobrar o quadril.", "a volta do corpo puxando com o posterior da coxa até ficar ereto de joelhos.", "flexora", ""],
@@ -1212,7 +1244,7 @@ var LIB217=[
 [98, "Stiff Unilateral com Apoio no Banco [JF]", "pernas", "Pernas", "quadril", "a descida do tronco empurrando o quadril para trás, alongando o posterior da coxa.", "a subida do tronco estendendo o quadril até ficar em pé, apertando o glúteo.", "stiff", ""],
 [102, "Afundo [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna da frente, foco maior em joelho e quadril", "a descida do corpo flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna da frente, estendendo joelho e quadril.", "agachar", ""],
 [103, "Afundo entre steps [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna da frente, foco maior em joelho e quadril", "a descida do corpo flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna da frente, estendendo joelho e quadril.", "agachar", ""],
-[104, "Agachamento Halter [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
+[104, "Agachamento Halter [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
 [105, "Dorsiflexão de tornozelo com caneleira [JF]", "pernas", "Pernas", "tornozelo", "a descida da ponta do pé em direção ao chão, alongando a frente da canela.", "a puxada da ponta do pé em direção à canela, flexionando o tornozelo.", "tibial", ""],
 [106, "Flexora Unilateral na Polia Baixa [JF]", "pernas", "Pernas", "joelho", "a volta da almofada estendendo o joelho com controle.", "a flexão do joelho puxando o calcanhar em direção ao glúteo.", "flexora", ""],
 [107, "Leg Press 180 Unilateral [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna com mais movimento, foco maior em joelho e quadril", "a descida da plataforma com uma perna só, flexionando joelho e quadril.", "o empurrão da plataforma com essa perna até quase estender joelho e quadril.", "agachar", ""],
@@ -1220,11 +1252,11 @@ var LIB217=[
 [109, "Levantamento Terra Sumô [JF]", "pernas", "Pernas", "joelho e quadril", "a descida da barra em direção ao chão, flexionando quadril e joelho com as costas firmes.", "a subida da barra estendendo quadril e joelho até ficar em pé.", "terra", ""],
 [110, "Recuo [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna da frente, foco maior em joelho e quadril", "a descida do corpo flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna da frente, estendendo joelho e quadril.", "agachar", ""],
 [111, "Recuo sobre Step [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna da frente, foco maior em joelho e quadril", "a descida do corpo flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna da frente, estendendo joelho e quadril.", "agachar", ""],
-[182, "Agachamento Búlgaro com Halter [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna que está no chão, foco maior em joelho e quadril", "a descida do corpo com o pé de trás apoiado, flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna que está no chão, estendendo joelho e quadril.", "agachar", ""],
-[183, "Agachamento Hack [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
-[184, "Agachamento Hack Invertido [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
-[185, "Agachamento Smith [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
-[186, "Agachamento Taça [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
+[182, "Agachamento Búlgaro com Halter [JF]", "pernas", "Pernas", "tronco, quadril e joelho da perna que está no chão", "a descida do corpo com o pé de trás apoiado, flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna que está no chão, estendendo joelho e quadril.", "agachar", ""],
+[183, "Agachamento Hack [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
+[184, "Agachamento Hack Invertido [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
+[185, "Agachamento Smith [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
+[186, "Agachamento Taça [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
 [187, "Avanço com Halteres [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna da frente, foco maior em joelho e quadril", "a descida do corpo flexionando a perna da frente até o fundo.", "a subida empurrando o chão com a perna da frente, estendendo joelho e quadril.", "agachar", ""],
 [188, "Cadeira Extensora [JF]", "pernas", "Pernas", "joelho", "a descida da almofada flexionando o joelho com controle.", "a extensão do joelho empurrando a almofada até quase esticar a perna.", "extensora", ""],
 [189, "Cadeira Flexora [JF]", "pernas", "Pernas", "joelho", "a volta da almofada estendendo o joelho com controle.", "a flexão do joelho puxando o calcanhar em direção ao glúteo.", "flexora", "duplicado na lista original, mesmo nome do item 92"],
@@ -1232,7 +1264,7 @@ var LIB217=[
 [191, "Leg Press 180 [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida da plataforma em direção ao corpo, flexionando joelho e quadril.", "o empurrão da plataforma para longe até quase estender joelho e quadril.", "agachar", ""],
 [192, "Leg Press Horizontal [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida da plataforma em direção ao corpo, flexionando joelho e quadril.", "o empurrão da plataforma para longe até quase estender joelho e quadril.", "agachar", ""],
 [193, "Leg Press Unilateral [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo da perna com mais movimento, foco maior em joelho e quadril", "a descida da plataforma com uma perna só, flexionando joelho e quadril.", "o empurrão da plataforma com essa perna até quase estender joelho e quadril.", "agachar", ""],
-[197, "Agachamento Livre [JF]", "pernas", "Pernas", "quadril, joelho e tornozelo, foco maior em joelho e quadril", "a descida flexionando quadril, joelho e tornozelo até o fundo.", "a subida estendendo quadril, joelho e tornozelo até ficar em pé.", "agachar", ""],
+[197, "Agachamento Livre [JF]", "pernas", "Pernas", "tronco, quadril e joelho", "a descida inclinando o tronco e flexionando quadril e joelho até o fundo.", "a subida estendendo quadril e joelho e voltando o tronco até ficar em pé.", "agachar", ""],
 [198, "Levantamento Terra [JF]", "pernas", "Pernas", "joelho e quadril", "a descida da barra em direção ao chão, flexionando quadril e joelho com as costas firmes.", "a subida da barra estendendo quadril e joelho até ficar em pé.", "terra", ""],
 [199, "Levantamento Terra Hexagonal [JF]", "pernas", "Pernas", "joelho e quadril", "a descida da barra em direção ao chão, flexionando quadril e joelho com as costas firmes.", "a subida da barra estendendo quadril e joelho até ficar em pé.", "terra", ""],
 [200, "Stiff [JF]", "pernas", "Pernas", "quadril", "a descida do tronco empurrando o quadril para trás, alongando o posterior da coxa.", "a subida do tronco estendendo o quadril até ficar em pé, apertando o glúteo.", "stiff", ""],
@@ -1382,7 +1414,7 @@ var LIB217=[
 ];
 /* Biblioteca dos 217 exercícios [JF] do Prime Coaching: busca,
    filtro por grupo muscular, escolha do exercício antes de analisar
-   e botão para analisar no padrão certo (excêntrica/concêntrica dele).
+   e botão para usar o exercício: ele escreve o nome e as articulações no campo do padrão.
    Cada item: [número na lista original, nome, grupo, grupo por extenso,
    articulações analisadas, excêntrica, concêntrica, padrão, duplicado] */
 (function(){
@@ -1391,6 +1423,7 @@ var LIB217=[
   if(!list)return;
   var group="todos";
   function angleNote(joints,name,opt){
+    if(/Elevação Pélvica/i.test(name))return "somente o quadril: ângulo entre o tronco (ombro-quadril) e o fêmur (quadril-joelho), perto de 180° no topo com tronco e coxa alinhados, menor embaixo com o quadril flexionado";
     if(opt==="abducao")return "quadril em abdução/adução: o ângulo varia entre a perna junto ao corpo e a perna afastada para o lado, não é flexão do quadril";
     if(/Rotação externa/.test(name))return "ombro em rotação: o ângulo tronco-braço não mede a rotação, confira o giro do antebraço no vídeo";
     if(/Crucifixo inverso/i.test(name))return "ombro em abdução horizontal/rotação: compare a posição dos braços à frente e atrás, não só o ângulo tronco-braço";
@@ -1423,16 +1456,15 @@ var LIB217=[
         '<dt class="conc">Concêntrica</dt><dd>'+e[6]+'</dd>'+
         '<dt>Ângulo</dt><dd>'+angleNote(e[4],e[1],e[7])+'</dd></dl>'+
         (e[8]?'<p class="sub" style="margin:8px 0 0">Duplicado na lista original: '+e[8].replace(/^duplicado na lista original, /,"")+'.</p>':"")+
-        '<button class="lib-use" type="button" data-lib-use="'+i+'">Analisar neste padrão</button></article>';
+        '<button class="lib-use" type="button" data-lib-use="'+i+'">Usar este exercício</button></article>';
     }).join("");
     count.textContent=shown===217?"217 exercícios [JF], agrupados por grupo muscular.":
       shown+" exercício(s) encontrado(s) de 217.";
   }
-  /* o padrão de movimento é escolhido nos botões acima do vídeo
-     (inferiores, superiores, panturrilha, abdômen, lombar ou
-     automático). Escolher um exercício específico continua possível
-     aqui, pela pesquisa, no botão "Analisar neste padrão": ele já
-     marca o padrão de movimento correspondente. */
+  /* não há categorias nem opções de padrão: o padrão é escrito em
+     texto acima do vídeo e interpretado pelo app. Escolher um
+     exercício aqui só escreve o nome e as articulações dele nesse
+     campo, e a interpretação faz o resto. */
   document.querySelectorAll("[data-lib-group]").forEach(function(b){
     b.addEventListener("click",function(){
       group=b.dataset.libGroup;
@@ -2022,6 +2054,306 @@ function legFocusFactor(joint,chain,info){
   var side=chain[1]%2===1?"L":"R";
   return side===info.frontSide?1.8:0.4;
 }
+/* ===== rastreio travado na pessoa principal =====
+   O detector lê TODAS as pessoas do quadro (multipose) e aqui cada
+   pessoa vira uma trilha ao longo do vídeo, ligada quadro a quadro
+   pela continuidade de posição, tamanho e pontos do corpo. A trilha
+   principal é a que fica mais tempo no vídeo, maior e mais central:
+   quem passa no fundo vira outra trilha e é ignorado, em vez de
+   roubar a marcação no meio da série, que era o bug com gente atrás.
+   Se a pessoa principal some por um trecho (alguém cruzou na frente
+   dela), o quadro fica sem leitura e o ângulo é interpolado entre os
+   trechos bons, nunca pulando para a outra pessoa. Como a análise lê
+   o vídeo inteiro antes de medir, a escolha usa o vídeo todo, não só
+   o primeiro quadro. */
+function poseSignature(kp,aspect){
+  if(!kp||!kp.length)return null;
+  aspect=aspect||1;
+  var torso=[5,6,11,12],pts=[],i,p;
+  for(i=0;i<torso.length;i++){p=kp[torso[i]];
+    if(p&&p.s>0.25&&isFinite(p.x)&&isFinite(p.y))pts.push(p)}
+  var cx=0,cy=0,conf=0,scale=0;
+  if(pts.length>=3){
+    pts.forEach(function(q){cx+=q.x;cy+=q.y;conf+=q.s});
+    cx=cx/pts.length*aspect;cy/=pts.length;conf/=pts.length;
+    if(pts.length===4){
+      var msx=(kp[5].x+kp[6].x)/2*aspect,msy=(kp[5].y+kp[6].y)/2;
+      var mhx=(kp[11].x+kp[12].x)/2*aspect,mhy=(kp[11].y+kp[12].y)/2;
+      scale=Math.hypot(msx-mhx,msy-mhy);
+    }
+  }else{
+    /* vídeo parcial (só o braço, só as pernas): centro e tamanho
+       saem dos pontos visíveis */
+    pts=[];
+    for(i=0;i<kp.length;i++){p=kp[i];
+      if(p&&p.s>0.3&&isFinite(p.x)&&isFinite(p.y))pts.push(p)}
+    if(pts.length<4)return null;
+    var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+    pts.forEach(function(q){
+      cx+=q.x*aspect;cy+=q.y;conf+=q.s;
+      minX=Math.min(minX,q.x*aspect);maxX=Math.max(maxX,q.x*aspect);
+      minY=Math.min(minY,q.y);maxY=Math.max(maxY,q.y)});
+    cx/=pts.length;cy/=pts.length;conf/=pts.length;
+    scale=Math.hypot(maxX-minX,maxY-minY)/2;
+  }
+  if(!(scale>0.04))return null;
+  return{cx:cx,cy:cy,scale:scale,conf:conf};
+}
+function keypointDist(a,b,aspect){
+  var s=0,n=0,i;
+  for(i=5;i<=16;i++){
+    var p=a[i],q=b[i];
+    if(p&&q&&p.s>0.3&&q.s>0.3){
+      s+=Math.hypot((p.x-q.x)*aspect,p.y-q.y);n++}
+  }
+  return n>=3?s/n:null;
+}
+function trackSubject(rawFrames,aspect){
+  aspect=aspect||1;
+  var tracks=[],otherFrames=0,maxPeople=0;
+  (rawFrames||[]).forEach(function(fr,fi){
+    var poses=(fr.poses||[]).map(function(kp){
+        return{kp:kp,sig:poseSignature(kp,aspect)}})
+      .filter(function(o){return !!o.sig});
+    /* multipose às vezes devolve a mesma pessoa duas vezes */
+    poses.sort(function(a,b){return b.sig.conf-a.sig.conf});
+    var kept=[];
+    poses.forEach(function(o){
+      var dup=kept.some(function(k){
+        return Math.hypot(o.sig.cx-k.sig.cx,o.sig.cy-k.sig.cy)<
+          0.25*Math.max(o.sig.scale,k.sig.scale)});
+      if(!dup)kept.push(o);
+    });
+    poses=kept;
+    if(poses.length>maxPeople)maxPeople=poses.length;
+    if(poses.length>1)otherFrames++;
+    var pairs=[];
+    poses.forEach(function(o,pi){
+      tracks.forEach(function(tr,ti){
+        var last=tr.items[tr.items.length-1];
+        var dt=fr.t-last.t;
+        if(dt<=0||dt>0.9)return;
+        /* posição prevista pela velocidade recente do tronco: quem
+           está no meio da rep continua de onde estava, não salta
+           para quem está passando atrás */
+        var vx=0,vy=0;
+        if(tr.items.length>=2){
+          var prev=tr.items[tr.items.length-2],dtp=last.t-prev.t;
+          if(dtp>0.02){
+            vx=(last.sig.cx-prev.sig.cx)/dtp;
+            vy=(last.sig.cy-prev.sig.cy)/dtp;
+            var sp=Math.hypot(vx,vy),cap=1.6*last.sig.scale;
+            if(sp>cap){vx*=cap/sp;vy*=cap/sp}
+          }
+        }
+        var d=Math.hypot(o.sig.cx-(last.sig.cx+vx*dt),
+                         o.sig.cy-(last.sig.cy+vy*dt));
+        var scaleRef=Math.max(o.sig.scale,last.sig.scale);
+        var scaleRatio=Math.abs(Math.log(o.sig.scale/last.sig.scale));
+        var kd=keypointDist(o.kp,last.kp,aspect);
+        var cost=d/scaleRef+0.7*scaleRatio+
+          (kd!=null?0.8*kd/scaleRef:0);
+        if(d/scaleRef<0.55+1.1*dt&&scaleRatio<0.65)
+          pairs.push({cost:cost,pi:pi,ti:ti});
+      });
+    });
+    pairs.sort(function(a,b){return a.cost-b.cost});
+    var usedPose={},usedTrack={};
+    pairs.forEach(function(pr){
+      if(usedPose[pr.pi]||usedTrack[pr.ti])return;
+      usedPose[pr.pi]=true;usedTrack[pr.ti]=true;
+      var o=poses[pr.pi];
+      tracks[pr.ti].items.push({fi:fi,t:fr.t,kp:o.kp,sig:o.sig});
+    });
+    poses.forEach(function(o,pi){
+      if(!usedPose[pi])
+        tracks.push({items:[{fi:fi,t:fr.t,kp:o.kp,sig:o.sig}]});
+    });
+  });
+  var n=(rawFrames||[]).length;
+  function emptyOut(){
+    return{frames:(rawFrames||[]).map(function(fr){
+        return{t:fr.t,kp:null}}),
+      info:{maxPeople:maxPeople,otherPct:0,gapPct:100,coverage:0}};
+  }
+  if(!tracks.length||!n)return emptyOut();
+  tracks.forEach(function(tr){
+    var scales=tr.items.map(function(it){return it.sig.scale});
+    var confs=tr.items.map(function(it){return it.sig.conf});
+    var cxs=tr.items.map(function(it){return it.sig.cx});
+    var cys=tr.items.map(function(it){return it.sig.cy});
+    tr.coverage=tr.items.length/n;
+    tr.medScale=median(scales);
+    var centerDist=Math.hypot(median(cxs)-0.5*aspect,median(cys)-0.5);
+    tr.score=Math.pow(tr.coverage,1.5)*(0.35+tr.medScale)*
+      (0.5+0.5*median(confs))/(1+1.6*centerDist);
+  });
+  tracks.sort(function(a,b){return b.score-a.score});
+  var main=tracks[0],assigned={};
+  main.items.forEach(function(it){assigned[it.fi]=it});
+  /* junta pedaços da mesma pessoa que se partiram numa oclusão:
+     trilha que não se sobrepõe à principal e reaparece perto de onde
+     ela sumiu, com tamanho parecido. Quem só cruzou o fundo não
+     entra, porque durante a travessia ele se sobrepõe à principal.
+     Oclusão longa também volta: quem faz a série reaparece no mesmo
+     lugar e com o mesmo tamanho, então um pedaço longo parado ali
+     é a mesma pessoa, mesmo depois de alguns segundos escondida.
+     Repete a passada porque um pedaço juntado pode encostar no
+     próximo */
+  var mergedTrack={};
+  for(var pass=0;pass<tracks.length;pass++){
+    var juntou=false;
+    for(var ti=1;ti<tracks.length;ti++){
+      if(mergedTrack[ti])continue;
+      var tr=tracks[ti];
+      var overlap=tr.items.filter(function(it){
+        return assigned[it.fi]}).length;
+      if(overlap>0.1*tr.items.length)continue;
+      var keys=Object.keys(assigned).map(Number)
+        .sort(function(a,b){return a-b});
+      var first=tr.items[0],lastIt=tr.items[tr.items.length-1];
+      var near=null;
+      keys.forEach(function(fi){
+        var it=assigned[fi];
+        var cand=Math.abs(it.t-first.t)<Math.abs(it.t-lastIt.t)?
+          first:lastIt;
+        var gap=Math.abs(it.t-cand.t);
+        if(gap<=4&&(!near||gap<near.gap))
+          near={gap:gap,it:it,cand:cand};
+      });
+      if(!near)continue;
+      var scaleRef=Math.max(near.it.sig.scale,near.cand.sig.scale);
+      var dist=Math.hypot(near.it.sig.cx-near.cand.sig.cx,
+                          near.it.sig.cy-near.cand.sig.cy);
+      var sr=Math.abs(Math.log(near.cand.sig.scale/near.it.sig.scale));
+      var curto=near.gap<=1.5&&dist<(0.6+0.8*near.gap)*scaleRef&&sr<0.5;
+      var longo=near.gap>1.5&&tr.items.length>=8&&
+        dist<0.5*scaleRef&&sr<0.3;
+      if(curto||longo){
+        mergedTrack[ti]=true;juntou=true;
+        tr.items.forEach(function(it){
+          if(!assigned[it.fi])assigned[it.fi]=it});
+      }
+    }
+    if(!juntou)break;
+  }
+  var frames=(rawFrames||[]).map(function(fr,fi){
+    return{t:fr.t,kp:assigned[fi]?assigned[fi].kp:null}});
+  var withKp=frames.filter(function(fr){return fr.kp}).length;
+  return{frames:frames,info:{
+    maxPeople:maxPeople,
+    otherPct:n?otherFrames/n*100:0,
+    gapPct:n?(n-withKp)/n*100:0,
+    coverage:n?withKp/n*100:0}};
+}
+/* ===== câmera em diagonal: estimativa e correção do achatamento =====
+   De lado puro, a largura dos ombros no quadro é só a profundidade do
+   tronco; em diagonal, ela abre conforme o ângulo da câmera. Dessa
+   abertura (largura dos ombros e do quadril contra o comprimento do
+   tronco) sai uma estimativa do ângulo da câmera. Em diagonal, o
+   movimento da perna e do tronco, que acontece no plano sagital,
+   aparece achatado na horizontal por cos(ângulo): esticar o x dos
+   pontos de volta, em parte, desfaz esse achatamento e o ângulo da
+   articulação volta a ficar perto do real. A correção é parcial e
+   limitada de propósito, porque a estimativa varia com o corpo e a
+   roupa; de lado puro continua sendo a leitura mais precisa. Braço
+   fica fora da correção: elevação lateral e crucifixo se movem no
+   plano frontal e esticar o x distorceria esses exercícios. */
+function diagonalCorrectX(x,cx,factor){return cx+(x-cx)*factor}
+function estimateView(frames,aspect){
+  aspect=aspect||1;
+  var rS=[],rH=[],cxs=[],withKp=0;
+  var confSum={L:0,R:0},confN={L:0,R:0},lens={L:[],R:[]};
+  var sideIdx={L:[5,7,9,11,13,15],R:[6,8,10,12,14,16]};
+  var sideBones={L:[[5,7],[7,9],[11,13],[13,15]],
+                 R:[[6,8],[8,10],[12,14],[14,16]]};
+  (frames||[]).forEach(function(fr){
+    if(!fr.kp)return;
+    withKp++;
+    var kp=fr.kp;
+    ["L","R"].forEach(function(sd){
+      sideIdx[sd].forEach(function(i){
+        if(kp[i]){confSum[sd]+=kp[i].s||0;confN[sd]++}});
+      sideBones[sd].forEach(function(b){
+        var p=kp[b[0]],q=kp[b[1]];
+        if(p&&q&&p.s>0.3&&q.s>0.3)
+          lens[sd].push(Math.hypot((p.x-q.x)*aspect,p.y-q.y))});
+    });
+    var sL=kp[5],sR=kp[6],hL=kp[11],hR=kp[12];
+    if(sL&&sR&&hL&&hR&&sL.s>0.3&&sR.s>0.3&&hL.s>0.3&&hR.s>0.3){
+      var msx=(sL.x+sR.x)/2*aspect,msy=(sL.y+sR.y)/2;
+      var mhx=(hL.x+hR.x)/2*aspect,mhy=(hL.y+hR.y)/2;
+      var torso=Math.hypot(msx-mhx,msy-mhy);
+      if(torso>0.08){
+        rS.push(Math.abs(sL.x-sR.x)*aspect/torso);
+        rH.push(Math.abs(hL.x-hR.x)*aspect/torso);
+        cxs.push((hL.x+hR.x)/2);
+      }
+    }
+  });
+  /* lado voltado para a câmera: segmentos maiores e pontos mais
+     confiáveis. Em diagonal é esse lado que recebe a análise */
+  var nearSide=null;
+  if(lens.L.length>=6&&lens.R.length>=6){
+    var scoreL=median(lens.L)*(0.7+0.3*(confN.L?confSum.L/confN.L:0));
+    var scoreR=median(lens.R)*(0.7+0.3*(confN.R?confSum.R/confN.R:0));
+    if(Math.max(scoreL,scoreR)>1.04*Math.min(scoreL,scoreR))
+      nearSide=scoreL>scoreR?"L":"R";
+  }
+  if(rS.length<Math.max(8,withKp*0.25))
+    return{kind:"desconhecido",angle:0,factor:1,nearSide:nearSide,
+      cx:0.5,samples:rS.length};
+  /* percentil abaixo da mediana: no fundo da rep o tronco inclina e
+     a razão abre sem a câmera ter mudado de lugar */
+  var r=percentile(rS,0.4),rh=percentile(rH,0.4);
+  function sin2(v,lat,front){
+    return Math.max(0,Math.min(1,(v*v-lat*lat)/(front*front-lat*lat)));
+  }
+  var s2=0.65*sin2(r,0.22,0.85)+0.35*sin2(rh,0.26,0.58);
+  var angle=Math.asin(Math.sqrt(s2))*180/Math.PI;
+  var kind=angle<18?"de lado":angle<38?"diagonal leve":
+    angle<58?"diagonal":"quase de frente";
+  var factor=1;
+  if(angle>=18&&angle<=58){
+    var cap=Math.min(angle,42)*Math.PI/180;
+    factor=1+0.7*(1/Math.cos(cap)-1);
+  }
+  return{kind:kind,angle:angle,factor:factor,nearSide:nearSide,
+    cx:cxs.length?median(cxs):0.5,samples:rS.length};
+}
+/* ponto que o detector colou em outra pessoa ou na máquina costuma
+   esticar ou encolher um segmento do corpo além do plausível. Esse
+   ponto perde a confiança e o ângulo daquele quadro é interpolado
+   dos vizinhos, em vez de a linha pular para o lugar errado */
+function rejectBoneOutliers(frames,aspect){
+  aspect=aspect||1;
+  var bones=[[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],
+             [11,13],[13,15],[12,14],[14,16]];
+  var marked=0;
+  bones.forEach(function(b){
+    var lens=[];
+    (frames||[]).forEach(function(fr){
+      if(!fr.kp)return;
+      var p=fr.kp[b[0]],q=fr.kp[b[1]];
+      if(p&&q&&p.s>0.3&&q.s>0.3)
+        lens.push(Math.hypot((p.x-q.x)*aspect,p.y-q.y));
+    });
+    if(lens.length<10)return;
+    var med=median(lens);
+    if(med<0.03)return;
+    (frames||[]).forEach(function(fr){
+      if(!fr.kp)return;
+      var p=fr.kp[b[0]],q=fr.kp[b[1]];
+      if(!p||!q||p.s<=0.15||q.s<=0.15)return;
+      var ratio=Math.hypot((p.x-q.x)*aspect,p.y-q.y)/med;
+      if(ratio>1.75||ratio<0.45){
+        var weak=p.s<q.s?p:q;
+        if(weak.s<0.75){weak.s=Math.min(weak.s,0.05);marked++}
+      }
+    });
+  });
+  return marked;
+}
 /*PURE-END*/
 
 function fmt(v,d){return v==null||isNaN(v)?"-":Number(v).toFixed(d==null?1:d).replace(".",",")}
@@ -2042,6 +2374,18 @@ var LEG_FOCUS=null;
 var UNI_FOCUS=null;
 var jointLabel="joelho",exerciseLabel="";
 var overlayFrames=null,overlaySide="R",tracesOn=true,posePct=100,chainPct=100;
+/* rastreio travado na pessoa principal (quem passa no fundo é
+   ignorado) e ângulo estimado da câmera (de lado, diagonal, quase
+   de frente), com a correção parcial do achatamento em diagonal */
+var TRACK_INFO=null,VIEW_INFO=null;
+function nearSideFactor(chain){
+  /* em diagonal, o lado voltado para a câmera lê melhor que o lado
+     de trás, escondido pelo corpo: ele ganha um empurrão na escolha
+     da articulação principal, sem vencer um unilateral de verdade */
+  if(!VIEW_INFO||!VIEW_INFO.nearSide||VIEW_INFO.angle<18)return 1;
+  var sd=chain[1]%2===1?"L":"R";
+  return sd===VIEW_INFO.nearSide?1.12:0.92;
+}
 var activeEx=EXERCISES[0],concKey="sub";
 var faseLabel={Topo:"Topo",Descida:"Descida",Fundo:"Fundo",Subida:"Subida"};
 var pausaTopoLbl="Pausa no topo",pausaFundoLbl="Pausa no fundo";
@@ -2059,27 +2403,35 @@ function eccTempo(r){return concKey==="desc"?r.sub:r.desc}
    aparece como fechamento/abertura: cada fase é nomeada como
    excêntrica ou concêntrica + a ação de cada articulação analisada
    (ex.: agachamento = excêntrica na descida, flexão de quadril e
-   joelho; rosca = concêntrica na flexão do cotovelo). Quando o mesmo
-   padrão de articulações pode ser dois exercícios opostos (rosca x
-   tríceps, extensora x flexora, puxada x supino), o painel mostra
-   botões para confirmar e tudo recalcula: nomes, nota e esforço. */
+   joelho; rosca = concêntrica na flexão do cotovelo). Quem diz qual é o exercício
+   é o texto escrito pelo usuário no campo do padrão: o app
+   interpreta o texto e trava articulações, fases e avaliações. */
 var PATTERN=null,VIEW="geral",CHOSEN_EXERCISE=null;
-/* ===== padrão de movimento escolhido antes de enviar o vídeo =====
-   Inferiores analisa quadril e joelho (tornozelo junto no padrão de
-   agachamento/leg press); superiores engloba peito, costas, bíceps e
-   tríceps, analisando ombro e cotovelo; panturrilha, só o tornozelo;
-   abdômen, a curvatura do tronco; lombar, o movimento do quadril.
-   O padrão restringe as articulações candidatas da contagem, então
-   um vídeo de panturrilha não é lido pelo joelho nem pelo quadril.
-   Trocar o padrão depois da leitura refaz a análise nos mesmos
-   quadros, sem enviar o vídeo de novo. */
+/* ===== padrão do exercício escrito em texto =====
+   Não há categorias nem opções: o usuário coloca o vídeo e escreve
+   qual é o padrão do exercício e o que avaliar, por exemplo
+   "agachamento em geral, avaliar inclinação do tronco, quanto o
+   quadril tem de movimento e o joelho" ou "stiff, avaliar
+   inclinação do tronco, quanto o quadril gira e se o joelho está
+   estático". O app interpreta o texto e escolhe as articulações
+   analisadas e as avaliações pedidas: elevação pélvica somente o
+   quadril, pelo ângulo entre o tronco e o fêmur; panturrilha só o
+   tornozelo; abdômen na curvatura do tronco; lombar no quadril;
+   superiores em ombro e cotovelo. O padrão escrito restringe as
+   articulações candidatas da contagem, então um vídeo de
+   panturrilha não é lido pelo joelho nem pelo quadril. Mudar o
+   texto depois da leitura refaz a análise nos mesmos quadros, sem
+   enviar o vídeo de novo. Em branco, detecta pelo vídeo. */
 var MOVEMENT_PATTERN="auto";
 var MOVEMENT_PATTERNS={
  auto:{id:"auto",label:"Automático",joints:null,
-   note:"<b>Automático:</b> o app detecta sozinho o padrão pelo vídeo. Se ele ler a articulação errada, toque no padrão certo acima e a análise refaz na hora, sem enviar o vídeo de novo."},
+   note:"<b>Sem padrão escrito:</b> o app detecta sozinho pelo vídeo. Se ele ler a articulação errada, escreva o padrão do exercício acima e a análise refaz na hora, sem enviar o vídeo de novo."},
  inferiores:{id:"inferiores",label:"Inferiores",joints:["joelho","quadril"],
    parte:"a perna inteira (quadril, joelho e tornozelo)",
-   note:"<b>Inferiores:</b> analisa <b>quadril e joelho</b>, com o tornozelo junto no agachamento, no leg press, no afundo e no búlgaro. Filme de lado, com a perna inteira no quadro."},
+   note:"<b>Inferiores:</b> analisa <b>quadril e joelho</b>, com o tornozelo junto no leg press, no afundo e no búlgaro. No agachamento é <b>tronco, quadril e joelho</b>. Filme de lado, com a perna inteira no quadro."},
+ "elevacao-pelvica":{id:"elevacao-pelvica",label:"Elevação pélvica",joints:["quadril"],minRange:12,minProm:6,
+   parte:"o tronco, o quadril e o fêmur (ombro, quadril e joelho do mesmo lado)",
+   note:"<b>Elevação pélvica:</b> analisa <b>somente o quadril</b>, pelo <b>ângulo entre o tronco e o fêmur</b> (ombro, quadril e joelho do mesmo lado). Perto de <b>180° no topo</b> é tronco alinhado com a coxa; embaixo, quanto menor o ângulo, maior a flexão do quadril. Joelho e tornozelo não entram na contagem nem na nota. Filme de lado, na altura do banco, com ombro, quadril, joelho e pés no quadro, sem a barra ou as anilhas esconderem o quadril."},
  superiores:{id:"superiores",label:"Superiores",joints:["cotovelo","ombro"],
    parte:"o braço que trabalha (ombro, cotovelo e punho)",
    note:"<b>Superiores:</b> engloba <b>peito, costas, bíceps e tríceps</b>, analisando <b>ombro e cotovelo</b>. Filme de lado, com o braço que trabalha voltado para a câmera."},
@@ -2091,33 +2443,247 @@ var MOVEMENT_PATTERNS={
    note:"<b>Abdômen:</b> analisa a <b>curvatura do tronco</b> (ângulo entre ombro, quadril e joelho: quanto menor, maior a curvatura). Filme de lado, com tronco, quadril e joelhos no quadro."},
  lombar:{id:"lombar",label:"Lombar",joints:["quadril"],
    parte:"o tronco e as pernas (ombro, quadril e joelho)",
-   note:"<b>Lombar:</b> analisa o <b>movimento do quadril</b>, da descida do tronco até alinhar com as pernas. Filme de lado, com ombro, quadril e joelho no quadro."}
+   note:"<b>Lombar:</b> analisa o <b>movimento do quadril</b>, da descida do tronco até alinhar com as pernas. Filme de lado, com ombro, quadril e joelho no quadro."},
+ stiff:{id:"stiff",label:"Stiff",joints:["quadril"],
+   parte:"o tronco e as pernas (ombro, quadril e joelho)",
+   note:"<b>Stiff:</b> analisa o <b>quadril</b>, com a <b>inclinação do tronco</b>, <b>quanto o quadril gira</b> e <b>se o joelho está estático</b>. Filme de lado, com ombro, quadril, joelho e pés no quadro."},
+ terra:{id:"terra",label:"Levantamento terra",joints:["quadril","joelho"],
+   parte:"o tronco e as pernas (ombro, quadril, joelho e tornozelo)",
+   note:"<b>Levantamento terra:</b> analisa <b>quadril e joelho</b>. Filme de lado, corpo inteiro no quadro."},
+ quadril:{id:"quadril",label:"Quadril",joints:["quadril"],
+   parte:"o tronco e a perna (ombro, quadril e joelho)",
+   note:"<b>Quadril:</b> analisa somente o <b>quadril</b>. Filme de lado, com ombro, quadril e joelho no quadro."},
+ joelho:{id:"joelho",label:"Joelho",joints:["joelho"],
+   parte:"a perna (quadril, joelho e tornozelo)",
+   note:"<b>Joelho:</b> analisa somente o <b>joelho</b>. Filme de lado, com quadril, joelho e tornozelo no quadro."},
+ cotovelo:{id:"cotovelo",label:"Cotovelo",joints:["cotovelo"],
+   parte:"o braço que trabalha (ombro, cotovelo e punho)",
+   note:"<b>Cotovelo:</b> analisa somente o <b>cotovelo</b>. Filme de lado, com o braço que trabalha voltado para a câmera."},
+ ombro:{id:"ombro",label:"Ombro",joints:["ombro"],
+   parte:"o braço que trabalha, o ombro e o quadril do mesmo lado",
+   note:"<b>Ombro:</b> analisa somente o <b>ombro</b>. Filme de lado, com o braço que trabalha voltado para a câmera."}
 };
 function movementPattern(){return MOVEMENT_PATTERNS[MOVEMENT_PATTERN]||MOVEMENT_PATTERNS.auto}
+
+/* ===== interpretação do padrão escrito =====
+   Lê o texto do usuário e devolve: exercício/padrão, articulações
+   analisadas, articulação principal e avaliações pedidas
+   (inclinação do tronco, quanto o quadril gira, articulação
+   estática). Articulação citada como estática não entra na análise:
+   ela é medida à parte, para conferir se ficou parada mesmo. */
+var WRITTEN_PATTERN=null;
+function normalizeText(t){
+  return String(t||"").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/[-_/]+/g," ").replace(/\s+/g," ").trim();
+}
+function interpretWrittenPattern(rawText){
+  var text=String(rawText||"").trim(),t=normalizeText(text);
+  if(!t)return null;
+  function has(re){return re.test(t)}
+  var JOINT_WORDS={quadril:/\bquadril\b|\bfemur\b/,joelho:/\bjoelho\b/,
+    tornozelo:/\btornozelo\b/,ombro:/\bombro\b/,cotovelo:/\bcotovelo\b/};
+  var staticJoints=[];
+  Object.keys(JOINT_WORDS).forEach(function(j){
+    var w=JOINT_WORDS[j].source;
+    var re=new RegExp("("+w+")[^.]{0,28}(estatico|parado|fixo|estavel|travado|sem mexer|sem dobrar|nao dobra|nao flexiona|nao mexe)|"+
+      "(estatico|parado|fixo|estavel|travado)[^.]{0,20}("+w+")");
+    if(re.test(t))staticJoints.push(j);
+  });
+  var explicit=[];
+  ["quadril","joelho","tornozelo","ombro","cotovelo"].forEach(function(j){
+    if(JOINT_WORDS[j].test(t)&&staticJoints.indexOf(j)<0)explicit.push(j);
+  });
+  /* ordem das articulações como foram escritas: cotovelo e ombro
+     continua cotovelo e ombro */
+  explicit.sort(function(a,b){
+    return t.search(JOINT_WORDS[a])-t.search(JOINT_WORDS[b])});
+  if(/\bpanturrilha\b/.test(t)&&explicit.indexOf("tornozelo")<0&&
+     staticJoints.indexOf("tornozelo")<0)explicit.push("tornozelo");
+  var trunkInclination=/inclinacao[^.]{0,20}tronco|tronco[^.]{0,20}inclin/.test(t);
+  var hipMovement=/(quanto|amplitude|movimento|gira|rotacao|flexao|extensao|angulo)[^.]{0,24}quadril|quadril[^.]{0,24}(gira|movimento|amplitude|flexiona|estende|rotaciona|tem de movimento)/.test(t);
+  var w={text:text,label:"",movement:"auto",opt:null,joints:[],primary:null,
+    staticJoints:staticJoints,trunkInclination:trunkInclination,
+    hipMovement:hipMovement,recognized:true};
+  function set(label,movement,opt,joints,primary,flexible){
+    w.label=label;w.movement=movement;w.opt=opt;
+    w.joints=joints.slice();w.primary=primary||joints[0]||null;
+    if(flexible&&explicit.length){
+      /* texto citou as articulações: são elas que entram, nem mais
+         nem menos (agachamento com quadril e joelho não puxa o
+         tornozelo junto) */
+      w.joints=explicit.slice();
+      if(w.joints.indexOf(w.primary)<0)w.primary=w.joints[0];
+    }
+    w.staticJoints=w.staticJoints.filter(function(j){
+      return w.joints.indexOf(j)<0});
+    return w;
+  }
+  if(has(/elevacao pelvica|hip thrust|ponte de gluteo|glute bridge/))
+    return set("Elevação pélvica","elevacao-pelvica","elevacao-pelvica",["quadril"],"quadril");
+  if(has(/\bstiff\b|\brdl\b|terra romeno|levantamento romeno/)){
+    set("Stiff","stiff","stiff",["quadril"],"quadril");
+    /* lógica do stiff: inclinação do tronco, quanto o quadril gira
+       e joelho estático, salvo se o texto pedir o joelho em
+       movimento de propósito */
+    w.trunkInclination=true;w.hipMovement=true;
+    if(explicit.indexOf("joelho")>=0&&
+       /joelho[^.]{0,24}(movimento|amplitude|gira|dobra|flexiona|mexe)/.test(t)){
+      w.joints=["quadril","joelho"];
+      w.staticJoints=w.staticJoints.filter(function(j){return j!=="joelho"});
+    }else if(w.staticJoints.indexOf("joelho")<0)w.staticJoints.push("joelho");
+    return w;
+  }
+  if(has(/dorsiflexao|tibial/))
+    return set("Dorsiflexão de tornozelo","panturrilha","tibial",["tornozelo"],"tornozelo");
+  if(has(/panturrilha|flexao plantar|elevacao de calcanhar|subida na ponta do pe/))
+    return set("Panturrilha","panturrilha","panturrilha",["tornozelo"],"tornozelo");
+  if(has(/abdomen|abdominal|crunch|curvatura do tronco|enrolar o tronco|flexao de tronco/))
+    return set("Abdômen","abdomen","abdomen",["tronco"],"tronco");
+  if(has(/lombar|hiperextensao|banco romano|extensao de tronco|extensao lombar/))
+    return set("Lombar","lombar","lombar",["quadril"],"quadril");
+  if(has(/agachamento|agachar|leg press|afundo|recuo|bulgaro|salto/)){
+    var nome=has(/leg press/)?"Leg press":has(/bulgaro/)?"Búlgaro":
+      has(/afundo|recuo/)?"Afundo e recuo":"Agachamento";
+    if(nome==="Agachamento"){
+      /* regra do agachamento: tronco, quadril e joelho. Tronco é a
+         inclinação do tronco; tornozelo só entra se for citado */
+      w.trunkInclination=true;w.hipMovement=true;
+      return set(nome,"inferiores","agachar",
+        ["quadril","joelho"],"joelho",true);
+    }
+    if(/\btronco\b/.test(t))w.trunkInclination=true;
+    return set(nome,"inferiores","agachar",
+      ["quadril","joelho","tornozelo"],"joelho",true);
+  }
+  if(has(/levantamento terra|\bterra\b|deadlift/))
+    return set("Levantamento terra","terra","terra",["quadril","joelho"],"quadril",true);
+  if(has(/cadeira extensora|extensora|extensao de joelho/))
+    return set("Cadeira extensora","joelho","extensora",["joelho"],"joelho",true);
+  if(has(/flexora|flexao de joelho/))
+    return set("Flexora","joelho","flexora",["joelho"],"joelho",true);
+  if(has(/abducao|aducao|abdutora|adutora/))
+    return set("Abdução e adução do quadril","quadril","abducao",["quadril"],"quadril");
+  if(has(/gluteo na polia|coice|kickback|extensao de quadril na polia/))
+    return set("Glúteo na polia","terra","terra",["quadril","joelho"],"quadril",true);
+  if(has(/elevacao de pernas|flexao de quadril/))
+    return set("Elevação de pernas","quadril","flexao-quadril",["quadril"],"quadril");
+  if(has(/biceps/)&&has(/triceps/)&&!has(/\brosca\b/))
+    return set("Bíceps e tríceps","cotovelo",null,["cotovelo"],"cotovelo");
+  if(has(/\brosca\b|biceps/))
+    return set("Rosca (bíceps)","cotovelo","rosca",["cotovelo"],"cotovelo");
+  if(has(/triceps/))
+    return set("Tríceps","cotovelo","triceps",["cotovelo"],"cotovelo");
+  if(has(/pullover/))
+    return set("PullOver","ombro","pullover",["ombro"],"ombro",true);
+  if(has(/crucifixo/))
+    /* crucifixos de peito ou de costas: somente o ombro */
+    return set("Crucifixos (peito ou costas)","ombro","ombro-eleva",["ombro"],"ombro");
+  if(has(/elevacao lateral|elevacao frontal|crossover|aducao de ombro|abducao de ombro/))
+    return set("Elevação (ombro)","ombro","ombro-eleva",["ombro"],"ombro",true);
+  if(has(/supino|peitora|desenvolvimento|flexao de bracos|empurrar|peito/))
+    /* peitorais e supinos: cotovelo e ombro */
+    return set(has(/peitora/)?"Peitorais (supinos)":"Supino e empurrada",
+      "superiores","empurrar",["cotovelo","ombro"],"cotovelo",true);
+  if(has(/puxada|remada|barra fixa|pulldown|graviton|costas/))
+    /* puxadas e remadas: cotovelo e ombro */
+    return set("Puxadas e remadas","superiores","puxar",["cotovelo","ombro"],"cotovelo",true);
+  if(has(/superiores|membros superiores/))
+    return set("Superiores","superiores",null,["cotovelo","ombro"],"cotovelo",true);
+  if(has(/inferiores|membros inferiores|pernas?\b/))
+    return set("Inferiores","inferiores","agachar",["quadril","joelho"],"joelho",true);
+  if(explicit.length||staticJoints.length||trunkInclination){
+    /* sem nome de exercício, as articulações citadas mandam */
+    var joints=explicit.length?explicit.slice():["quadril"];
+    var movement="auto",opt=null,primary=joints[0];
+    if(joints.length===1&&joints[0]==="quadril"){
+      movement="quadril";opt=(trunkInclination||staticJoints.indexOf("joelho")>=0)?"stiff":null;
+      if(opt==="stiff"){w.hipMovement=true}
+    }else if(joints.length===1&&joints[0]==="joelho"){movement="joelho"}
+    else if(joints.length===1&&joints[0]==="tornozelo"){movement="panturrilha";opt="panturrilha"}
+    else if(joints.indexOf("ombro")>=0||joints.indexOf("cotovelo")>=0){
+      movement="superiores";primary=joints.indexOf("cotovelo")>=0?"cotovelo":"ombro";
+    }else if(joints.indexOf("quadril")>=0&&joints.indexOf("joelho")>=0){
+      movement="inferiores";opt="agachar";primary="joelho";
+    }
+    return set("Padrão escrito",movement,opt,joints,primary);
+  }
+  w.label=text.length>60?text.slice(0,60)+"...":text;
+  w.recognized=false;
+  return w;
+}
+function writtenCheckLabels(w){
+  if(!w)return[];
+  var labels=[];
+  if(w.trunkInclination)labels.push("inclinação do tronco");
+  if(w.hipMovement)labels.push(w.opt==="stiff"||w.movement==="stiff"?
+    "quanto o quadril gira (amplitude do quadril)":"amplitude e movimento do quadril");
+  w.staticJoints.forEach(function(j){labels.push(j+" estático")});
+  return labels;
+}
+function patternDisplayLabel(){
+  return WRITTEN_PATTERN&&WRITTEN_PATTERN.label?
+    WRITTEN_PATTERN.label:movementPattern().label;
+}
+function applyWrittenPattern(rawText,opts){
+  opts=opts||{};
+  WRITTEN_PATTERN=interpretWrittenPattern(rawText);
+  MOVEMENT_PATTERN=WRITTEN_PATTERN?WRITTEN_PATTERN.movement:"auto";
+  var note=document.getElementById("patternNote");
+  if(note){
+    if(!WRITTEN_PATTERN)note.innerHTML=movementPattern().note;
+    else if(!WRITTEN_PATTERN.recognized)
+      note.innerHTML="Não reconheci um exercício nesse texto, então detecto pelo vídeo. "+
+        "Se escrever o exercício e as articulações, por exemplo <b>stiff, inclinação do tronco, quanto o quadril gira e joelho estático</b>, eu travo a leitura nelas.";
+    else{
+      var checks=writtenCheckLabels(WRITTEN_PATTERN);
+      note.innerHTML="Entendi: <b>"+escapeHtml(WRITTEN_PATTERN.label)+"</b>. "+
+        "Articulações analisadas: <b>"+WRITTEN_PATTERN.joints.join(", ")+"</b>"+
+        (WRITTEN_PATTERN.joints.length===1&&WRITTEN_PATTERN.joints[0]==="quadril"&&
+         WRITTEN_PATTERN.movement==="elevacao-pelvica"?
+          ", pelo ângulo entre o tronco e o fêmur":"")+". "+
+        (checks.length?"Avaliações pedidas: <b>"+checks.join(", ")+"</b>. ":"")+
+        "Filme de lado, com "+movementPattern().parte+" no quadro.";
+    }
+  }
+  if(!opts.keepChosen)CHOSEN_EXERCISE=null;
+  if(opts.recompute===false)return;
+  if(overlayFrames&&overlayFrames.length&&DUR)computeFromFrames(true);
+  else if(opts.status)
+    setStatus(WRITTEN_PATTERN&&WRITTEN_PATTERN.recognized?
+      "Padrão escrito entendido: "+WRITTEN_PATTERN.label+
+        ", articulações analisadas: "+WRITTEN_PATTERN.joints.join(", ")+
+        ". Agora envie o vídeo da série.":
+      "Agora envie o vídeo da série.","ok");
+}
+
 function setMovementPattern(id,opts){
   opts=opts||{};
   if(!MOVEMENT_PATTERNS[id])id="auto";
   MOVEMENT_PATTERN=id;
-  document.querySelectorAll("[data-movement-pattern]").forEach(function(b){
-    b.setAttribute("aria-pressed",b.dataset.movementPattern===id?"true":"false")});
   var note=document.getElementById("patternNote");
-  if(note)note.innerHTML=movementPattern().note;
+  if(note&&!WRITTEN_PATTERN)note.innerHTML=movementPattern().note;
   if(!opts.keepChosen)CHOSEN_EXERCISE=null;
   if(opts.recompute===false)return;
   if(overlayFrames&&overlayFrames.length&&DUR){
     computeFromFrames(true);
   }else if(!opts.silent){
-    setStatus("Padrão escolhido: "+movementPattern().label+". Agora envie o vídeo da série.","ok");
+    setStatus("Padrão: "+patternDisplayLabel()+". Agora envie o vídeo da série.","ok");
   }
 }
 function hasJoint(j){return JOINTS.some(function(x){return x.joint===j})}
 function angleReading(j){
+  if(j==="quadril"&&(MOVEMENT_PATTERN==="elevacao-pelvica"||
+     (PATTERN&&PATTERN.id==="elevacao-pelvica")))
+    return "ângulo do quadril entre o tronco (ombro-quadril) e o fêmur (quadril-joelho): perto de 180° no topo, com tronco e coxa alinhados; quanto menor embaixo, maior a flexão do quadril";
   if(j==="tronco")return "perto de 180° com o tronco estendido; quanto menor o ângulo ombro-quadril-joelho, maior a curvatura do tronco";
   if(j==="ombro")return "0° com o braço ao lado do corpo, 90° na horizontal, perto de 180° acima da cabeça";
   if(j==="tornozelo")return "perto de 90° em posição neutra, menor na dorsiflexão e maior na flexão plantar";
   return "180° = "+j+" estendido; quanto menor o ângulo, mais flexionado";
 }
 function jointObs(j){
+  if(j==="quadril"&&(MOVEMENT_PATTERN==="elevacao-pelvica"||
+     (PATTERN&&PATTERN.id==="elevacao-pelvica")))
+    return "Observe o topo: perto de 180° é tronco alinhado com o fêmur, sem ganhar graus hiperextendendo a lombar. Embaixo, o menor ângulo mostra quanta flexão de quadril a série realmente usou.";
   return {quadril:"Observe a inclinação do tronco e quanto o quadril flexiona: tronco mais inclinado joga mais demanda para glúteo e posterior.",
     joelho:"Observe a profundidade (menor ângulo) e se o joelho trava estendido no topo ou mantém tensão.",
     tornozelo:"Observe a dorsiflexão na descida: é ela que permite o joelho avançar sem o calcanhar sair do apoio.",
@@ -2127,6 +2693,28 @@ function jointObs(j){
 }
 function mkOpt(id,label,concKey,ecc,conc,topo,fundo,actions){
   return{id:id,label:label,concKey:concKey,ecc:ecc,conc:conc,topo:topo,fundo:fundo,actions:actions||{}};
+}
+function elevacaoPelvicaOpt(){
+  return mkOpt("elevacao-pelvica","Elevação pélvica (somente o quadril: tronco em relação ao fêmur)","sub",
+   "Excêntrica · descida do quadril: flexão do quadril, ângulo entre tronco e fêmur diminuindo, freando a carga",
+   "Concêntrica · subida do quadril: extensão do quadril até alinhar o tronco com o fêmur, apertando o glúteo",
+   "Quadril estendido no topo (tronco alinhado com o fêmur)",
+   "Maior flexão do quadril embaixo (menor ângulo entre tronco e fêmur)",
+   {quadril:["flexão descendo o quadril","extensão subindo o quadril até alinhar tronco e fêmur"]});
+}
+function agacharOpt(){
+  var comTornozelo=hasJoint("tornozelo")||
+    (WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.indexOf("tornozelo")>=0);
+  return mkOpt("agachar","Agachamento / leg press / afundo / recuo / búlgaro / saltos","sub",
+    comTornozelo?
+      "Excêntrica · descida: flexão do quadril e do joelho + dorsiflexão do tornozelo":
+      "Excêntrica · descida: tronco inclinando, flexão do quadril e do joelho",
+    comTornozelo?
+      "Concêntrica · subida: extensão do quadril e do joelho + flexão plantar do tornozelo":
+      "Concêntrica · subida: extensão do quadril e do joelho, tronco voltando", 
+    "Posição estendida (quadril e joelho)","Maior flexão do quadril e do joelho",
+    {quadril:["flexão na descida","extensão na subida"],joelho:["flexão na descida","extensão na subida"],
+     tornozelo:["dorsiflexão na descida","flexão plantar na subida"]});
 }
 function patternOptions(){
   var leg3=hasJoint("quadril")&&hasJoint("joelho")&&hasJoint("tornozelo");
@@ -2138,6 +2726,8 @@ function patternOptions(){
      "Concêntrica · curvatura do tronco, enrolando em direção às pernas",
      "Tronco estendido","Maior curvatura do tronco",
      {tronco:["volta desenrolando o tronco","curvatura enrolando o tronco"]})];
+  if(MOVEMENT_PATTERN==="elevacao-pelvica"&&(jointLabel==="quadril"||hasJoint("quadril")))
+    return[elevacaoPelvicaOpt()];
   if(MOVEMENT_PATTERN==="lombar"&&(jointLabel==="quadril"||hasJoint("quadril")))return[
     mkOpt("lombar","Lombar (movimento do quadril)","sub",
      "Excêntrica · descida do tronco: flexão do quadril, freando com controle",
@@ -2158,12 +2748,7 @@ function patternOptions(){
        "Maior flexão plantar (ponta do pé)","Maior dorsiflexão (calcanhar embaixo)",
        {tornozelo:["dorsiflexão descendo o calcanhar","flexão plantar subindo na ponta do pé"]})];
   }
-  if(leg3)return[mkOpt("agachar","Agachamento / leg press / afundo / recuo / búlgaro / saltos","sub",
-    "Excêntrica · descida: flexão do quadril e do joelho + dorsiflexão do tornozelo",
-    "Concêntrica · subida: extensão do quadril e do joelho + flexão plantar do tornozelo",
-    "Posição estendida (quadril e joelho)","Maior flexão do quadril e do joelho",
-    {quadril:["flexão na descida","extensão na subida"],joelho:["flexão na descida","extensão na subida"],
-     tornozelo:["dorsiflexão na descida","flexão plantar na subida"]})];
+  if(leg3)return[agacharOpt()];
   if(hipKnee)return[mkOpt("terra","Levantamento terra / glúteo coice na polia (extensão de quadril)","sub",
     "Excêntrica · volta: flexão do quadril e do joelho, freando a carga",
     "Concêntrica · extensão do quadril e do joelho, vencendo a carga",
@@ -2206,7 +2791,8 @@ function patternOptions(){
      "Joelho estendido","Maior flexão do joelho",
      {joelho:["extensão na volta","flexão dobrando a perna"]})];
   if(jointLabel==="quadril"||(JOINTS.length===1&&hasJoint("quadril")))return[
-    mkOpt("stiff","Stiff / elevação pélvica / hiperextensão / kettlebell swing","sub",
+    elevacaoPelvicaOpt(),
+    mkOpt("stiff","Stiff / hiperextensão / kettlebell swing","sub",
      "Excêntrica · descida: flexão do quadril, freando a carga",
      "Concêntrica · subida: extensão do quadril, vencendo a carga",
      "Quadril estendido","Maior flexão do quadril",
@@ -2265,7 +2851,8 @@ function applyPatternOption(opt,exerciseInfo,rebuild){
    ser lido só na articulação principal ou junto das vizinhas (tríceps
    só no cotovelo ou com o ombro, stiff só no quadril ou com o joelho),
    então a escolha casa com o padrão equivalente que o vídeo mostrou */
-var PATTERN_ALIAS={triceps:["empurrar"],empurrar:["triceps"],stiff:["terra","lombar"],
+var PATTERN_ALIAS={triceps:["empurrar"],empurrar:["triceps"],
+  "elevacao-pelvica":["stiff"],stiff:["elevacao-pelvica","terra","lombar"],
   terra:["stiff","agachar"],agachar:["terra"],abducao:["stiff"],lombar:["stiff"],
   "ombro-eleva":["pullover"],pullover:["ombro-eleva"]};
 function findPatternOpt(opts,id){
@@ -2280,6 +2867,15 @@ function findPatternOpt(opts,id){
 }
 function inferPattern(){
   var opts=patternOptions();
+  if(WRITTEN_PATTERN&&WRITTEN_PATTERN.recognized&&WRITTEN_PATTERN.opt){
+    var wopt=WRITTEN_PATTERN.opt==="agachar"?agacharOpt():
+      findPatternOpt(opts,WRITTEN_PATTERN.opt);
+    if(wopt){
+      var info=CHOSEN_EXERCISE||{name:WRITTEN_PATTERN.label,
+        ecc:wopt.ecc,conc:wopt.conc,written:true};
+      applyPatternOption(wopt,info,false);return;
+    }
+  }
   if(CHOSEN_EXERCISE){
     var id=CHOSEN_EXERCISE.opt;
     if(id==="flexora"&&jointLabel==="quadril")id="flexao-quadril";
@@ -2291,29 +2887,31 @@ function inferPattern(){
 window.setChosenExercise=function(name,opt,ecc,conc,joints){
   if(!name){CHOSEN_EXERCISE=null;
     if(REPS.length){inferPattern();rebuildAll();tick(true);
-      setStatus("Exercício no automático: padrão detectado pelo vídeo ("+(PATTERN?PATTERN.label:"")+"). Confira no painel O que está sendo analisado.","ok")}
+      setStatus("Sem padrão escrito: padrão detectado pelo vídeo ("+(PATTERN?PATTERN.label:"")+"). Confira no painel O que está sendo analisado.","ok")}
     return}
+  if(/eleva[cç][aã]o p[eé]lvica/i.test(name||""))opt="elevacao-pelvica";
   CHOSEN_EXERCISE={name:name,opt:opt,ecc:ecc,conc:conc,joints:joints};
-  /* o exercício da biblioteca marca o padrão de movimento dele, para
-     a contagem ler só as articulações certas (panturrilha no
-     tornozelo, abdômen na curvatura do tronco, lombar no quadril) */
-  var pat="inferiores";
-  if(["puxar","empurrar","rosca","triceps","ombro-eleva","pullover"].indexOf(opt)>=0)pat="superiores";
-  else if(opt==="panturrilha"||opt==="tibial")pat="panturrilha";
-  else if(opt==="abdomen")pat="abdomen";
-  else if(opt==="stiff"&&/coluna lombar/.test(joints||""))pat="lombar";
-  else if(opt==="outro")pat="auto";
-  setMovementPattern(pat,{keepChosen:true,recompute:false});
+  /* usar um exercício da biblioteca só escreve o nome e as
+     articulações dele no campo do padrão: quem escolhe as
+     articulações analisadas é a interpretação desse texto */
+  var campo=document.getElementById("patternText");
+  var texto=name.replace(/\s*\[JF\]\s*/g,"")+
+    (joints?", avaliar "+joints:"");
+  if(campo)campo.value=texto;
+  applyWrittenPattern(texto,{keepChosen:true,recompute:false});
+  if(opt==="outro"){WRITTEN_PATTERN=null;MOVEMENT_PATTERN="auto";
+    var noteEl=document.getElementById("patternNote");
+    if(noteEl)noteEl.innerHTML=movementPattern().note}
   if(overlayFrames&&overlayFrames.length&&DUR){
     computeFromFrames(true);
     if(REPS.length&&PATTERN&&PATTERN.exercise)
-      setStatus("Analisando como "+name+" (padrão "+movementPattern().label+"): "+eccLbl()+". "+concLbl()+". Articulações medidas no vídeo: "+jointsLabel()+".","ok");
+      setStatus("Analisando como "+name+" (padrão escrito: "+patternDisplayLabel()+"): "+eccLbl()+". "+concLbl()+". Articulações medidas no vídeo: "+jointsLabel()+".","ok");
     else if(REPS.length&&opt==="outro")
       setStatus("Exercício escolhido: "+name+". Na biblioteca de 217, ele não tem análise de articulação ("+joints+"), então mantive o padrão detectado pelo vídeo só como referência de movimento. A avaliação dele fica na sua leitura do vídeo.","err");
     else if(REPS.length)
-      setStatus("Exercício escolhido: "+name+" (padrão "+movementPattern().label+"). Articulações medidas no vídeo: "+jointsLabel()+". "+eccLbl()+". "+concLbl()+".","ok");
+      setStatus("Exercício escrito no padrão: "+name+" ("+patternDisplayLabel()+"). Articulações medidas no vídeo: "+jointsLabel()+". "+eccLbl()+". "+concLbl()+".","ok");
   }else{
-    setStatus("Exercício escolhido: "+name+" (padrão de movimento: "+movementPattern().label+"). Excêntrica "+ecc.replace(/<[^>]+>/g,"")+"; concêntrica "+conc.replace(/<[^>]+>/g,"")+". Agora envie o vídeo da série.","ok");
+    setStatus("Exercício escrito no padrão: "+name+" ("+patternDisplayLabel()+"). Excêntrica "+ecc.replace(/<[^>]+>/g,"")+"; concêntrica "+conc.replace(/<[^>]+>/g,"")+". Agora envie o vídeo da série.","ok");
   }
 };
 function viewJointObj(){
@@ -2335,26 +2933,30 @@ function whatPanelHTML(){
       (j.primary?"<small>principal</small>":"")+(j.foco?"<small>foco</small>":"")+"</span>"}).join("");
   var readings=JOINTS.map(function(j){
     return "<b>"+j.joint+"</b>: "+angleReading(j.joint)}).join(" · ");
+  var checks=writtenCheckLabels(WRITTEN_PATTERN);
   return "<h3>O que está sendo analisado neste vídeo</h3>"+
-    '<div class="row">Exercício/padrão: <b>'+exerciseLabel+"</b>"+
-    (PATTERN.exercise?" (escolhido por você na biblioteca de 217 exercícios [JF])":" (detectado pelo padrão de movimento)")+"</div>"+
-    (MOVEMENT_PATTERN!=="auto"?'<div class="row">Padrão de movimento escolhido: <b>'+movementPattern().label+"</b></div>":"")+
+    '<div class="row">Exercício/padrão: <b>'+escapeHtml(exerciseLabel)+"</b>"+
+    (WRITTEN_PATTERN&&WRITTEN_PATTERN.recognized?" (interpretado do padrão que você escreveu)":
+     PATTERN.exercise?" (da biblioteca de 217 exercícios [JF], escrito no campo do padrão)":
+     " (detectado pelo vídeo, sem padrão escrito)")+"</div>"+
+    (WRITTEN_PATTERN?'<div class="row">Padrão escrito: <b>'+escapeHtml(WRITTEN_PATTERN.text)+"</b></div>":"")+
+    (checks.length?'<div class="row">Avaliações pedidas no texto: <b>'+checks.join(", ")+
+      "</b>. O resultado de cada uma vai nas checagens e no resumo de contexto.</div>":"")+
+    (MOVEMENT_PATTERN==="elevacao-pelvica"||PATTERN.id==="elevacao-pelvica"?
+      '<div class="row">Na elevação pélvica entra <b>somente o quadril</b>: o ângulo medido é o do <b>tronco em relação ao fêmur</b> (ombro, quadril e joelho do mesmo lado). Joelho e tornozelo ficam fora da contagem, da nota e do esforço.</div>':"")+
     '<div class="row">Articulações medidas ao mesmo tempo: '+chips+"</div>"+
     '<div class="phase-def"><div class="pd ecc"><div class="pt">'+eccLbl()+"</div>"+
       "Freia a carga, músculo alongando sob tensão.</div>"+
       '<div class="pd conc"><div class="pt">'+concLbl()+"</div>"+
       "Vence a carga, músculo encurtando.</div></div>"+
-    (PATTERN.exercise?'<div class="row">Na biblioteca: <b>excêntrica</b> '+PATTERN.exercise.ecc+
+    (PATTERN.exercise&&!PATTERN.exercise.written?'<div class="row">Na biblioteca: <b>excêntrica</b> '+PATTERN.exercise.ecc+
       "; <b>concêntrica</b> "+PATTERN.exercise.conc+".</div>":"")+
     '<div class="row"><b>Velocidade e nota:</b> a velocidade de cada rep é a velocidade angular do <b>'+
       jointLabel+" (articulação principal)</b>, em graus por segundo (°/s), contando só o movimento. "+
       "A <b>nota do contexto</b> é a nota geral da execução e desconta excêntrica rápida demais, amplitude inconsistente, não voltar à posição inicial e falta de pausa. "+
       "Os ângulos de <b>cada articulação</b> vão no cartão de cada rep, mais abaixo nesta página.</div>"+
     '<div class="row"><b>Como ler os ângulos:</b> '+readings+".</div>"+
-    (opts.length>1?'<div class="row">Este padrão de articulações pode ser mais de um exercício. Confira e toque no certo, os nomes das fases, a nota e o esforço recalculam na hora:</div>'+
-      '<div class="pattern-opts">'+opts.map(function(o){
-        return '<button type="button" data-pattern-opt="'+o.id+'" aria-pressed="'+
-          (PATTERN.id===o.id)+"\">"+o.label+"</button>"}).join("")+"</div>":"");
+    '<div class="row">Se a leitura não for essa, <b>edite o padrão escrito</b> no topo da página, por exemplo stiff com inclinação do tronco, quanto o quadril gira e joelho estático: articulações, fases, nota e esforço recalculam na hora, sem enviar o vídeo de novo.</div>';
 }
 function contextNoteHTML(){
   var media=notaMedia();
@@ -2379,12 +2981,6 @@ function contextNoteHTML(){
 document.addEventListener("click",function(e){
   var vb=e.target.closest("[data-view]");
   if(vb){VIEW=vb.dataset.view;if(REPS.length){rebuildAll();tick(true)}return}
-  var pb=e.target.closest("[data-pattern-opt]");
-  if(pb&&REPS.length){
-    var opt=patternOptions().filter(function(o){return o.id===pb.dataset.patternOpt})[0];
-    if(opt){CHOSEN_EXERCISE=null;applyPatternOption(opt,null,true);
-      setStatus("Padrão confirmado: "+opt.label+". "+eccLbl()+". "+concLbl()+". Nota e esforço recalculados.","ok")}
-  }
 });
 
 var cmpA=1,cmpB=1,cmpMode="tempo",stopAt=null,rate=1;
@@ -2628,11 +3224,20 @@ function buildMeta(){
     "<span><b>"+ok.length+"</b> reps completas"+(inc?" + "+inc+" incompleta":"")+(desc?" · "+desc+" descartada(s) por você":"")+"</span>"+
     "<span>Vídeo de <b>"+fmt(DUR,0)+" s</b></span>"+
     "<span>Articulação principal lida em <b>"+Math.round(chainPct)+"%</b> dos quadros</span>"+
-    (MOVEMENT_PATTERN!=="auto"?"<span>Padrão: <b>"+movementPattern().label+"</b></span>":"")+
+    (WRITTEN_PATTERN?"<span>Padrão escrito: <b>"+escapeHtml(patternDisplayLabel())+"</b></span>":"")+
     "<span>Articulações analisadas: <b>"+(JOINTS.length?jointsLabel():jointLabel)+"</b></span>"+
     "<span><b>"+eccLbl()+"</b></span><span><b>"+concLbl()+"</b></span>"+
     (LEG_FOCUS?"<span>Foco: <b>perna da frente</b> (afundo e recuo; no búlgaro, a perna que está no chão)</span>":"")+
-    (UNI_FOCUS?"<span>Foco: <b>perna com mais movimento</b> (unilateral)</span>":"");
+    (UNI_FOCUS?"<span>Foco: <b>perna com mais movimento</b> (unilateral)</span>":"")+
+    (TRACK_INFO&&TRACK_INFO.otherPct>=3?
+      "<span>Outra pessoa no fundo em <b>"+Math.round(TRACK_INFO.otherPct)+
+      "%</b> dos quadros: rastreio travado na pessoa principal</span>":"")+
+    (VIEW_INFO&&VIEW_INFO.angle>=18?
+      "<span>Câmera em <b>"+VIEW_INFO.kind+" (~"+Math.round(VIEW_INFO.angle)+
+      "°)</b>"+(VIEW_INFO.factor>1?
+        ": ângulo de perna e tronco corrigido do achatamento":"")+"</span>":
+      VIEW_INFO&&VIEW_INFO.kind==="de lado"?
+        "<span>Câmera <b>de lado</b></span>":"");
   var notas=ok.filter(function(r){return r.nota!=null});
   document.getElementById("scoreBig").textContent=notas.length?
     Math.round(notas.reduce(function(s,r){return s+r.nota},0)/notas.length):"-";
@@ -3006,11 +3611,12 @@ function buildEffort(){
     var perdaDe=function(r){return Math.round((1-concVel(r)/concVel(fastest))*100)};
     document.getElementById("effortNotes").innerHTML=
       "<li><b>Leitura da série:</b> a perda de velocidade da "+concLbl().toLowerCase()+" chegou a <b>"+perdaDe(ult)+"%</b> na rep "+ult.n+
-      (perdaDe(ult)>=45?", faixa de esforço alto, perto do limite.":", ainda com margem de velocidade.")+"</li>"+
+      (perdaDe(ult)>=failLoss?", no limiar de falha definido ou acima dele.":
+       perdaDe(ult)>=failLoss-10?", faixa de esforço alto, perto do limite de "+failLoss+"%.":", ainda com margem de velocidade até o limiar de "+failLoss+"%.")+"</li>"+
       "<li><b>Transparência:</b> referência = rep "+fastest.n+" ("+fmt(concVel(fastest))+" °/s); queda média = "+fmt(Math.abs(slope))+" °/s por rep; limiar de falha ajustável acima. Mude o limiar e a estimativa muda junto, é faixa provável, não medição.</li>";
   }
   document.getElementById("bioFast").textContent="rep "+fastest.n+", a "+fmt(concVel(fastest))+" °/s";
-  stopEl.oninput=render;failEl.oninput=render;
+  stopEl.oninput=render;failEl.oninput=function(){render();buildBio();buildContextSummary()};
   render();
 }
 function buildBio(){
@@ -3032,6 +3638,7 @@ function buildBio(){
   var rapida=c.reduce(function(a,b){return concVel(b)>concVel(a)?b:a});
   var ult=c[c.length-1];
   var perda=Math.round((1-concVel(ult)/concVel(rapida))*100);
+  var limiarFalha=parseInt(document.getElementById("failLoss").value,10)||70;
   var fundoVar=Math.max.apply(null,c.map(function(r){return r.fundo}))-
                Math.min.apply(null,c.map(function(r){return r.fundo}));
   var items=[];
@@ -3071,7 +3678,12 @@ function buildBio(){
   if(LEG_FOCUS){
     items.push("<li><b>Perna da frente é o foco:</b> no afundo e no recuo, quem produz a força para subir é a perna da frente; no búlgaro, é a perna que está no chão. Quadríceps estendendo o joelho e glúteo estendendo o quadril dela, com foco maior em joelho e quadril; a outra perna entra como apoio, equilíbrio e um empurrão pequeno no fim. Por isso todos os ângulos desta análise são dessa perna. Tronco mais inclinado à frente aumenta o braço de momento no quadril dela (mais glúteo); tronco mais ereto e joelho avançando aumentam a demanda no joelho dela (mais quadríceps) e pedem mais dorsiflexão do tornozelo dela.</li>");
   }
-  items.push("<li><b>Alavanca e torque:</b> "+(torque[jointLabel]||torque["articulação"])+
+  var torqueTxt=(MOVEMENT_PATTERN==="stiff"||(PATTERN&&PATTERN.id==="stiff"))?
+    "No stiff, o movimento é uma dobradiça de quadril: o tronco inclina à frente como uma peça só, o quadril gira flexionando e depois estende para subir, e o joelho fica estático, só com a leve flexão de partida. Quanto mais o tronco inclina e mais o quadril gira, maior o braço de momento da carga no quadril e maior a demanda em glúteo e posterior. Se o joelho dobra junto, o exercício vira meio agachamento e a demanda foge do posterior para o quadríceps.":
+    (MOVEMENT_PATTERN==="elevacao-pelvica"||(PATTERN&&PATTERN.id==="elevacao-pelvica"))?
+    "Na elevação pélvica, quem estende o quadril contra a carga é o glúteo, com o tronco apoiado e os pés fixos: o ângulo entre o tronco e o fêmur mostra o caminho todo, de flexionado embaixo até alinhado no topo. Ganhar os últimos graus hiperextendendo a lombar não é mais extensão de quadril, é compensação: o topo bom é tronco e fêmur alinhados, perto de 180°, com o glúteo apertado.":
+    (torque[jointLabel]||torque["articulação"]);
+  items.push("<li><b>Alavanca e torque:</b> "+torqueTxt+
     " Nesta série, a "+concLbl().toLowerCase()+" (fase concêntrica, o músculo encurtando contra a carga) levou em média <b>"+fmt(concMed)+" s</b> por rep.</li>");
   items.push("<li><b>Excêntrica:</b> a "+eccLbl().toLowerCase()+" levou em média <b>"+fmt(eccMed)+" s</b> só de movimento ("+
     faixaNum(c.map(eccTempo),1," s")+" entre as reps). Na excêntrica o músculo produz força alongando, e a capacidade de força nessa fase é maior que na concêntrica: voltar controlando é onde se segura a carga no comprimento longo, sem largar o peso para a gravidade."+
@@ -3088,12 +3700,90 @@ function buildBio(){
   }
   items.push("<li><b>Fadiga, força e velocidade:</b> a velocidade da "+concLbl().toLowerCase()+" caiu de <b>"+fmt(concVel(rapida))+" °/s</b> na rep "+rapida.n+
     " para <b>"+fmt(concVel(ult))+" °/s</b> na rep "+ult.n+" (<b>perda de "+perda+"%</b>). Pela relação entre força e velocidade, conforme a fadiga reduz a capacidade de produzir força, a fase concêntrica desacelera sem você querer, mesmo mantendo a intenção de vencer a carga forte. "+
-    (perda>=40?"Perda nessa faixa é sinal de série perto do limite."
-              :perda>=20?"Perda moderada: esforço relevante, ainda com margem."
+    (perda>=limiarFalha?"Perda nessa faixa atingiu o limiar de falha de "+limiarFalha+"% definido no ajuste de RIR."
+              :perda>=limiarFalha-15?"Perda nessa faixa é sinal de série perto do limite de "+limiarFalha+"%."
+              :perda>=20?"Perda moderada: esforço relevante, ainda com margem até o limiar de "+limiarFalha+"%."
                         :"Perda pequena: série longe do limite ou intenção de velocidade variando entre reps.")+
     " A estimativa de reserva (RIR) aqui em cima sai dessa mesma leitura.</li>");
   box.innerHTML=items.join("");
 }
+
+/* ===== avaliações pedidas no padrão escrito =====
+   Inclinação do tronco (ângulo do tronco com a vertical: 0° em pé,
+   90° paralelo ao chão), quanto o quadril gira e se a articulação
+   citada como estática ficou parada mesmo. Entram nas checagens,
+   no resumo de contexto e no texto compartilhado. */
+function trunkInclinationAt(t,side){
+  if(!overlayFrames||!overlayFrames.length)return null;
+  var si=side==="R"?6:5,hi=side==="R"?12:11;
+  var aspect=(vid.videoWidth&&vid.videoHeight)?vid.videoWidth/vid.videoHeight:1;
+  var vals=[];
+  overlayFrames.forEach(function(fr){
+    if(!fr.kp||Math.abs(fr.t-t)>0.12)return;
+    var sh=fr.kp[si],hp=fr.kp[hi];
+    if(!sh||!hp||(sh.s!=null&&sh.s<0.2)||(hp.s!=null&&hp.s<0.2))return;
+    var dx=(sh.x-hp.x)*aspect,dy=sh.y-hp.y;
+    if(!dx&&!dy)return;
+    vals.push(Math.atan2(Math.abs(dx),Math.abs(dy))*180/Math.PI);
+  });
+  return vals.length?median(vals):null;
+}
+function writtenEvaluations(){
+  var w=WRITTEN_PATTERN,ok=completas(),out=[];
+  if(!w||!w.recognized||!ok.length)return out;
+  var prim=JOINTS.filter(function(j){return j.primary})[0]||JOINTS[0];
+  var side=prim?prim.side:"L";
+  if(w.trunkInclination){
+    var fundos=[],topos=[];
+    ok.forEach(function(r){
+      var f=trunkInclinationAt(r.tPico,side);
+      var tp=trunkInclinationAt(r.tDescStart!=null?r.tDescStart:r.t0,side);
+      if(f!=null)fundos.push(f);
+      if(tp!=null)topos.push(tp);
+    });
+    if(fundos.length){
+      var fundoMed=Math.round(median(fundos));
+      var topoMed=topos.length?Math.round(median(topos)):null;
+      var fundoVar=Math.round(Math.max.apply(null,fundos)-Math.min.apply(null,fundos));
+      out.push({id:"tronco-inclinacao",ok:fundoVar<=12,
+        title:"Inclinação do tronco",
+        detail:"tronco inclinou em média "+fundoMed+"° no fundo"+
+          (topoMed!=null?" e "+topoMed+"° no topo":"")+
+          " (0° é tronco em pé, 90° é tronco paralelo ao chão), variando "+
+          fundoVar+"° entre as reps no fundo."+
+          (fundoVar<=12?" Inclinação repetida rep a rep.":
+           " Inclinação mudando entre reps: o tronco não está repetindo o mesmo caminho.")});
+    }
+  }
+  if(w.hipMovement){
+    var q=JOINTS.filter(function(j){return j.joint==="quadril"})[0];
+    if(q){
+      var qs=jointSummary(q);
+      out.push({id:"quadril-giro",ok:true,
+        title:w.movement==="stiff"?"Quanto o quadril gira":"Movimento do quadril",
+        detail:"o quadril girou "+qs.ampl+"° por rep, de "+qs.topo+
+          "° na posição inicial até "+qs.fundo+"° no ponto de maior flexão."});
+    }
+  }
+  var chains={ombro:[[11,5,7],[12,6,8]],cotovelo:[[5,7,9],[6,8,10]],
+    quadril:[[5,11,13],[6,12,14]],joelho:[[11,13,15],[12,14,16]],
+    tornozelo:[[13,15,17],[14,16,18]]};
+  w.staticJoints.forEach(function(j){
+    if(!chains[j])return;
+    var medido=JOINTS.filter(function(x){return x.joint===j})[0];
+    var ampl=medido?jointSummary(medido).ampl:
+      amplMedChain(chains[j][side==="R"?1:0]);
+    var limite=j==="joelho"?10:12,meio=j==="joelho"?18:20;
+    out.push({id:"estatico-"+j,ok:ampl<=limite,
+      title:j.charAt(0).toUpperCase()+j.slice(1)+" estático",
+      detail:"o "+j+" se moveu "+ampl+"° por rep: "+
+        (ampl<=limite?"ficou estático, como pedido no padrão escrito.":
+         ampl<=meio?"mexeu pouco, mas não ficou totalmente estático.":
+         "não ficou estático, está dobrando junto e roubando o movimento.")});
+  });
+  return out;
+}
+
 function buildChecks(){
   var c=completas(),inc=activeReps().filter(function(r){return r.incompleta})[0];
   if(!c.length)return;
@@ -3113,6 +3803,8 @@ function buildChecks(){
    ["ok","Amplitude completa",faixaNum(c.map(function(r){return r.ampl}),0,"°")+" de movimento do "+jointLabel+" por repetição."],
    ["ok","Posição inicial consistente",jointLabel+" entre "+faixaNum(c.map(function(r){return r.topo}),0,"°")+" em "+faseLabel.Topo.toLowerCase()+"."]
   ];
+  writtenEvaluations().forEach(function(ev){
+    items.push([ev.ok?"ok":"warn","Avaliação pedida: "+ev.title,ev.detail])});
   if(inc)items.push(["warn","Rep "+inc.n+" incompleta","A última repetição não fechou dentro do vídeo e não entra na média nem no cálculo de esforço."]);
   document.getElementById("checkList").innerHTML=items.map(function(i){
     return '<li><span class="ic '+i[0]+'">'+(i[0]==="ok"?"✓":"!")+'</span><div>'+
@@ -3135,9 +3827,231 @@ function buildFocusNote(){
   box.innerHTML='<span class="ft">Observação: a análise é da perna da FRENTE</span>'+
     'O app reconheceu a base afastada neste vídeo: no afundo e no recuo, quem faz a força é a <b>perna da frente</b>; no búlgaro, é a <b>perna que está no chão</b>. A outra perna é só apoio e equilíbrio. Por isso a contagem das repetições, os ângulos ('+jointsLabel()+', com foco maior em joelho e quadril), a velocidade e a nota foram medidos <b>nessa perna</b>, e os traços sobre o vídeo acompanham ela. Confira no vídeo se os traços estão mesmo nela; se ela estiver escondida atrás da outra, filme de novo do outro lado, com ela voltada para a câmera.';
 }
+
+/* ===== resumo de contexto da série =====
+   Junta amplitude, velocidade, RIR estimado, compensação e nota por
+   repetição numa leitura só: por que a série foi boa, por que não
+   foi tão boa e se daria para ir mais. O RIR usa o mesmo método e o
+   mesmo limiar de falha da área de esforço, então mexer no limiar
+   atualiza o resumo junto. */
+function effortEstimate(){
+  var rows=completas();
+  var failEl=document.getElementById("failLoss");
+  var failLoss=failEl?(parseInt(failEl.value,10)||70):70;
+  if(rows.length<2)return{rows:rows,failLoss:failLoss,rir:null,perda:null,
+    fastest:null,ult:rows[rows.length-1]||null,slope:0};
+  var fastest=rows.reduce(function(a,b){return concVel(b)>concVel(a)?b:a});
+  var ult=rows[rows.length-1];
+  var perda=concVel(fastest)?Math.round((1-concVel(ult)/concVel(fastest))*100):0;
+  var rir=null,slope=0;
+  if(rows.length>=3){
+    var seg=rows.filter(function(r){return r.n>=fastest.n});
+    var mx=seg.reduce(function(s2,r){return s2+r.n},0)/seg.length;
+    var my=seg.reduce(function(s2,r){return s2+concVel(r)},0)/seg.length;
+    var den=seg.reduce(function(s2,r){return s2+(r.n-mx)*(r.n-mx)},0);
+    slope=den?seg.reduce(function(s2,r){return s2+(r.n-mx)*(concVel(r)-my)},0)/den:0;
+    if(slope<-0.5){
+      var vFail=concVel(fastest)*(1-failLoss/100);
+      rir=Math.max(0,(concVel(ult)-vFail)/Math.abs(slope));
+    }
+  }
+  return{rows:rows,failLoss:failLoss,rir:rir,perda:perda,
+    fastest:fastest,ult:ult,slope:slope};
+}
+function rirFaixa(v){
+  if(v==null)return"-";
+  if(v>=6.5)return"6 ou mais";
+  var lo=Math.max(0,Math.floor(v)),hi=Math.ceil(v);
+  return lo===hi?String(lo):lo+" a "+hi;
+}
+function contextSummaryData(){
+  var ok=completas();
+  if(!ok.length)return null;
+  var act=activeReps(),inc=act.length-ok.length;
+  var notas=ok.filter(function(r){return r.nota!=null});
+  var media=notas.length?Math.round(notas.reduce(function(a,r){return a+r.nota},0)/notas.length):null;
+  var pior=notas.length?notas.reduce(function(a,b){return b.nota<a.nota?b:a}):null;
+  var melhor=notas.length?notas.reduce(function(a,b){return b.nota>a.nota?b:a}):null;
+  var amplMed=Math.round(median(ok.map(function(r){return r.ampl})));
+  var amplVar=Math.max.apply(null,ok.map(function(r){return r.ampl}))-
+              Math.min.apply(null,ok.map(function(r){return r.ampl}));
+  var fundoVar=Math.max.apply(null,ok.map(function(r){return r.fundo}))-
+               Math.min.apply(null,ok.map(function(r){return r.fundo}));
+  var topoMed=Math.round(median(ok.map(function(r){return r.topo})));
+  var fundoMed=Math.round(median(ok.map(function(r){return r.fundo})));
+  var eccMed=ok.reduce(function(a,r){return a+eccTempo(r)},0)/ok.length;
+  var alvoEcc=activeEx&&activeEx.alvoEcc?activeEx.alvoEcc:0.9;
+  var est=effortEstimate(),alerts=compensationAlerts(),evals=writtenEvaluations();
+  var ult=ok[ok.length-1];
+  var notasFim=notas.slice(-2);
+  var mediaFim=notasFim.length?Math.round(notasFim.reduce(function(a,r){return a+r.nota},0)/notasFim.length):null;
+  var amplIni=null,amplFim=null,quedaAmpl=0;
+  if(ok.length>=4){
+    amplIni=ok.slice(0,2).reduce(function(a,r){return a+r.ampl},0)/2;
+    amplFim=ok.slice(-2).reduce(function(a,r){return a+r.ampl},0)/2;
+    quedaAmpl=amplIni>0?Math.round((1-amplFim/amplIni)*100):0;
+  }
+  var motivos={};
+  ok.forEach(function(r){
+    (r.motivoNota||"").split(";").forEach(function(m){
+      m=m.trim().replace(/\s*\([^)]*\)\s*$/,"");
+      if(m&&m!=="excêntrica controlada e amplitude repetida")
+        motivos[m]=(motivos[m]||0)+1;
+    });
+  });
+  var motivoTop=Object.keys(motivos).sort(function(a,b){return motivos[b]-motivos[a]})[0]||null;
+
+  var boa=[],nao=[],mais=[];
+  /* por que foi boa */
+  if(media!=null&&media>=80)
+    boa.push("<b>Nota do contexto "+media+"/100</b>, com as reps entre <b>"+
+      (pior?pior.nota:"-")+" e "+(melhor?melhor.nota:"-")+"</b>"+
+      (melhor?", melhor na rep "+melhor.n:"")+
+      (pior&&pior.nota>=80?". A execução se repetiu sem desmontar."
+                          :". O começo mostrou o padrão certo; o fim é onde ele escapou."));
+  else if(media!=null)
+    boa.push("A série fechou <b>"+ok.length+" rep(s) completa(s)</b> com nota média de <b>"+
+      media+"/100</b>"+(melhor?", e a rep "+melhor.n+" mostrou o padrão certo, com nota "+melhor.nota:"")+
+      ": é esse padrão que precisa virar o normal da série.");
+  evals.filter(function(ev){return ev.ok}).forEach(function(ev){
+    boa.push("<b>"+escapeHtml(ev.title)+":</b> "+escapeHtml(ev.detail))});
+  if(amplVar<=12)
+    boa.push("<b>Amplitude consistente:</b> "+jointLabel+" com amplitude média de <b>"+amplMed+
+      "°</b> por rep, de <b>"+topoMed+"°</b> até <b>"+fundoMed+"°</b>, variando só <b>"+amplVar+
+      "°</b> entre a menor e a maior rep. Mesmo caminho, estímulo comparável rep a rep.");
+  if(eccMed>=alvoEcc*1.05)
+    boa.push("<b>Excêntrica controlada:</b> "+eccLbl().toLowerCase()+" com média de <b>"+fmt(eccMed)+
+      " s</b> só de movimento, sem largar a carga na volta.");
+  if(!alerts.length)
+    boa.push("<b>Sem compensação detectada:</b> nenhuma outra articulação roubou o movimento de forma relevante nesta leitura.");
+  if(est.perda!=null&&est.perda>=20&&est.fastest)
+    boa.push("<b>Esforço de verdade:</b> a velocidade da "+concLbl().toLowerCase()+" caiu de <b>"+
+      fmt(concVel(est.fastest))+" °/s</b> na rep "+est.fastest.n+" para <b>"+fmt(concVel(ult))+
+      " °/s</b> na rep "+ult.n+", <b>perda de "+est.perda+"%</b>. Essa desaceleração involuntária é o sinal de proximidade da falha.");
+  else if(est.perda!=null&&est.fastest&&ok.length>=3)
+    boa.push("<b>Velocidade mantida:</b> a "+concLbl().toLowerCase()+" perdeu só <b>"+est.perda+
+      "%</b> de velocidade da rep mais rápida ("+est.fastest.n+") até a última, sinal de padrão sob controle do começo ao fim.");
+  if(!boa.length)
+    boa.push("A série fechou <b>"+ok.length+" rep(s) completa(s)</b> com amplitude média de <b>"+
+      amplMed+"°</b> no "+jointLabel+": o movimento aconteceu, e os pontos abaixo mostram onde ele perdeu qualidade.");
+
+  /* por que não foi tão boa */
+  if(media!=null&&media<80)
+    nao.push("<b>Nota média de "+media+"/100</b>"+
+      (pior?", puxada para baixo pela rep "+pior.n+", com nota "+pior.nota+
+        (pior.motivoNota?" ("+escapeHtml(pior.motivoNota)+")":""):"")+
+      ". Não é falta de esforço, é padrão de execução para ajustar.");
+  else if(pior&&pior.nota<85)
+    nao.push("A rep mais fraca foi a <b>"+pior.n+", nota "+pior.nota+"</b>"+
+      (pior.motivoNota?" ("+escapeHtml(pior.motivoNota)+")":"")+
+      ", contra média de <b>"+media+"/100</b>: é nela que o padrão escapou.");
+  if(motivoTop&&motivos[motivoTop]>=2)
+    nao.push("O desconto que mais se repetiu na nota foi <b>"+escapeHtml(motivoTop)+"</b>, em <b>"+
+      motivos[motivoTop]+" rep(s)</b>: corrigir isso sobe a nota da série inteira.");
+  alerts.slice(0,2).forEach(function(a){
+    nao.push("<b>Compensação, "+escapeHtml(a.title.toLowerCase())+":</b> "+escapeHtml(a.detail));
+  });
+  evals.filter(function(ev){return !ev.ok}).forEach(function(ev){
+    nao.push("<b>"+escapeHtml(ev.title)+":</b> "+escapeHtml(ev.detail))});
+  if(amplVar>12)
+    nao.push("<b>Amplitude inconsistente:</b> variou <b>"+amplVar+"°</b> entre a menor e a maior rep, com o fundo variando <b>"+
+      fundoVar+"°</b>. Quando a profundidade muda, muda o estímulo e a série fica menos comparável consigo mesma.");
+  if(quedaAmpl>=15)
+    nao.push("<b>Amplitude encurtando no fim:</b> caiu de <b>"+Math.round(amplIni)+"°</b> nas primeiras reps para <b>"+
+      Math.round(amplFim)+"°</b> nas últimas, <b>"+quedaAmpl+"% a menos</b>. É o padrão se perdendo com a fadiga.");
+  if(eccMed<alvoEcc)
+    nao.push("<b>Excêntrica rápida:</b> média de <b>"+fmt(eccMed)+" s</b> na "+eccLbl().toLowerCase()+
+      ", abaixo do alvo de <b>"+fmt(alvoEcc)+" s</b>. Parte do estímulo da volta está sendo desperdiçada.");
+  if(inc)
+    nao.push("Ficou <b>"+inc+" rep incompleta</b> fora das médias: ela não fechou dentro do vídeo, então não entra na nota nem no RIR.");
+  if(chainPct&&chainPct<70)
+    nao.push("<b>Leitura menos confiável:</b> a articulação principal apareceu em só <b>"+
+      Math.round(chainPct)+"%</b> dos quadros. Antes de mexer no treino por causa destes números, vale filmar de novo com ela o tempo todo no quadro.");
+  if(!nao.length)
+    nao.push("Nenhum limitador relevante nesta leitura: nota, amplitude de <b>"+amplMed+
+      "°</b>, excêntrica de <b>"+fmt(eccMed)+" s</b> e compensação ficaram dentro do esperado. O próximo passo é progressão, não correção.");
+
+  /* daria para ir mais? */
+  var padraoFimOk=(mediaFim==null||mediaFim>=80)&&quedaAmpl<15;
+  if(ok.length<3)
+    mais.push("Com <b>"+ok.length+" rep(s) completa(s)</b> não dá para estimar o RIR pela perda de velocidade: precisa de pelo menos 3. Filme a série inteira para essa leitura sair.");
+  else if(est.rir!=null&&est.rir>=3)
+    mais.push("<b>Daria, com margem:</b> RIR estimado de <b>"+rirFaixa(est.rir)+" rep(s)</b> no fim da série. A perda de velocidade foi de <b>"+
+      est.perda+"%</b>, ainda longe do limiar de falha de <b>"+est.failLoss+"%</b>."+
+      (padraoFimOk?" E o padrão aguentou: nota média de <b>"+mediaFim+"/100</b> nas últimas reps, sem a amplitude desmontar. Dá para buscar mais reps ou um pouco mais de carga na próxima série, mantendo esse padrão."
+                 :" A margem de velocidade existe, mas o padrão já caiu no fim: ir mais só vale mantendo amplitude e sem compensação, senão as reps extras reforçam o erro."));
+  else if(est.rir!=null&&est.rir>=1)
+    mais.push("<b>Daria pouco:</b> RIR estimado de <b>"+rirFaixa(est.rir)+" rep(s)</b>. A perda de velocidade chegou a <b>"+
+      est.perda+"%</b>, a caminho do limiar de falha de <b>"+est.failLoss+"%</b>."+
+      (padraoFimOk?" Com a nota das últimas reps em <b>"+mediaFim+"/100</b>, caberia tentar mais 1 rep mantendo o padrão, sem deixar a amplitude encurtar."
+                 :" Como o padrão já caiu no fim, essas reps extras provavelmente sairiam com compensação: melhor parar aqui e progredir na próxima série."));
+  else if(est.rir!=null)
+    mais.push("<b>Praticamente não:</b> RIR estimado de <b>"+rirFaixa(est.rir)+" rep(s)</b>, com perda de velocidade de <b>"+
+      est.perda+"%</b> contra o limiar de falha de <b>"+est.failLoss+"%</b>. A série terminou perto do limite: mais reps sairiam com amplitude curta ou compensação.");
+  else
+    mais.push("A velocidade da "+concLbl().toLowerCase()+" praticamente não caiu (perda de <b>"+
+      (est.perda==null?"-":est.perda)+"%</b>), então o RIR não sai por esse método. Isso costuma ser sinal de <b>série longe do limite</b> ou de intenção de velocidade variando entre reps: daria para testar mais reps mantendo o mesmo padrão e conferir a queda na próxima leitura.");
+  if(est.fastest&&ok.length>=3)
+    mais.push("Base da estimativa: rep mais rápida foi a <b>"+est.fastest.n+"</b>, a <b>"+
+      fmt(concVel(est.fastest))+" °/s</b>; a última fechou a <b>"+fmt(concVel(ult))+" °/s</b>"+
+      (mediaFim!=null?", com nota média de <b>"+mediaFim+"/100</b> nas últimas reps":"")+
+      ". RIR é faixa provável, não medição exata.");
+
+  var verdict,verdictSub;
+  var pertoLimite=est.rir!=null&&est.rir<1;
+  var comMargem=est.rir!=null&&est.rir>=3;
+  if(media!=null&&media>=85&&!alerts.length&&pertoLimite)
+    verdict="Série boa e perto do limite";
+  else if(media!=null&&media>=85&&!alerts.length&&comMargem)
+    verdict="Série boa, com margem para ir mais";
+  else if(media!=null&&media>=85&&!alerts.length)
+    verdict="Série boa, padrão mantido";
+  else if(media!=null&&media>=70)
+    verdict="Série boa no esforço, com pontos de execução para ajustar";
+  else
+    verdict="Série com padrão para corrigir antes de progredir";
+  verdictSub="<b>"+escapeHtml(exerciseLabel)+"</b> · <b>"+ok.length+" rep(s) completa(s)</b>"+
+    (inc?" + "+inc+" incompleta":"")+
+    (media!=null?" · nota do contexto <b>"+media+"/100</b>":"")+
+    " · amplitude média do "+jointLabel+" <b>"+amplMed+"°</b>"+
+    (est.perda!=null&&ok.length>=2?" · perda de velocidade <b>"+est.perda+"%</b>":"")+
+    (est.rir!=null?" · RIR estimado <b>"+rirFaixa(est.rir)+"</b>":"")+
+    (alerts.length?" · <b>"+alerts.length+" alerta(s) de compensação</b>":" · sem compensação detectada")+".";
+  return{verdict:verdict,verdictSub:verdictSub,
+    boa:boa.slice(0,5),nao:nao.slice(0,5),mais:mais.slice(0,3)};
+}
+function buildContextSummary(){
+  var card=document.getElementById("contextSummaryCard");
+  if(!card)return;
+  var data=contextSummaryData();
+  if(!data){card.classList.add("hidden");return}
+  card.classList.remove("hidden");
+  document.getElementById("summaryVerdict").textContent=data.verdict;
+  document.getElementById("summaryVerdictSub").innerHTML=data.verdictSub;
+  document.getElementById("summaryBoa").innerHTML=
+    data.boa.map(function(t){return "<li>"+t+"</li>"}).join("");
+  document.getElementById("summaryNao").innerHTML=
+    data.nao.map(function(t){return "<li>"+t+"</li>"}).join("");
+  document.getElementById("summaryMais").innerHTML=
+    data.mais.map(function(t){return "<li>"+t+"</li>"}).join("");
+}
+function contextSummaryText(){
+  var data=contextSummaryData();
+  if(!data)return[];
+  function limpo(t){return t.replace(/<[^>]+>/g,"")}
+  var lines=["","Resumo de contexto da série: "+data.verdict,
+    limpo(data.verdictSub),"Por que a série foi boa:"];
+  data.boa.forEach(function(t){lines.push("- "+limpo(t))});
+  lines.push("Por que não foi tão boa:");
+  data.nao.forEach(function(t){lines.push("- "+limpo(t))});
+  lines.push("Daria para ir mais?");
+  data.mais.forEach(function(t){lines.push("- "+limpo(t))});
+  return lines;
+}
+
 function rebuildAll(){
   buildMeta();buildFocusNote();buildCompAlert();buildTicks();buildJointCards();buildChart();buildReps();buildCmpChart();buildAB();
-  buildInsights();buildEffort();buildBio();buildChecks();buildCompareExec();buildHistory();syncCorrectPoint();
+  buildInsights();buildEffort();buildBio();buildChecks();buildContextSummary();buildCompareExec();buildHistory();syncCorrectPoint();
   lastRep=0;lastFase="";lastAng=-1;lastOverlayT=-1;
 }
 
@@ -3429,14 +4343,31 @@ function loadScript(src){
     document.head.appendChild(s);
   });
 }
+var DETECTOR_MULTI=false;
 function getDetector(){
   if(!detectorPromise){
     detectorPromise=(async function(){
       if(!window.tf)await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js");
       if(!window.poseDetection)await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js");
       try{await withTimeout(tf.setBackend("webgl"),8000)}catch(e){/* segue no backend padrão */}
-      return withTimeout(poseDetection.createDetector(poseDetection.SupportedModels.MoveNet,{
-        modelType:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING}),60000);
+      /* multipose: lê todas as pessoas do quadro e o rastreio trava
+         na principal, ignorando quem passa no fundo. Antes era uma
+         pessoa só por quadro e quem passava atrás roubava a
+         marcação no meio da série. Se o multipose não carregar neste
+         aparelho, volta para o de uma pessoa, com a mesma trava de
+         continuidade segurando os saltos */
+      try{
+        var multi=await withTimeout(poseDetection.createDetector(
+          poseDetection.SupportedModels.MoveNet,{
+            modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING}),60000);
+        DETECTOR_MULTI=true;
+        return multi;
+      }catch(e){
+        DETECTOR_MULTI=false;
+        return withTimeout(poseDetection.createDetector(
+          poseDetection.SupportedModels.MoveNet,{
+            modelType:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING}),60000);
+      }
     })();
     detectorPromise.catch(function(){detectorPromise=null});
   }
@@ -3507,9 +4438,11 @@ async function handleFile(file){
   CURRENT_FILE_NAME=file.name;
   if(window.resetCorrection)resetCorrection();
   overlayFrames=null;JOINTS=[];LEG_FOCUS=null;UNI_FOCUS=null;lastJointTxt="";
+  TRACK_INFO=null;VIEW_INFO=null;
   document.getElementById("hudJoints").classList.add("hidden");
   document.getElementById("focusNote").classList.add("hidden");
   document.getElementById("compAlert").classList.add("hidden");
+  document.getElementById("contextSummaryCard").classList.add("hidden");
   document.getElementById("jointGrid").innerHTML="";
   document.getElementById("resultsWrap").classList.remove("hidden");
   document.getElementById("togChooser").classList.add("hidden");
@@ -3587,12 +4520,15 @@ async function handleFile(file){
       sctx.drawImage(vid,0,0,scan.width,scan.height);
       fonte=scan;fw=scan.width;fh=scan.height;
     }
-    return detector.estimatePoses(fonte,{maxPoses:1,flipHorizontal:false})
+    /* todas as pessoas do quadro: quem é a principal e quem só está
+       passando no fundo é decidido depois, pelo rastreio */
+    return detector.estimatePoses(fonte,{
+        maxPoses:DETECTOR_MULTI?4:1,flipHorizontal:false})
       .then(function(poses){
-        if(poses&&poses[0]&&poses[0].keypoints)
-          return poses[0].keypoints.map(function(pp){
-            return{x:pp.x/(fw||1),y:pp.y/(fh||1),s:pp.score||0}});
-        return null;
+        return (poses||[]).filter(function(p){return p&&p.keypoints})
+          .map(function(p){
+            return p.keypoints.map(function(pp){
+              return{x:pp.x/(fw||1),y:pp.y/(fh||1),s:pp.score||0}})});
       });
   }
   var lastPctShown=-1;
@@ -3606,7 +4542,10 @@ async function handleFile(file){
     return new Promise(function(resolve){
       var frames=[],busy=false,done=false,lastT=-1,erros=0;
       var lastFrameAt=performance.now();
-      var rateA=DUR>50?2.5:DUR>28?2:1.5;
+      /* leitura um pouco mais lenta que antes: o detector multipose
+         é mais pesado e quadros mais juntos seguram a trava na
+         pessoa principal quando alguém cruza o fundo */
+      var rateA=DUR>50?2:DUR>28?1.6:1.25;
       function finish(val){
         if(done)return;done=true;
         clearInterval(watch);
@@ -3626,8 +4565,8 @@ async function handleFile(file){
         try{vid.requestVideoFrameCallback(onFrame)}catch(e){}
         if(busy||t-lastT<0.035)return;
         busy=true;lastT=t;
-        estimateKp().then(function(kp){
-          frames.push({t:t,kp:kp});busy=false;analysisProgress(t);
+        estimateKp().then(function(poses){
+          frames.push({t:t,poses:poses});busy=false;analysisProgress(t);
         }).catch(function(){
           busy=false;erros++;
           if(erros>=12)finish(frames.length>=24?frames:null);
@@ -3656,13 +4595,13 @@ async function handleFile(file){
       var t=Math.min(DUR-0.03,i*step);
       await seekTo(t);
       if(token!==analysisToken)return null;
-      var kp=null;
-      try{kp=await estimateKp();errosSeguidos=0}
+      var poses=[];
+      try{poses=await estimateKp();errosSeguidos=0}
       catch(e){
         errosSeguidos++;
         if(errosSeguidos>=12)return frames.length>=24?frames:null;
       }
-      frames.push({t:t,kp:kp});
+      frames.push({t:t,poses:poses});
       analysisProgress(t);
     }
     return frames;
@@ -3686,13 +4625,21 @@ async function handleFile(file){
     failPanels();return;
   }
   frames.sort(function(a,b){return a.t-b.t});
+  var aspect=(vid.videoWidth&&vid.videoHeight)?
+    vid.videoWidth/vid.videoHeight:1;
+  /* trava o rastreio na pessoa principal: quem passa no fundo vira
+     outra trilha e sai da leitura, em vez de roubar a marcação */
+  var tracked=trackSubject(frames,aspect);
+  frames=tracked.frames;TRACK_INFO=tracked.info;
   var detected=frames.filter(function(f){return f.kp}).length;
+  /* ponto colado em outra pessoa ou na máquina perde a confiança e
+     o ângulo daquele quadro é interpolado dos vizinhos */
+  rejectBoneOutliers(frames,aspect);
   /* antes de desenhar e de medir: tira a tremida quadro a quadro dos
      pontos, para a linha ficar parada quando a perna está parada e
      acompanhar sem atraso quando ela se move. Ângulo e repetições
      saem dos mesmos pontos estabilizados que a pessoa vê na tela */
-  stabilizeFrames(frames,
-    (vid.videoWidth&&vid.videoHeight)?vid.videoWidth/vid.videoHeight:1);
+  stabilizeFrames(frames,aspect);
   setProgress(null);showCancel(false);
   vid.pause();setRate(1);
   try{vid.currentTime=0}catch(e){}
@@ -3703,6 +4650,7 @@ async function handleFile(file){
 function failPanels(){
   REPS=[];JOINTS=[];LEG_FOCUS=null;UNI_FOCUS=null;lastJointTxt="";
   document.getElementById("compAlert").classList.add("hidden");
+  document.getElementById("contextSummaryCard").classList.add("hidden");
   document.getElementById("hudJoints").classList.add("hidden");
   document.getElementById("focusNote").classList.add("hidden");
   setProgress(null);showCancel(false);
@@ -3719,11 +4667,24 @@ function chainStats(chain,invert){
      vídeo só do braço, os pontos valem menos que no corpo inteiro,
      mas o movimento continua legível. */
   var aspect=(vid.videoWidth&&vid.videoHeight)?vid.videoWidth/vid.videoHeight:1;
+  /* câmera em diagonal achata o movimento da perna e do tronco na
+     horizontal: estica o x de volta em parte, ao redor do centro do
+     corpo, para o ângulo sair perto do real. Só perna e tronco
+     (vértice quadril, joelho ou tornozelo); braço fica como está */
+  var corrF=(VIEW_INFO&&VIEW_INFO.factor>1&&
+    [11,12,13,14,15,16].indexOf(chain[1])>=0)?VIEW_INFO.factor:1;
   var angles=[],valid=[],conf=0,confN=0;
   overlayFrames.forEach(function(fr){
     var a=null;
     if(fr.kp){
-      var p=chain.map(function(i){var q=fr.kp[i];return q?{x:q.x*aspect,y:q.y,s:q.s}:null});
+      var cxF=VIEW_INFO?VIEW_INFO.cx*aspect:0.5*aspect;
+      if(corrF>1){
+        var hL=fr.kp[11],hR=fr.kp[12];
+        if(hL&&hR&&hL.s>0.25&&hR.s>0.25)cxF=(hL.x+hR.x)/2*aspect;
+      }
+      var p=chain.map(function(i){var q=fr.kp[i];
+        return q?{x:corrF>1?diagonalCorrectX(q.x*aspect,cxF,corrF)
+                            :q.x*aspect,y:q.y,s:q.s}:null});
       p.forEach(function(q){if(q){conf+=q.s;confN++}});
       if(p.every(function(q){return q&&q.s>0.15}))a=angleDeg(p[0],p[1],p[2]);
     }
@@ -3852,7 +4813,9 @@ function detectJoints(primaryJoint,primaryChain){
      ficar fora: é a amplitude delas que diz qual padrão é o exercício */
   var med={};
   JOINT_DEFS.forEach(function(def){
-    if(def.joint===primaryJoint||def.regiao!==pDef.regiao)return;
+    if(def.joint===primaryJoint)return;
+    if(def.regiao!==pDef.regiao&&
+       !(WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.indexOf(def.joint)>=0))return;
     var sides=side==="L"?["L","R"]:["R","L"],best=null;
     sides.forEach(function(sd){
       var ser=seriesFor(def[sd],false);
@@ -3884,9 +4847,20 @@ function detectJoints(primaryJoint,primaryChain){
   });
   function ampl(j){return med[j]?med[j].amplMed:0}
   var incluir={},foco={};
-  if(MOVEMENT_PATTERN==="lombar"||MOVEMENT_PATTERN==="abdomen"||
-     MOVEMENT_PATTERN==="panturrilha"||primaryJoint==="tronco"){
-    /* padrão escolhido manda: lombar só o quadril, abdômen só a
+  if(WRITTEN_PATTERN&&WRITTEN_PATTERN.recognized&&WRITTEN_PATTERN.joints.length){
+    /* o texto manda: entram exatamente as articulações escritas,
+       mesmo as que se movem pouco, e nenhuma outra */
+    WRITTEN_PATTERN.joints.forEach(function(j){
+      if(j!==primaryJoint)incluir[j]=0});
+    if(WRITTEN_PATTERN.joints.indexOf("quadril")>=0&&
+       WRITTEN_PATTERN.joints.indexOf("joelho")>=0){
+      foco.quadril=true;foco.joelho=true;
+    }
+  }else if(MOVEMENT_PATTERN==="lombar"||MOVEMENT_PATTERN==="abdomen"||
+     MOVEMENT_PATTERN==="panturrilha"||MOVEMENT_PATTERN==="elevacao-pelvica"||
+     primaryJoint==="tronco"){
+    /* padrão escolhido manda: lombar só o quadril, elevação pélvica
+       somente o quadril (tronco em relação ao fêmur), abdômen só a
        curvatura do tronco, panturrilha só o tornozelo */
   }else if(primaryJoint==="tornozelo"){
     /* panturrilha: só o tornozelo */
@@ -3935,7 +4909,9 @@ function detectJoints(primaryJoint,primaryChain){
     if(st.coverage<def.minCov||st.avgConf<def.minConf)return;
     /* movimento acompanhando o ritmo da principal (tornozelo se move
        menos e com mais ruído, por isso o piso de correlação menor) */
-    if(m.corr<(jn==="tornozelo"?0.35:0.45))return;
+    var corrMin=(WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.indexOf(jn)>=0)?0.12:
+      (jn==="tornozelo"?0.35:0.45);
+    if(m.corr<corrMin)return;
     joints.push({joint:jn,chain:def[m.side],side:m.side,color:def.color,
       primary:false,foco:!!foco[jn],times:m.ser.times,angles:m.ser.angles});
   });
@@ -3948,20 +4924,27 @@ function computeFromFrames(recalc){
   var frames=overlayFrames;
   if(!frames||!frames.length)return;
   var ex=exercise,best=null;
+  /* ângulo da câmera estimado antes de medir: em diagonal, a
+     correção do achatamento e o lado voltado para a câmera entram
+     em todas as leituras abaixo */
+  VIEW_INFO=estimateView(frames,
+    (vid.videoWidth&&vid.videoHeight)?vid.videoWidth/vid.videoHeight:1);
   /* afundo/búlgaro: reconhece a base afastada antes de escolher a
      articulação, para forçar a análise na perna da frente */
   var pat=movementPattern();
   /* base afastada e unilateral só fazem sentido em inferiores (ou
-     no automático): em panturrilha, abdômen, lombar e superiores
-     eles forçariam a perna errada */
-  LEG_FOCUS=(MOVEMENT_PATTERN==="auto"||MOVEMENT_PATTERN==="inferiores")?
+     no automático): em elevação pélvica, panturrilha, abdômen,
+     lombar e superiores eles forçariam a perna errada */
+  LEG_FOCUS=((MOVEMENT_PATTERN==="auto"&&!WRITTEN_PATTERN)||
+    (WRITTEN_PATTERN&&WRITTEN_PATTERN.opt==="agachar"))?
     splitLegInfo(frames,
       (vid.videoWidth&&vid.videoHeight)?vid.videoWidth/vid.videoHeight:1):null;
   /* unilateral de perna (leg press unilateral, agachamento unilateral):
      sem base afastada, se um joelho se mover bem mais que o outro, a
      análise é da perna com mais movimento */
   UNI_FOCUS=null;
-  if(!LEG_FOCUS&&(MOVEMENT_PATTERN==="auto"||MOVEMENT_PATTERN==="inferiores")){
+  if(!LEG_FOCUS&&((MOVEMENT_PATTERN==="auto"&&!WRITTEN_PATTERN)||
+     (WRITTEN_PATTERN&&WRITTEN_PATTERN.opt==="agachar"))){
     var kneeL=chainStats([11,13,15],false).range,
         kneeR=chainStats([12,14,16],false).range;
     if(Math.max(kneeL,kneeR)>=35&&
@@ -3975,9 +4958,12 @@ function computeFromFrames(recalc){
     return sd===UNI_FOCUS.side?1.5:0.55;
   }
   if(ex.id==="auto"){
-    var candList=MOVEMENT_PATTERN==="abdomen"?
+    var candJoints=WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.length?
+      WRITTEN_PATTERN.joints:pat.joints;
+    var candList=MOVEMENT_PATTERN==="abdomen"||
+      (candJoints&&candJoints.length===1&&candJoints[0]==="tronco")?
       [{joint:"tronco",chains:[[5,11,13],[6,12,14]]}]:
-      pat.joints?AUTO_CANDIDATES.filter(function(c){return pat.joints.indexOf(c.joint)>=0}):
+      candJoints?AUTO_CANDIDATES.filter(function(c){return candJoints.indexOf(c.joint)>=0}):
       AUTO_CANDIDATES;
     candList.forEach(function(cand){
       cand.chains.forEach(function(chain){
@@ -3986,8 +4972,10 @@ function computeFromFrames(recalc){
         var res=detectReps(ser.times,ser.angles,DUR,"desc",
           {minRange:pat.minRange||16,minProm:pat.minProm||8});
         var score=(AUTO_PRIOR[cand.joint]||0.8)*
+          (WRITTEN_PATTERN&&WRITTEN_PATTERN.primary?
+            (cand.joint===WRITTEN_PATTERN.primary?1.7:0.7):1)*
           legFocusFactor(cand.joint,chain,LEG_FOCUS)*
-          uniFactor(cand.joint,chain)*
+          uniFactor(cand.joint,chain)*nearSideFactor(chain)*
           Math.sqrt(Math.max(0,ser.stats.coverage))*
           (0.4+0.6*ser.stats.avgConf)*
           (0.08+cycleQuality(res));
@@ -3996,8 +4984,10 @@ function computeFromFrames(recalc){
       });
     });
     if(!best){failPanels();return}
-    ex={id:"auto",label:MOVEMENT_PATTERN!=="auto"?
-          pat.label+" · "+best.cand.joint:"Articulação detectada: "+best.cand.joint,
+    ex={id:"auto",label:WRITTEN_PATTERN&&WRITTEN_PATTERN.recognized?
+          WRITTEN_PATTERN.label:
+          MOVEMENT_PATTERN!=="auto"?pat.label+" · "+best.cand.joint:
+          "Articulação detectada: "+best.cand.joint,
         joint:best.cand.joint,chainL:best.chain,chainR:best.chain,
         invert:!!best.cand.invert,fases:exercise.fases,pausa:exercise.pausa,
         conc:exercise.conc,parte:pat.parte||exercise.parte};
@@ -4008,6 +4998,7 @@ function computeFromFrames(recalc){
       if(!ser.angles)return;
       var res=detectReps(ser.times,ser.angles,DUR,ex.conc==="desc"?"sub":"desc",ex);
       var score=legFocusFactor(ex.joint,chain,LEG_FOCUS)*
+        nearSideFactor(chain)*
         Math.sqrt(Math.max(0,ser.stats.coverage))*
         (0.4+0.6*ser.stats.avgConf)*(0.08+cycleQuality(res));
       if(!best||score>best.score)
@@ -4032,10 +5023,12 @@ function computeFromFrames(recalc){
   var res=best.res;
   if(res.error){
     document.getElementById("statusBox").scrollIntoView({block:"center"});
-    setStatus("Li o movimento, mas não identifiquei repetições nesse vídeo no padrão "+pat.label+" (variação do "+ex.joint+" de só "+Math.round(res.range||0)+"°). Confira se "+ex.parte+" ficou visível a série toda, de lado, corpo inteiro não é necessário."+
+    setStatus("Li o movimento, mas não identifiquei repetições nesse vídeo no padrão "+patternDisplayLabel()+" (variação do "+ex.joint+" de só "+Math.round(res.range||0)+"°). Confira se "+ex.parte+" ficou visível a série toda, de lado, corpo inteiro não é necessário."+
       (MOVEMENT_PATTERN==="panturrilha"?" Na panturrilha, o calcanhar precisa subir e descer dentro do quadro, com a ponta do pé aparecendo.":"")+
       (MOVEMENT_PATTERN==="abdomen"?" No abdômen, tronco, quadril e joelhos precisam aparecer para ler a curvatura do tronco.":"")+
-      " Se o padrão estiver errado, toque no padrão certo acima: a análise refaz sem enviar o vídeo de novo. O vídeo continua reproduzível no 1×.","err");
+      (MOVEMENT_PATTERN==="elevacao-pelvica"?" Na elevação pélvica, ombro, quadril e joelho do mesmo lado precisam aparecer a série toda, de lado, sem a barra ou as anilhas esconderem o quadril: é esse trio que forma o ângulo entre o tronco e o fêmur.":"")+
+      (MOVEMENT_PATTERN==="stiff"?" No stiff, ombro, quadril e joelho precisam aparecer a série toda, de lado: é o trio que mostra a inclinação do tronco, quanto o quadril gira e se o joelho está estático.":"")+
+      " Se o padrão escrito estiver errado, edite o texto acima: a análise refaz sem enviar o vídeo de novo. O vídeo continua reproduzível no 1×.","err");
     failPanels();return;
   }
   REPS=res.reps;rejectedCount=res.rejected||0;
@@ -4078,9 +5071,24 @@ function computeFromFrames(recalc){
     (rejectedCount?". "+rejectedCount+" movimento(s) de posicionamento/ajuste ficaram fora da conta":"")+
     (LEG_FOCUS?". Base afastada reconhecida: a análise foi feita na PERNA DA FRENTE (afundo e recuo; no búlgaro, a perna que está no chão), que é o foco do exercício, a de trás é só apoio":"")+
     (UNI_FOCUS?". Exercício unilateral de perna reconhecido: a análise foi feita na perna com mais movimento":"")+
+    (TRACK_INFO&&TRACK_INFO.otherPct>=3?
+      ". Outra pessoa apareceu no fundo em "+Math.round(TRACK_INFO.otherPct)+
+      "% dos quadros e foi ignorada: o rastreio ficou travado na pessoa principal, sem pular para quem passou atrás":"")+
+    (VIEW_INFO&&VIEW_INFO.angle>=18?
+      ". Vídeo em "+VIEW_INFO.kind+" (cerca de "+Math.round(VIEW_INFO.angle)+
+      "°): a análise foi feita no lado voltado para a câmera"+
+      (VIEW_INFO.factor>1?
+        " e o ângulo da perna e do tronco foi corrigido do achatamento da diagonal":
+        ", e nesse ângulo a leitura fica aparente, menos precisa")+
+      ". De lado puro a leitura continua mais precisa":"")+
     ". "+eccLbl()+". "+concLbl()+"."+
-    (MOVEMENT_PATTERN!=="auto"?" Padrão de movimento: "+pat.label+".":"")+
-    (patternOptions().length>1&&!CHOSEN_EXERCISE?" Confira no painel O que está sendo analisado se o padrão é esse mesmo e toque no exercício certo se não for.":"")+
+    (WRITTEN_PATTERN?" Padrão escrito: "+WRITTEN_PATTERN.text+
+      " (interpretado como "+patternDisplayLabel()+
+      ", articulações analisadas: "+jointsLabel()+
+      (writtenCheckLabels(WRITTEN_PATTERN).length?
+        "; avaliações pedidas: "+writtenCheckLabels(WRITTEN_PATTERN).join(", "):"")+
+      "). Se não for isso, edite o texto do padrão acima e a análise refaz.":
+     " Sem padrão escrito: confira no painel O que está sendo analisado e, se a leitura errar, escreva o padrão do exercício acima.")+
     (compensationAlerts().length?" Alerta de compensação: "+
       compensationAlerts().map(function(a){return a.title}).join("; ")+".":"")+
     " Confira a contagem rep a rep nos cartões, cada um com a nota e o motivo curto (Ver rep mostra cada uma; Não é rep descarta; Faltou uma rep marca a que escapou)."+
@@ -4117,7 +5125,9 @@ function snapshotMetrics(label,withVideo){
     label:label||exerciseLabel,
     aluno:alunoNome()||"Sem nome",
     data:new Date().toISOString(),
-    padrao:movementPattern().label,padraoId:MOVEMENT_PATTERN,
+    padrao:patternDisplayLabel(),padraoId:MOVEMENT_PATTERN,
+    padraoEscrito:WRITTEN_PATTERN?WRITTEN_PATTERN.text:"",
+    avaliacoes:writtenEvaluations().map(function(ev){return ev.title+": "+ev.detail}),
     exercicio:exerciseLabel,principal:jointLabel,
     reps:ok.length,incompletas:activeReps().length-ok.length,
     notaMedia:notas.length?Math.round(notas.reduce(function(a,r){return a+r.nota},0)/notas.length):null,
@@ -4131,7 +5141,8 @@ function snapshotMetrics(label,withVideo){
     alertas:compensationAlerts().map(function(a){return a.title}),
     videoURL:withVideo?userURL:null,
     fileName:CURRENT_FILE_NAME,sig:CURRENT_FILE_SIG,
-    key:(CURRENT_FILE_SIG||"")+"|"+MOVEMENT_PATTERN
+    key:(CURRENT_FILE_SIG||"")+"|"+MOVEMENT_PATTERN+"|"+
+      (WRITTEN_PATTERN?normalizeText(WRITTEN_PATTERN.text):"")
   };
 }
 function saveToHistory(manual){
@@ -4308,7 +5319,22 @@ function compensationAlerts(){
   if(MOVEMENT_PATTERN==="abdomen"&&amplDe("joelho")>22)
     alerts.push({title:"Pernas ajudando no abdômen",
       detail:"o joelho se moveu "+amplDe("joelho")+"° por rep. Pernas quietas deixam a curvatura sair do tronco."});
-  if(MOVEMENT_PATTERN==="lombar"&&amplDe("joelho")>20)
+  if(WRITTEN_PATTERN)WRITTEN_PATTERN.staticJoints.forEach(function(j){
+    var amplE=amplDe(j),limiteE=j==="joelho"?18:20;
+    if(amplE>limiteE)alerts.push({
+      title:j.charAt(0).toUpperCase()+j.slice(1)+" não ficou estático",
+      detail:"o "+j+" se moveu "+amplE+"° por rep, e o padrão escrito pedia ele estático. "+
+        (j==="joelho"?"No stiff, joelho firme deixa o giro só no quadril, com a inclinação do tronco fazendo o caminho.":
+         "Articulação firme deixa o trabalho na articulação analisada.")});
+  });
+  if(MOVEMENT_PATTERN==="elevacao-pelvica"&&
+     !(WRITTEN_PATTERN&&WRITTEN_PATTERN.staticJoints.indexOf("joelho")>=0)&&
+     amplDe("joelho")>40)
+    alerts.push({title:"Joelho mexendo demais na elevação pélvica",
+      detail:"o joelho se moveu "+amplDe("joelho")+"° por rep, bem acima do ajuste normal com os pés fixos. Pés firmes no chão e subida só pelo quadril, até alinhar tronco e fêmur, tiram essa ajuda da perna."});
+  if(MOVEMENT_PATTERN==="lombar"&&
+     !(WRITTEN_PATTERN&&WRITTEN_PATTERN.staticJoints.indexOf("joelho")>=0)&&
+     amplDe("joelho")>20)
     alerts.push({title:"Joelho dobrando na lombar",
       detail:"o joelho se moveu "+amplDe("joelho")+"° por rep: o movimento está virando agachamento, não extensão do quadril."});
   if(ok.length>=4){
@@ -4368,7 +5394,7 @@ function setCorrectMode(on){
   var btn=document.getElementById("correctToggleBtn");
   if(btn){
     btn.setAttribute("aria-pressed",CORRECT_MODE?"true":"false");
-    btn.textContent=CORRECT_MODE?"Toque no ponto certo no vídeo":"Marcar ponto no vídeo";
+    btn.textContent=CORRECT_MODE?"Arraste até o ponto certo e solte":"Marcar ponto no vídeo";
   }
   if(CORRECT_MODE)vid.pause();
 }
@@ -4384,11 +5410,13 @@ function applyCorrection(nx,ny){
   var idx=POINT_INDEX[nome][correctSide()==="L"?0:1];
   var t=vid.currentTime,entry=[];
   overlayFrames.forEach(function(fr,i){
-    if(!fr.kp||Math.abs(fr.t-t)>0.45)return;
+    /* janela de ±0,65 s: em diagonal o erro do ponto dura o trecho
+       inteiro da fase, não só um quadro */
+    if(!fr.kp||Math.abs(fr.t-t)>0.65)return;
     var old=fr.kp[idx];
     if(!old)return;
     entry.push({i:i,idx:idx,old:{x:old.x,y:old.y,s:old.s}});
-    var f=1-Math.abs(fr.t-t)/0.45*0.65;
+    var f=1-Math.abs(fr.t-t)/0.65*0.55;
     fr.kp[idx]={x:old.x+(nx-old.x)*f,y:old.y+(ny-old.y)*f,
       s:Math.max(old.s||0,0.92)};
   });
@@ -4577,9 +5605,21 @@ function downloadPdf(){
   shareStatus("Resumo em PDF baixado.");
 }
 /* ===== botões das ferramentas ===== */
-document.querySelectorAll("[data-movement-pattern]").forEach(function(b){
-  b.addEventListener("click",function(){setMovementPattern(b.dataset.movementPattern)});
-});
+(function(){
+  var campo=document.getElementById("patternText"),timer=null;
+  if(!campo)return;
+  campo.addEventListener("input",function(){
+    /* interpretação aparece na hora; a reanálise do vídeo já lido
+       espera a pessoa parar de escrever */
+    applyWrittenPattern(campo.value,{recompute:false});
+    clearTimeout(timer);
+    timer=setTimeout(function(){applyWrittenPattern(campo.value)},350);
+  });
+  campo.addEventListener("change",function(){
+    clearTimeout(timer);
+    applyWrittenPattern(campo.value,{status:true});
+  });
+})();
 document.getElementById("saveExecBtn").addEventListener("click",function(){
   var snap=snapshotMetrics(null,true);
   if(!snap){toolsStatus("Analise um vídeo primeiro para guardar a execução.","err");return}
@@ -4619,7 +5659,7 @@ document.getElementById("correctToggleBtn").addEventListener("click",function(){
   setCorrectMode(!CORRECT_MODE);
   if(CORRECT_MODE){
     var sel=document.getElementById("correctPoint");
-    toolsStatus("Vídeo pausado aos "+fmt(vid.currentTime)+" s. Toque no lugar certo do "+
+    toolsStatus("Vídeo pausado aos "+fmt(vid.currentTime)+" s. Arraste o marcador até o lugar certo do "+
       (sel?sel.value:"ponto")+" sobre o vídeo: a análise recalcula com o ponto corrigido.","");
     document.getElementById("stage").scrollIntoView({block:"start"});
   }else toolsStatus("Marcação cancelada.","");
@@ -4635,17 +5675,56 @@ document.getElementById("correctUndoBtn").addEventListener("click",function(){
   computeFromFrames(true);
   toolsStatus("Correção desfeita e análise recalculada com o ponto original.","ok");
 });
-overlay.addEventListener("pointerdown",function(e){
-  if(!CORRECT_MODE||!overlayFrames)return;
-  e.preventDefault();
+/* correção arrastando: toque, arraste até o lugar certo vendo o
+   marcador e solte para aplicar. No celular, acertar o ponto de
+   primeira com o dedo é difícil, principalmente em diagonal */
+var CORRECT_DRAG=null;
+function overlayPoint(e){
   var rect=overlay.getBoundingClientRect();
   var vr=(vid.videoWidth||9)/(vid.videoHeight||16),br=rect.width/rect.height;
   var dw,dh,ox,oy;
   if(vr>br){dw=rect.width;dh=rect.width/vr;ox=0;oy=(rect.height-dh)/2}
   else{dh=rect.height;dw=rect.height*vr;oy=0;ox=(rect.width-dw)/2}
-  var nx=Math.max(0,Math.min(1,(e.clientX-rect.left-ox)/dw));
-  var ny=Math.max(0,Math.min(1,(e.clientY-rect.top-oy)/dh));
-  applyCorrection(nx,ny);
+  return{nx:Math.max(0,Math.min(1,(e.clientX-rect.left-ox)/dw)),
+         ny:Math.max(0,Math.min(1,(e.clientY-rect.top-oy)/dh))};
+}
+function drawCorrectPreview(){
+  drawOverlay(vid.currentTime);
+  if(!CORRECT_DRAG)return;
+  var ctx2=overlay.getContext("2d"),W=overlay.width,H=overlay.height;
+  var vr=(vid.videoWidth||9)/(vid.videoHeight||16),br=W/H;
+  var dw,dh,ox,oy;
+  if(vr>br){dw=W;dh=W/vr;ox=0;oy=(H-dh)/2}
+  else{dh=H;dw=H*vr;oy=0;ox=(W-dw)/2}
+  var x=ox+CORRECT_DRAG.nx*dw,y=oy+CORRECT_DRAG.ny*dh;
+  ctx2.strokeStyle="#eda96a";ctx2.lineWidth=Math.max(2,W/160);
+  ctx2.beginPath();ctx2.arc(x,y,Math.max(14,W/28),0,7);ctx2.stroke();
+  ctx2.fillStyle="#fff";
+  ctx2.beginPath();ctx2.arc(x,y,Math.max(3,W/130),0,7);ctx2.fill();
+}
+overlay.addEventListener("pointerdown",function(e){
+  if(!CORRECT_MODE||!overlayFrames)return;
+  e.preventDefault();
+  CORRECT_DRAG=overlayPoint(e);
+  try{overlay.setPointerCapture(e.pointerId)}catch(err){}
+  drawCorrectPreview();
+});
+overlay.addEventListener("pointermove",function(e){
+  if(!CORRECT_MODE||!CORRECT_DRAG)return;
+  e.preventDefault();
+  CORRECT_DRAG=overlayPoint(e);
+  drawCorrectPreview();
+});
+overlay.addEventListener("pointerup",function(e){
+  if(!CORRECT_MODE||!CORRECT_DRAG)return;
+  e.preventDefault();
+  var pt=overlayPoint(e);
+  CORRECT_DRAG=null;
+  applyCorrection(pt.nx,pt.ny);
+});
+overlay.addEventListener("pointercancel",function(){
+  CORRECT_DRAG=null;
+  if(overlayFrames)drawOverlay(vid.currentTime);
 });
 document.getElementById("historyList").addEventListener("click",function(e){
   var cmp=e.target.closest("[data-hist-compare]");
@@ -4701,7 +5780,7 @@ document.getElementById("importHistoryInput").addEventListener("change",function
     st.className="status err";
   });
 });
-setMovementPattern("auto",{silent:true,recompute:false});
+applyWrittenPattern("",{recompute:false});
 buildHistory();
 
 
@@ -4714,8 +5793,14 @@ function resultSummary(){
   var aluno=(document.getElementById("alunoNome").value||"").trim();
   lines.push("Análise Pro: "+exerciseLabel);
   if(aluno)lines.push("Aluno: "+aluno);
-  lines.push("Padrão de movimento: "+movementPattern().label+
-    " · articulações analisadas: "+(JOINTS.length?jointsLabel():jointLabel));
+  lines.push(WRITTEN_PATTERN?
+    "Padrão escrito: "+WRITTEN_PATTERN.text+" (interpretado como "+
+      patternDisplayLabel()+") · articulações analisadas: "+
+      (JOINTS.length?jointsLabel():jointLabel):
+    "Padrão detectado pelo vídeo: "+patternDisplayLabel()+
+      " · articulações analisadas: "+(JOINTS.length?jointsLabel():jointLabel));
+  writtenEvaluations().forEach(function(ev){
+    lines.push("Avaliação pedida, "+ev.title+": "+ev.detail)});
   lines.push(eccLbl()+".");
   lines.push(concLbl()+".");
   lines.push("Velocidade e nota do contexto saem da articulação principal ("+jointLabel+"); os ângulos de cada articulação vão rep a rep abaixo.");
@@ -4725,6 +5810,14 @@ function resultSummary(){
     lines.push("Observação: base afastada reconhecida, análise feita na perna da FRENTE (afundo e recuo; no búlgaro, a perna que está no chão), que é o foco do exercício. A outra perna é só apoio.");
   if(UNI_FOCUS)
     lines.push("Observação: exercício unilateral de perna, análise feita na perna com mais movimento.");
+  if(TRACK_INFO&&TRACK_INFO.otherPct>=3)
+    lines.push("Observação: outra pessoa apareceu no fundo em "+
+      Math.round(TRACK_INFO.otherPct)+"% dos quadros e foi ignorada; o rastreio ficou travado na pessoa principal.");
+  if(VIEW_INFO&&VIEW_INFO.angle>=18)
+    lines.push("Observação: vídeo em "+VIEW_INFO.kind+" (cerca de "+
+      Math.round(VIEW_INFO.angle)+"°), análise no lado voltado para a câmera"+
+      (VIEW_INFO.factor>1?", com o ângulo da perna e do tronco corrigido do achatamento da diagonal":"")+
+      ". De lado puro a leitura é mais precisa.");
   if(JOINTS.length>1)
     lines.push("Articulações analisadas ao mesmo tempo: "+jointsLabel()+
       " (amplitude média por rep: "+
@@ -4758,6 +5851,7 @@ function resultSummary(){
     lines.push("Alerta de compensação:");
     alerts.forEach(function(a){lines.push("- "+a.title+": "+a.detail)});
   }
+  contextSummaryText().forEach(function(l){lines.push(l)});
   lines.push("");
   lines.push(document.getElementById("correcaoBox").textContent);
   lines.push("As fases contam só o movimento; pausas (isométrica) medidas à parte. "+JOINTS.map(function(j){return j.joint+": "+angleReading(j.joint)}).join("; ")+".");
