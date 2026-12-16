@@ -652,9 +652,9 @@ body.splash-open{overscroll-behavior:none}
           <dt>Manter visível</dt><dd><b>Quadril, joelho e tornozelo da perna da frente</b> e o pé da frente inteiro no chão.</dd>
           <dt>Cuidado</dt><dd>A perna de trás não pode ficar na frente escondendo a da frente; se esconder, filme do outro lado.</dd></dl></article>
         <article class="guide-item"><h3>Stiff</h3><dl>
-          <dt>Articulações</dt><dd><b>Tronco, quadril e joelho estático</b>: inclinação do tronco, quanto o quadril gira e se o joelho está estático. A articulação analisada é o quadril; o joelho é medido para conferir se ficou parado.</dd>
+          <dt>Articulações</dt><dd><b>Tronco, quadril e joelho estático</b>: inclinação do tronco, quanto o quadril gira e se o joelho está estático. No stick aparecem <b>o ângulo do quadril e o ângulo do joelho lado a lado</b>, para comparar os dois no mesmo quadro: o quadril é a articulação principal (contagem e nota) e o joelho entra junto para conferir se ficou parado, só com a leve flexão de partida.</dd>
           <dt>Enquadramento</dt><dd>De <b>lado</b>, corpo inteiro no quadro, da cabeça aos pés, com a barra descendo junto às pernas. Escreva <b>stiff, avaliar inclinação do tronco, quanto o quadril gira e se o joelho está estático</b> no padrão do exercício.</dd>
-          <dt>Manter visível</dt><dd><b>Ombro, quadril e joelho</b>, além dos pés inteiros no chão.</dd>
+          <dt>Manter visível</dt><dd><b>Ombro, quadril, joelho e tornozelo</b> do mesmo lado, além dos pés inteiros no chão: é o tornozelo que fecha o ângulo do joelho no stick.</dd>
           <dt>Cuidado</dt><dd>As anilhas não podem esconder o quadril no ponto mais baixo; filme um pouco mais afastado se precisar.</dd></dl></article>
         <article class="guide-item"><h3>Levantamento terra</h3><dl>
           <dt>Articulações</dt><dd><b>Joelho e quadril</b></dd>
@@ -828,7 +828,7 @@ body.splash-open{overscroll-behavior:none}
       <ul>
         <li><b>Agachamentos em geral</b> (livre, sumô, hack, Smith, variações e máquinas como o hack articulado): <b>tronco, quadril e joelho</b>, inclinação do tronco e quanto o quadril tem de movimento; tornozelo só se você citar no padrão escrito. <b>Leg press 45, 30, 90 e 180</b> (leg horizontal): <b>quadril, joelho e tornozelo</b>, com <b>foco maior em joelho e quadril</b>.</li>
         <li><b>Agachamento unilateral e leg press unilateral</b>: quadril, joelho e tornozelo da <b>perna com mais movimento</b>, com foco maior em joelho e quadril. <b>Búlgaro</b>: a <b>perna que está no chão</b>. <b>Afundo e recuo</b>: a <b>perna da frente</b>.</li>
-        <li><b>Stiff</b>: <b>tronco, quadril e joelho estático</b>, inclinação do tronco e quanto o quadril gira. <b>Levantamento terra</b>: <b>joelho e quadril</b>. <b>Elevação pélvica</b>: somente o <b>quadril</b>, pelo ângulo entre o tronco e o fêmur. <b>Bíceps e tríceps</b>: somente o <b>cotovelo</b>. <b>Peitorais e supinos</b>: <b>cotovelo e ombro</b>. <b>Crucifixos de peito ou costas</b>: somente o <b>ombro</b>. <b>Puxadas e remadas</b>: <b>cotovelo e ombro</b>. <b>Agachamento</b>: <b>tronco, quadril e joelho</b>.</li>
+        <li><b>Stiff</b>: <b>tronco, quadril e joelho estático</b>, inclinação do tronco e quanto o quadril gira, com <b>o ângulo do joelho no stick junto ao ângulo do quadril</b> para comparar os dois (quadril principal, joelho conferindo se ficou estático). <b>Levantamento terra</b>: <b>joelho e quadril</b>. <b>Elevação pélvica</b>: somente o <b>quadril</b>, pelo ângulo entre o tronco e o fêmur. <b>Bíceps e tríceps</b>: somente o <b>cotovelo</b>. <b>Peitorais e supinos</b>: <b>cotovelo e ombro</b>. <b>Crucifixos de peito ou costas</b>: somente o <b>ombro</b>. <b>Puxadas e remadas</b>: <b>cotovelo e ombro</b>. <b>Agachamento</b>: <b>tronco, quadril e joelho</b>.</li>
         <li><b>Cadeira extensora, cadeira flexora e mesa flexora</b>: só o <b>joelho</b>.</li>
         <li><b>Glúteo na polia</b>: <b>joelho e quadril</b>. <b>Abdução na polia ou em máquinas</b>: só o <b>quadril</b>.</li>
         <li><b>Supino reto e inclinado</b> (halteres, barra livre, Smith ou polia): <b>cotovelos e ombros</b>. <b>Crucifixos</b> (máquina, polia ou livre): só os <b>ombros</b>.</li>
@@ -2953,9 +2953,9 @@ var MOVEMENT_PATTERNS={
  lombar:{id:"lombar",label:"Lombar",joints:["quadril"],
    parte:"o tronco e as pernas (ombro, quadril e joelho)",
    note:"<b>Lombar:</b> analisa o <b>movimento do quadril</b>, da descida do tronco até alinhar com as pernas. Filme de lado, com ombro, quadril e joelho no quadro."},
- stiff:{id:"stiff",label:"Stiff",joints:["quadril"],
-   parte:"o tronco e as pernas (ombro, quadril e joelho)",
-   note:"<b>Stiff:</b> analisa o <b>quadril</b>, com a <b>inclinação do tronco</b>, <b>quanto o quadril gira</b> e <b>se o joelho está estático</b>. Filme de lado, com ombro, quadril, joelho e pés no quadro."},
+ stiff:{id:"stiff",label:"Stiff",joints:["quadril","joelho"],
+   parte:"o tronco e as pernas (ombro, quadril, joelho e tornozelo)",
+   note:"<b>Stiff:</b> analisa o <b>quadril</b> como principal, com a <b>inclinação do tronco</b> e <b>quanto o quadril gira</b>, e o <b>ângulo do joelho entra no stick junto ao do quadril</b>, para comparar os dois e conferir <b>se o joelho está estático</b>. Filme de lado, com ombro, quadril, joelho, tornozelo e pés no quadro."},
  terra:{id:"terra",label:"Levantamento terra",joints:["quadril","joelho"],
    parte:"o tronco e as pernas (ombro, quadril, joelho e tornozelo)",
    note:"<b>Levantamento terra:</b> analisa <b>quadril e joelho</b>. Filme de lado, corpo inteiro no quadro."},
@@ -2973,6 +2973,11 @@ var MOVEMENT_PATTERNS={
    note:"<b>Ombro:</b> analisa somente o <b>ombro</b>. Filme de lado, com o braço que trabalha voltado para a câmera."}
 };
 function movementPattern(){return MOVEMENT_PATTERNS[MOVEMENT_PATTERN]||MOVEMENT_PATTERNS.auto}
+function isStiffPattern(){
+  return MOVEMENT_PATTERN==="stiff"||
+    !!(WRITTEN_PATTERN&&WRITTEN_PATTERN.opt==="stiff")||
+    !!(typeof PATTERN!=="undefined"&&PATTERN&&PATTERN.id==="stiff");
+}
 
 /* ===== interpretação do padrão escrito =====
    Lê o texto do usuário e devolve: exercício/padrão, articulações
@@ -3030,14 +3035,14 @@ function interpretWrittenPattern(rawText){
   if(has(/elevacao pelvica|hip thrust|ponte de gluteo|glute bridge/))
     return set("Elevação pélvica","elevacao-pelvica","elevacao-pelvica",["quadril"],"quadril");
   if(has(/\bstiff\b|\brdl\b|terra romeno|levantamento romeno/)){
-    set("Stiff","stiff","stiff",["quadril"],"quadril");
-    /* lógica do stiff: inclinação do tronco, quanto o quadril gira
-       e joelho estático, salvo se o texto pedir o joelho em
-       movimento de propósito */
+    /* quadril principal e joelho junto: o ângulo do joelho aparece
+       no stick ao lado do ângulo do quadril, para comparar os dois
+       quadro a quadro (quadril girando, joelho estático). A
+       contagem e a nota continuam saindo do quadril */
+    set("Stiff","stiff","stiff",["quadril","joelho"],"quadril");
     w.trunkInclination=true;w.hipMovement=true;
     if(explicit.indexOf("joelho")>=0&&
        /joelho[^.]{0,24}(movimento|amplitude|gira|dobra|flexiona|mexe)/.test(t)){
-      w.joints=["quadril","joelho"];
       w.staticJoints=w.staticJoints.filter(function(j){return j!=="joelho"});
     }else if(w.staticJoints.indexOf("joelho")<0)w.staticJoints.push("joelho");
     return w;
@@ -3106,7 +3111,11 @@ function interpretWrittenPattern(rawText){
     var movement="auto",opt=null,primary=joints[0];
     if(joints.length===1&&joints[0]==="quadril"){
       movement="quadril";opt=(trunkInclination||staticJoints.indexOf("joelho")>=0)?"stiff":null;
-      if(opt==="stiff"){w.hipMovement=true}
+      if(opt==="stiff"){w.hipMovement=true;
+        /* mesmo padrão do stiff: joelho junto no stick, ao lado do
+           quadril, para comparar; ele segue citado como estático */
+        joints=["quadril","joelho"];
+        if(w.staticJoints.indexOf("joelho")<0)w.staticJoints.push("joelho");}
     }else if(joints.length===1&&joints[0]==="joelho"){movement="joelho"}
     else if(joints.length===1&&joints[0]==="tornozelo"){movement="panturrilha";opt="panturrilha"}
     else if(joints.indexOf("ombro")>=0||joints.indexOf("cotovelo")>=0){
@@ -3114,7 +3123,10 @@ function interpretWrittenPattern(rawText){
     }else if(joints.indexOf("quadril")>=0&&joints.indexOf("joelho")>=0){
       movement="inferiores";opt="agachar";primary="joelho";
     }
-    return set("Padrão escrito",movement,opt,joints,primary);
+    var escrito=set("Padrão escrito",movement,opt,joints,primary);
+    if(opt==="stiff"&&escrito.staticJoints.indexOf("joelho")<0)
+      escrito.staticJoints.push("joelho");
+    return escrito;
   }
   w.label=text.length>60?text.slice(0,60)+"...":text;
   w.recognized=false;
@@ -3194,6 +3206,8 @@ function angleReading(j){
   return "180° = "+j+" estendido; quanto menor o ângulo, mais flexionado";
 }
 function jointObs(j){
+  if(j==="joelho"&&isStiffPattern())
+    return "No stiff o joelho é a comparação do stick: o ângulo dele vai ao lado do ângulo do quadril e tem de ficar praticamente parado, só com a leve flexão de partida, enquanto o quadril gira. Se o ângulo do joelho fechar junto na descida, o exercício virou meio agachamento e a demanda fugiu do posterior para o quadríceps.";
   if(j==="quadril"&&(MOVEMENT_PATTERN==="elevacao-pelvica"||
      (PATTERN&&PATTERN.id==="elevacao-pelvica")))
     return "Observe o topo: perto de 180° é tronco alinhado com o fêmur, sem ganhar graus hiperextendendo a lombar. Embaixo, o menor ângulo mostra quanta flexão de quadril a série realmente usou.";
@@ -3261,6 +3275,14 @@ function patternOptions(){
        "Maior flexão plantar (ponta do pé)","Maior dorsiflexão (calcanhar embaixo)",
        {tornozelo:["dorsiflexão descendo o calcanhar","flexão plantar subindo na ponta do pé"]})];
   }
+  if(isStiffPattern()&&(jointLabel==="quadril"||hasJoint("quadril")))return[
+    mkOpt("stiff","Stiff / hiperextensão / kettlebell swing","sub",
+     "Excêntrica · descida: flexão do quadril, freando a carga, com o joelho estático",
+     "Concêntrica · subida: extensão do quadril, vencendo a carga, com o joelho estático",
+     "Quadril estendido","Maior flexão do quadril",
+     {quadril:["flexão na descida","extensão na subida"],
+      joelho:["ficando estático, só com a leve flexão de partida",
+              "voltando à leve flexão de partida, sem travar"]})];
   if(leg3)return[agacharOpt()];
   if(hipKnee)return[mkOpt("terra","Levantamento terra / glúteo coice na polia (extensão de quadril)","sub",
     "Excêntrica · volta: flexão do quadril e do joelho, freando a carga",
@@ -3457,6 +3479,8 @@ function whatPanelHTML(){
       "</b>. O resultado de cada uma vai nas checagens e no resumo de contexto.</div>":"")+
     (MOVEMENT_PATTERN==="elevacao-pelvica"||PATTERN.id==="elevacao-pelvica"?
       '<div class="row">Na elevação pélvica entra <b>somente o quadril</b>: o ângulo medido é o do <b>tronco em relação ao fêmur</b> (ombro, quadril e joelho do mesmo lado). Joelho e tornozelo ficam fora da contagem, da nota e do esforço.</div>':"")+
+    (isStiffPattern()?
+      '<div class="row">No stiff o stick mostra <b>o ângulo do quadril e o ângulo do joelho juntos</b>, na mesma perna, para comparar os dois: o <b>quadril gira</b> (é a articulação principal, de onde saem contagem, nota e esforço) e o <b>joelho tem de ficar estático</b>, só com a leve flexão de partida. Os dois ângulos também vão no gráfico, nos cartões de cada rep e no HTML interativo.</div>':"")+
     '<div class="row">Articulações medidas ao mesmo tempo: '+chips+"</div>"+
     '<div class="phase-def"><div class="pd ecc"><div class="pt">'+eccLbl()+"</div>"+
       "Freia a carga, músculo alongando sob tensão.</div>"+
@@ -4197,6 +4221,8 @@ function buildBio(){
     var cadeiaTxt;
     if(nomes.indexOf("quadril")>=0&&nomes.indexOf("joelho")>=0&&nomes.indexOf("tornozelo")>=0)
       cadeiaTxt="É a cadeia fechada completa do agachamento: na excêntrica (descida) o tornozelo dorsiflexiona enquanto joelho e quadril flexionam juntos, e na concêntrica (subida) os três estendem juntos. O torque se distribui entre panturrilha, quadríceps e glúteo/posterior conforme a inclinação do tronco e a posição do pé: tronco mais inclinado joga mais demanda para o quadril, joelho avançando mais joga mais para o quadríceps e pede mais mobilidade de tornozelo. Se uma das três amplitudes cair nas últimas reps, é ali que a série está perdendo padrão primeiro.";
+    else if(isStiffPattern()&&nomes.indexOf("quadril")>=0&&nomes.indexOf("joelho")>=0)
+      cadeiaTxt="No stiff a comparação é quadril contra joelho, os dois ângulos juntos no stick: o quadril é quem gira, flexionando na descida e estendendo na subida, e o joelho tem de ficar estático, só com a leve flexão de partida. Amplitude do quadril grande com amplitude do joelho pequena é a dobradiça certa, demanda em glúteo e posterior; se a amplitude do joelho crescer junto, o movimento virou meio agachamento e a demanda fugiu para o quadríceps.";
     else if(nomes.indexOf("quadril")>=0&&nomes.indexOf("joelho")>=0)
       cadeiaTxt="Quadril e joelho trabalhando juntos: a demanda se divide entre glúteo/posterior (extensão do quadril) e quadríceps (extensão do joelho). Quanto maior a amplitude do quadril em relação à do joelho, mais o movimento é de dobradiça de quadril; quanto maior a do joelho, mais é de agachamento.";
     else if(nomes.indexOf("ombro")>=0&&nomes.indexOf("cotovelo")>=0)
@@ -4205,7 +4231,7 @@ function buildBio(){
       cadeiaTxt="As articulações da cadeia se movem juntas, no ritmo das repetições: a amplitude de cada uma mostra quanto cada uma contribuiu para o movimento. Se uma amplitude cair nas últimas reps, é ali que o padrão está se perdendo primeiro.";
     items.push("<li><b>Cadeia de articulações:</b> amplitude média por rep, "+listaAmpl+". "+cadeiaTxt+"</li>");
   }else if(JOINTS.length===1){
-    items.push("<li><b>Exercício monoarticular nesta leitura:</b> só o "+jointLabel+" se moveu de verdade, no ritmo das repetições; as outras articulações do mesmo membro ficaram estáveis ou se moveram pouco demais para entrar na análise. É o padrão da biblioteca para rosca, tríceps em geral, stiff, elevação pélvica, abdução, cadeira extensora, cadeira flexora, mesa flexora, panturrilha (tornozelo), abdômen (curvatura do tronco), lombar (quadril), crucifixos e elevações: estímulo concentrado numa articulação só, com as vizinhas fazendo papel de estabilizadoras.</li>");
+    items.push("<li><b>Exercício monoarticular nesta leitura:</b> só o "+jointLabel+" se moveu de verdade, no ritmo das repetições; as outras articulações do mesmo membro ficaram estáveis ou se moveram pouco demais para entrar na análise. É o padrão da biblioteca para rosca, tríceps em geral, elevação pélvica, abdução, cadeira extensora, cadeira flexora, mesa flexora, panturrilha (tornozelo), abdômen (curvatura do tronco), lombar (quadril), crucifixos e elevações: estímulo concentrado numa articulação só, com as vizinhas fazendo papel de estabilizadoras.</li>");
   }
   if(LEG_FOCUS){
     items.push("<li><b>Perna da frente é o foco:</b> no afundo e no recuo, quem produz a força para subir é a perna da frente; no búlgaro, é a perna que está no chão. Quadríceps estendendo o joelho e glúteo estendendo o quadril dela, com foco maior em joelho e quadril; a outra perna entra como apoio, equilíbrio e um empurrão pequeno no fim. Por isso todos os ângulos desta análise são dessa perna. Tronco mais inclinado à frente aumenta o braço de momento no quadril dela (mais glúteo); tronco mais ereto e joelho avançando aumentam a demanda no joelho dela (mais quadríceps) e pedem mais dorsiflexão do tornozelo dela.</li>");
@@ -5724,8 +5750,10 @@ function detectJoints(primaryJoint,primaryChain){
   /* Biblioteca do João aplicada ao padrão de movimento lido no vídeo:
      agachamentos em geral, leg press (45, 30, 90 e 180), unilaterais,
      búlgaro, afundo e recuo analisam quadril, joelho e tornozelo, com
-     foco maior em joelho e quadril; stiff, elevação pélvica e abdução
-     (polia ou máquinas) só o quadril; levantamento terra e glúteo na
+     foco maior em joelho e quadril; stiff analisa o quadril como
+     principal com o ângulo do joelho junto no stick, para comparar
+     (joelho estático); elevação pélvica e abdução (polia ou
+     máquinas) só o quadril; levantamento terra e glúteo na
      polia, joelho e quadril; cadeira extensora, cadeira flexora e mesa
      flexora só o joelho; panturrilha em pé só o tornozelo; supino reto
      e inclinado, cotovelos e ombros; crucifixos só os ombros; puxadas
@@ -5758,7 +5786,12 @@ function detectJoints(primaryJoint,primaryChain){
        MESMA perna da principal (a da frente). O outro lado mistura
        joelho da frente no fundo com joelho de trás no topo e o
        ângulo do quadril saía de uma perna que não existe */
-    var sides=((LEG_FOCUS||UNI_FOCUS)&&def.regiao==="perna")?[side]:
+    /* articulação de comparação citada como estática (o joelho do
+       stiff) sai da MESMA perna da principal: é a comparação lado a
+       lado no stick, quadril e joelho da mesma perna */
+    var estatica=!!(WRITTEN_PATTERN&&
+      WRITTEN_PATTERN.staticJoints.indexOf(def.joint)>=0);
+    var sides=(((LEG_FOCUS||UNI_FOCUS)&&def.regiao==="perna")||estatica)?[side]:
       side==="L"?["L","R"]:["R","L"],best=null;
     sides.forEach(function(sd){
       /* tornozelo com o pé no ar ou na plataforma que anda: a
@@ -5802,7 +5835,7 @@ function detectJoints(primaryJoint,primaryChain){
     WRITTEN_PATTERN.joints.forEach(function(j){
       if(j!==primaryJoint)incluir[j]=0});
     if(WRITTEN_PATTERN.joints.indexOf("quadril")>=0&&
-       WRITTEN_PATTERN.joints.indexOf("joelho")>=0){
+       WRITTEN_PATTERN.joints.indexOf("joelho")>=0&&!isStiffPattern()){
       foco.quadril=true;foco.joelho=true;
     }
   }else if(MOVEMENT_PATTERN==="lombar"||MOVEMENT_PATTERN==="abdomen"||
@@ -5826,8 +5859,9 @@ function detectJoints(primaryJoint,primaryChain){
     var pisoOmb=MOVEMENT_PATTERN==="superiores"?10:13;
     if(ampl("ombro")>=pisoOmb)incluir.ombro=pisoOmb;
   }else if(primaryJoint==="quadril"){
-    /* levantamento terra e glúteo na polia: joelho e quadril. Stiff,
-       elevação pélvica e abdução: só o quadril */
+    /* levantamento terra e glúteo na polia: joelho e quadril.
+       Elevação pélvica e abdução: só o quadril. Stiff escrito cai
+       no ramo do texto acima, com o joelho junto para comparar */
     var pisoJoe=MOVEMENT_PATTERN==="inferiores"?16:22;
     if(ampl("joelho")>=pisoJoe)incluir.joelho=pisoJoe;
     if(ampl("joelho")>=0.85*primAmpl){
@@ -5860,7 +5894,14 @@ function detectJoints(primaryJoint,primaryChain){
        menos e com mais ruído, por isso o piso de correlação menor) */
     var corrMin=(WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.indexOf(jn)>=0)?0.12:
       (jn==="tornozelo"?0.35:0.45);
-    if(m.corr<corrMin)return;
+    /* articulação estática de comparação (joelho do stiff) não
+       acompanha o ritmo da principal de propósito: ela fica parada
+       enquanto o quadril gira, então correlação não pode barrá-la,
+       senão o ângulo do joelho sumia do stick justamente no stiff
+       bem executado */
+    var comparacaoEstatica=!!(WRITTEN_PATTERN&&
+      WRITTEN_PATTERN.staticJoints.indexOf(jn)>=0);
+    if(!comparacaoEstatica&&m.corr<corrMin)return;
     joints.push({joint:jn,chain:def[m.side],side:m.side,color:def.color,
       primary:false,foco:!!foco[jn],times:m.ser.times,angles:m.ser.angles});
   });
@@ -5909,6 +5950,14 @@ function computeFromFrames(recalc){
   if(ex.id==="auto"){
     var candJoints=WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.length?
       WRITTEN_PATTERN.joints:pat.joints;
+    /* articulação estática de comparação (joelho do stiff) aparece
+       no stick junto da principal, mas não conta rep: quem conta é
+       o quadril, como sempre foi no stiff */
+    if(WRITTEN_PATTERN&&WRITTEN_PATTERN.staticJoints.length&&candJoints){
+      var semEstaticas=candJoints.filter(function(j){
+        return WRITTEN_PATTERN.staticJoints.indexOf(j)<0});
+      if(semEstaticas.length)candJoints=semEstaticas;
+    }
     var candList=MOVEMENT_PATTERN==="abdomen"||
       (candJoints&&candJoints.length===1&&candJoints[0]==="tronco")?
       [{joint:"tronco",chains:[[5,11,13],[6,12,14]]}]:
@@ -6263,7 +6312,10 @@ function compensationAlerts(){
   if((pid==="puxar"||pid==="empurrar")&&amplMedChain(chains.tronco[side])>20)
     alerts.push({title:"Tronco ajudando no movimento",
       detail:"o tronco balançou "+amplMedChain(chains.tronco[side])+"° por rep. Tronco firme deixa o trabalho para costas, peito e braço."});
-  if(hasJoint("quadril")&&hasJoint("joelho")){
+  if(hasJoint("quadril")&&hasJoint("joelho")&&!isStiffPattern()){
+    /* no stiff quadril girando muito mais que o joelho é o padrão
+       certo (joelho estático), não tronco inclinando demais: quem
+       avisa joelho dobrando no stiff é a checagem de estático */
     var aq=jointAmpl("quadril"),aj=jointAmpl("joelho"),at=jointAmpl("tornozelo");
     if(hasJoint("tornozelo")&&at<8&&aj>55)
       alerts.push({title:"Pouca dorsiflexão do tornozelo",
