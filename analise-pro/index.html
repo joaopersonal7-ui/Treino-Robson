@@ -320,7 +320,8 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:min(74vh,760px);obje
 .hud{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;pointer-events:none}
 .hud .pill.joints{flex:1 1 100%;text-align:center;font-size:12.5px;padding:6px 10px}
 .hud .pill{background:rgba(20,16,13,.88);color:#fdf3ea;border:1px solid rgba(224,122,69,.65);border-radius:10px;
-  padding:7px 11px;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600}
+  padding:7px 11px;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  max-width:64%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .pill b{color:var(--acc-soft);font-size:17px}
 .hud .fase{color:#f6cfae;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .buffering{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,7,.45);pointer-events:none}
@@ -811,7 +812,7 @@ body.splash-open{overscroll-behavior:none}
             <li>O app lê o movimento quadro a quadro <b>no próprio aparelho</b> e conta as repetições pelo fundo de cada rep (ponto de maior flexão) da articulação principal do exercício (joelho, quadril, cotovelo, ombro ou tornozelo), respeitando o <b>padrão do exercício escrito por você</b> (o app interpreta o texto: agachamento com inclinação do tronco, quadril e joelho; stiff com inclinação do tronco, giro do quadril e joelho estático; elevação pélvica só no quadril, tronco em relação ao fêmur; panturrilha no tornozelo; abdômen na curvatura do tronco; lombar no quadril; superiores em ombro e cotovelo; em branco, ele detecta sozinho) e o <b>lado com o ciclo mais limpo</b>, num exercício unilateral, é o braço ou a perna que trabalha, mesmo com o outro lado aparecendo parado. Movimento de posicionamento e ajuste, de amplitude bem menor, fica fora da conta, e rep que trava no meio e volta a descer conta como uma só. Se a contagem não bater, dá para descartar a rep errada ou marcar a que faltou nos cartões, e tudo recalcula.</li>
             <li><b>Afundo e recuo: a análise é na perna da frente. Búlgaro: na perna que está no chão.</b> É ela que faz a força e recebe o foco do exercício; a outra perna é só apoio e equilíbrio. Quando o app reconhece a base afastada, ele força a contagem, os ângulos e a nota nessa perna (quadril, joelho e tornozelo dela, com foco maior em joelho e quadril) e mostra um aviso grande na tela confirmando isso. Nos outros unilaterais de perna, como o leg press unilateral, a análise é da <b>perna com mais movimento</b>. Para a leitura ficar boa, filme de lado com a perna analisada voltada para a câmera, sem a outra escondendo ela. Vale o mesmo raciocínio nos unilaterais de braço: remada, rosca, tríceps e elevação unilateral são analisados no braço que trabalha.</li>
             <li><b>As articulações analisadas são as da biblioteca de cada exercício</b>, medidas ao mesmo tempo, não só a principal. O app lê o padrão do movimento e aplica a regra daquele exercício: articulação que a biblioteca manda analisar entra na conta, e articulação fora da regra fica fora mesmo se balançar um pouco junto, para não poluir a leitura. A lista completa está logo abaixo, em <b>Biblioteca: articulações de cada exercício</b>.</li>
-            <li><b>Rastreio travado na pessoa principal:</b> o app lê todas as pessoas do quadro, quadro a quadro no ritmo do detector para não perder leitura, e segue só quem está fazendo a série, pela identidade, posição e tamanho do corpo. Quem passa no fundo é ignorado; se alguém cruzar na frente cobrindo o corpo por um instante, aquele trecho é interpolado dos quadros bons, sem a marcação pular para a outra pessoa. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril, a análise vai para o lado voltado para a câmera e o achatamento do ângulo da perna e do tronco é corrigido em parte. Ponto que o detector cola na máquina ou em outra pessoa, esticando um segmento além do plausível, também é descartado e interpolado.</li>
+            <li><b>Rastreio travado na pessoa principal:</b> o app lê todas as pessoas do quadro, com margem ao redor da imagem para a cabeça não encostar na borda no topo do movimento, e segue só quem está fazendo a série, pelo <b>lado voltado para a câmera</b>. Quem passa no fundo é ignorado. Se o rastreio cair num trecho (na subida, com a carga na frente do quadril), aqueles quadros são <b>relidos de perto, num recorte ao redor do aluno</b>; o que nem assim ler é estimado entre os quadros bons, com <b>traço tracejado</b>, sem sumir da tela nem pular para outra pessoa. No vídeo aparecem <b>só os traços das articulações analisadas, uma vez cada</b>, com os rótulos separados sem se sobrepor. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril e o achatamento do ângulo da perna e do tronco é corrigido em parte.</li>
             <li><b>Quadril escondido atrás da carga:</b> quando o halter do búlgaro ou as anilhas da elevação pélvica cobrem o quadril, o ponto dele some ou cola na carga. Nesses quadros o app <b>reconstrói o quadril pela geometria do corpo</b>: o comprimento do tronco (ombro até o quadril) e o da coxa (quadril até o joelho), aprendidos nos quadros em que o quadril aparece ou no outro lado da pelve, dizem onde o quadril tem de estar em relação ao ombro e ao joelho visíveis. O ponto reconstruído aparece no vídeo como <b>círculo vazado com traço tracejado</b> e o resultado avisa em quantos quadros o quadril foi estimado, para não fingir leitura direta onde não houve. Se a estimativa ficar fora da pelve, pause o vídeo, marque o quadril no lugar certo em <b>Ferramentas da análise</b> e a estimativa dos outros quadros recalibra a partir da sua marcação. Quadril visível continua mais preciso: a diagonal leve recomendada acima é o que mais ajuda.</li>
             <li>Movimento pequeno também vale: tríceps na polia, panturrilha e outros exercícios de amplitude curta são analisados do mesmo jeito. O exercício é detectado automaticamente pelo vídeo: o app lê sozinho as articulações que se movem e você confirma o padrão no resultado.</li>
             <li><b>Ângulo</b> é o ângulo interno da articulação: <b>180° = articulação estendida</b> (joelho, quadril ou cotovelo). Quanto menor, maior a flexão dessa articulação: 31°, por exemplo, significa flexão de ~149°, flexão bem grande mesmo. No <b>ombro</b>, o ângulo é entre o tronco e o braço: perto de 0° com o braço ao lado do corpo, ~90° com o braço na horizontal e perto de 180° com o braço acima da cabeça, como no início da puxada alta.</li>
@@ -2028,7 +2029,7 @@ function stabilizeFrames(frames,aspect,onlyIndices){
       var origP=frames[pos[i]].kp[k];
       frames[pos[i]].kp[k]={x:outX[i]/aspect,y:outY[i],
         s:Math.max(0,Math.min(1,sB[i])),
-        est:!!(origP&&origP.est)};
+        est:!!(origP&&origP.est),gap:!!(origP&&origP.gap)};
     }
   }
   return frames;
@@ -2341,8 +2342,12 @@ function estimateView(frames,aspect){
      confiáveis. Em diagonal é esse lado que recebe a análise */
   var nearSide=null;
   if(lens.L.length>=6&&lens.R.length>=6){
-    var scoreL=median(lens.L)*(0.7+0.3*(confN.L?confSum.L/confN.L:0));
-    var scoreR=median(lens.R)*(0.7+0.3*(confN.R?confSum.R/confN.R:0));
+    /* de lado, o lado de trás fica escondido pelo corpo e pela carga:
+       a confiança dos pontos pesa mais que o tamanho aparente, senão o
+       lado oculto (quadril colado no glúteo/barra) vence e o ângulo
+       do topo sai fechado, como 117° num stiff já estendido */
+    var scoreL=median(lens.L)*(0.45+0.55*(confN.L?confSum.L/confN.L:0));
+    var scoreR=median(lens.R)*(0.45+0.55*(confN.R?confSum.R/confN.R:0));
     if(Math.max(scoreL,scoreR)>1.04*Math.min(scoreL,scoreR))
       nearSide=scoreL>scoreR?"L":"R";
   }
@@ -2653,6 +2658,94 @@ function repairOccludedHips(frames,aspect){
   });
   return info;
 }
+
+/* ===== buraco de rastreio: preencher sem sumir da tela =====
+   Quando o detector perde a pessoa por um trecho (na subida do
+   stiff, com a barra na frente do quadril e a cabeça perto da
+   borda do quadro, era exatamente aí que ele caía), o quadro ficava
+   sem pontos: os traços desvaneciam até sumir e o ângulo andava
+   devagar pela interpolação, parecendo travado no topo. Aqui cada
+   ponto perdido é reconstruído entre os quadros bons vizinhos
+   (ou, na ponta do vídeo, seguindo a velocidade que ele vinha,
+   amortecida), marcado como estimado (est + gap) e com confiança
+   baixa: o traço continua acompanhando o corpo, tracejado, em vez
+   de desaparecer. Ponto que quase nunca aparece (membro fora do
+   quadro) não é inventado. */
+function fillTrackingGaps(frames,aspect){
+  var info={filledFrames:0,filledPoints:0,total:(frames||[]).length};
+  if(!frames||frames.length<5)return info;
+  var nKp=0;
+  frames.forEach(function(fr){if(fr.kp)nKp=Math.max(nKp,fr.kp.length)});
+  if(!nKp)return info;
+  function good(p){
+    return !!(p&&isFinite(p.x)&&isFinite(p.y)&&p.s>=0.3&&!p.est);
+  }
+  var wasNull=frames.map(function(fr){return !fr.kp});
+  for(var k=0;k<nKp;k++){
+    var goodIdx=[];
+    frames.forEach(function(fr,i){
+      if(fr.kp&&good(fr.kp[k]))goodIdx.push(i)});
+    if(goodIdx.length<Math.max(4,frames.length*0.18))continue;
+    var gi=0;
+    for(var i=0;i<frames.length;i++){
+      var cur=frames[i].kp?frames[i].kp[k]:null;
+      if(good(cur))continue;
+      if(cur&&cur.s>=0.22&&!cur.est)continue; /* leitura fraca, mas real */
+      while(gi<goodIdx.length&&goodIdx[gi]<i)gi++;
+      var next=gi<goodIdx.length?goodIdx[gi]:null;
+      var prev=gi>0?goodIdx[gi-1]:null;
+      var cand=null;
+      if(prev!=null&&next!=null){
+        var t0=frames[prev].t,t1=frames[next].t;
+        if(t1-t0<=3.2){
+          var f=t1>t0?(frames[i].t-t0)/(t1-t0):0;
+          /* suaviza a travessia do buraco: sai e chega devagar,
+             sem o salto seco da interpolação reta nas pontas */
+          f=f*f*(3-2*f);
+          var a=frames[prev].kp[k],b=frames[next].kp[k];
+          cand={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,s:0.32,
+            est:true,gap:true};
+        }
+      }else if(prev!=null&&frames[i].t-frames[prev].t<=0.9){
+        var a2=frames[prev].kp[k],dt=frames[i].t-frames[prev].t;
+        var vx=0,vy=0;
+        if(gi>=2){
+          var pp=frames[goodIdx[gi-2]],dtp=frames[prev].t-pp.t;
+          if(dtp>0.03&&dtp<0.6){
+            vx=(a2.x-pp.kp[k].x)/dtp;vy=(a2.y-pp.kp[k].y)/dtp;
+            var sp=Math.hypot(vx*(aspect||1),vy),cap=0.9;
+            if(sp>cap){vx*=cap/sp;vy*=cap/sp}
+          }
+        }
+        var damp=dt*Math.exp(-dt/0.55);
+        cand={x:a2.x+vx*damp,y:a2.y+vy*damp,s:0.28,est:true,gap:true};
+      }else if(next!=null&&frames[next].t-frames[i].t<=0.9){
+        var b2=frames[next].kp[k],dt2=frames[next].t-frames[i].t;
+        var vx2=0,vy2=0;
+        if(gi+1<goodIdx.length){
+          var nn=frames[goodIdx[gi+1]],dtn=nn.t-frames[next].t;
+          if(dtn>0.03&&dtn<0.6){
+            vx2=(nn.kp[k].x-b2.x)/dtn;vy2=(nn.kp[k].y-b2.y)/dtn;
+            var sp2=Math.hypot(vx2*(aspect||1),vy2),cap2=0.9;
+            if(sp2>cap2){vx2*=cap2/sp2;vy2*=cap2/sp2}
+          }
+        }
+        var damp2=dt2*Math.exp(-dt2/0.55);
+        cand={x:b2.x-vx2*damp2,y:b2.y-vy2*damp2,s:0.28,
+          est:true,gap:true};
+      }
+      if(!cand)continue;
+      if(!frames[i].kp)frames[i].kp=new Array(nKp).fill(null);
+      frames[i].kp[k]=cand;
+      info.filledPoints++;
+    }
+  }
+  frames.forEach(function(fr,i){
+    if(wasNull[i]&&fr.kp&&fr.kp.some(function(q){return !!q}))
+      info.filledFrames++;
+  });
+  return info;
+}
 /*PURE-END*/
 
 function fmt(v,d){return v==null||isNaN(v)?"-":Number(v).toFixed(d==null?1:d).replace(".",",")}
@@ -2692,18 +2785,28 @@ function occlusionInfoForJoints(){
   overlayFrames.forEach(function(fr){
     if(!fr.kp)return;
     total++;
-    if(idx.some(function(i){return fr.kp[i]&&fr.kp[i].est}))est++;
+    if(idx.some(function(i){
+      return fr.kp[i]&&fr.kp[i].est&&!fr.kp[i].gap}))est++;
   });
   if(!total||!est)return null;
   return{frames:est,total:total,pct:est/total*100};
 }
 function nearSideFactor(chain){
-  /* em diagonal, o lado voltado para a câmera lê melhor que o lado
-     de trás, escondido pelo corpo: ele ganha um empurrão na escolha
-     da articulação principal, sem vencer um unilateral de verdade */
-  if(!VIEW_INFO||!VIEW_INFO.nearSide||VIEW_INFO.angle<18)return 1;
+  /* o lado voltado para a câmera lê melhor que o de trás, escondido
+     pelo corpo e pela carga. Isso vale ainda mais de lado puro (era
+     justamente aí que o fator desligava e o quadril oculto, colado
+     na barra, vencia com o ângulo do topo fechado). Só de frente,
+     com os dois lados visíveis, o fator sai. Unilateral de verdade
+     continua vencendo pelos fatores da perna da frente/que trabalha */
+  if(!VIEW_INFO||!VIEW_INFO.nearSide||VIEW_INFO.angle>58)return 1;
   var sd=chain[1]%2===1?"L":"R";
-  return sd===VIEW_INFO.nearSide?1.12:0.92;
+  return sd===VIEW_INFO.nearSide?1.28:0.78;
+}
+function hudPhaseLabel(fase){
+  /* no vídeo vai só a fase curta: o texto longo da fase fica no
+     painel ao vivo, sem cobrir o aluno nem repetir o ângulo */
+  return{Topo:"Topo",Descida:"Descida",Fundo:"Fundo",
+    Subida:"Subida"}[fase]||fase;
 }
 var activeEx=EXERCISES[0],concKey="sub";
 var faseLabel={Topo:"Topo",Descida:"Descida",Fundo:"Fundo",Subida:"Subida"};
@@ -4449,10 +4552,10 @@ function tick(force){
     var jTxt=JOINTS.map(function(j){return j.joint+" "+Math.round(jointAt(j,t))+"°"}).join(" · ");
     if(jTxt!==lastJointTxt){
       lastJointTxt=jTxt;
-      if(vis.stage&&JOINTS.length>1){
-        el.hudJoints.textContent=jTxt;
-        el.hudJoints.classList.remove("hidden");
-      }
+      /* sem a faixa de articulações no vídeo: ela repetia os
+         rótulos dos traços e cobria o aluno. Os ângulos ficam nos
+         rótulos junto de cada articulação e nos cartões ao vivo */
+      if(vis.stage)el.hudJoints.classList.add("hidden");
       if(vis.live)JOINTS.forEach(function(j){
         var n=jointLiveEls[j.joint];
         if(n)n.textContent=Math.round(jointAt(j,t));
@@ -4463,7 +4566,7 @@ function tick(force){
     var repChanged=r.n!==lastRep,prevRep=lastRep;
     lastRep=r.n;lastFase=fase;
     el.hudRepN.textContent=r.n;
-    el.hudFase.textContent=faseLabel[fase];
+    el.hudFase.textContent=hudPhaseLabel(fase);
     if(vis.live){
       el.liveNow.textContent="Rep "+r.n+" · "+faseLabel[fase]+(r.incompleta?" (incompleta)":"");
       var vst2=vjT?jointRepStats(vjT,r):{vDesc:r.vDesc,vSub:r.vSub,topo:r.topo,fundo:r.fundo,ampl:r.ampl};
@@ -4549,13 +4652,17 @@ function kpAt(t){
   while(lo<hi){var mid=(lo+hi)>>1;if(v[mid].t<t)lo=mid+1;else hi=mid}
   var b=v[lo],a=v[lo-1],gap=b.t-a.t;
   var f=gap>0?(t-a.t)/gap:0;
-  /* buraco longo: confiança some no meio e volta nas pontas */
-  var fade=gap<=0.8?1:Math.max(0,1-Math.min(t-a.t,b.t-t)/0.9);
+  if(gap>0.8)f=f*f*(3-2*f);
+  /* buraco longo: o traço atravessa estimado e tracejado, sem
+     desvanecer até sumir no meio da subida (era o bug do topo) */
+  var fade=gap<=0.8?1:Math.max(0.6,1-Math.min(t-a.t,b.t-t)/2.5);
   return a.kp.map(function(p,i){
     var q=b.kp[i];
     if(!p||!q)return p||q;
     return{x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,
-      s:Math.min(p.s,q.s)*fade,est:!!(p.est||q.est)};
+      s:gap>0.8?Math.max(0.26,Math.min(p.s,q.s)*fade):
+        Math.min(p.s,q.s)*fade,
+      est:!!(p.est||q.est||gap>0.8),gap:!!(p.gap||q.gap||gap>0.8)};
   });
 }
 function drawOverlay(t){
@@ -4571,31 +4678,38 @@ function drawOverlayOn(ctx2,W,H,t,clear){
   if(vr>br){dw=W;dh=W/vr;ox=0;oy=(H-dh)/2}else{dh=H;dw=H*vr;oy=0;ox=(W-dw)/2}
   function X(p){return ox+p.x*dw}function Y(p){return oy+p.y*dh}
   var chain=overlaySide==="L"?activeEx.chainL:activeEx.chainR;
-  /* todas as articulações analisadas entram no desenho, cada uma na
-     sua cor; sem análise pronta, só a cadeia principal */
+  /* só a cadeia das articulações analisadas, uma vez cada segmento:
+     desenhar o esqueleto inteiro duplicava os traços (lado da
+     câmera + lado escondido formando um triângulo sobre o corpo) */
   var jointsDraw=JOINTS.length?JOINTS:
     [{joint:jointLabel,chain:chain,color:"#e07a45",primary:true,times:SINAL_TS,angles:SINAL}];
-  function inAnyChain(i){
-    return jointsDraw.some(function(j){return j.chain.indexOf(i)>=0});
-  }
+  var segSeen={},segments=[],pointSeen={},points=[];
+  jointsDraw.forEach(function(j){
+    [[j.chain[0],j.chain[1]],[j.chain[1],j.chain[2]]].forEach(function(b){
+      var key=Math.min(b[0],b[1])+"-"+Math.max(b[0],b[1]);
+      if(!segSeen[key]){segSeen[key]=true;
+        segments.push({a:b[0],b:b[1],color:j.color,primary:!!j.primary})}
+    });
+    j.chain.forEach(function(i){
+      if(!pointSeen[i]){pointSeen[i]=true;points.push(i)}});
+  });
   ctx2.lineCap="round";
-  BONES.forEach(function(b){
-    var a=kp[b[0]],c=kp[b[1]];
-    if(!a||!c||a.s<0.2||c.s<0.2)return;
-    var hot=jointsDraw.some(function(j){
-      return j.chain.indexOf(b[0])>=0&&j.chain.indexOf(b[1])>=0});
-    ctx2.strokeStyle=hot?"#e07a45":"rgba(237,169,106,.8)";
-    ctx2.lineWidth=hot?Math.max(3,W/110):Math.max(2,W/170);
-    /* segmento até ponto estimado (quadril atrás da carga) vai
-       tracejado: é reconstrução, não leitura direta */
+  segments.forEach(function(b){
+    var a=kp[b.a],c=kp[b.b];
+    if(!a||!c||a.s<0.18||c.s<0.18)return;
+    ctx2.strokeStyle="#e07a45";
+    ctx2.lineWidth=Math.max(3,W/110);
+    /* segmento até ponto estimado (quadril atrás da carga ou
+       trecho recuperado do buraco de rastreio) vai tracejado */
     if(ctx2.setLineDash)ctx2.setLineDash(a.est||c.est?[7,6]:[]);
     ctx2.beginPath();ctx2.moveTo(X(a),Y(a));ctx2.lineTo(X(c),Y(c));ctx2.stroke();
     if(ctx2.setLineDash)ctx2.setLineDash([]);
   });
-  kp.forEach(function(p,i){
-    if(!p||p.s<0.2)return;
+  points.forEach(function(i){
+    var p=kp[i];
+    if(!p||p.s<0.18)return;
     if(p.est){
-      /* círculo vazado: quadril estimado atrás do halter/anilha */
+      /* círculo vazado: ponto estimado, não lido direto */
       ctx2.strokeStyle="#eda96a";
       ctx2.lineWidth=Math.max(2,W/170);
       ctx2.beginPath();ctx2.arc(X(p),Y(p),Math.max(6,W/70),0,7);ctx2.stroke();
@@ -4603,12 +4717,17 @@ function drawOverlayOn(ctx2,W,H,t,clear){
       ctx2.beginPath();ctx2.arc(X(p),Y(p),Math.max(2,W/220),0,7);ctx2.fill();
       return;
     }
-    ctx2.fillStyle=inAnyChain(i)?"#fff":"#eda96a";
+    ctx2.fillStyle="#fff";
     ctx2.beginPath();ctx2.arc(X(p),Y(p),Math.max(2.5,W/150),0,7);ctx2.fill();
   });
-  /* arco + valor do ângulo em cada articulação analisada, no mesmo
-     instante do vídeo: dá para ver de onde sai cada número da tela */
-  jointsDraw.forEach(function(j){
+  /* arco + valor do ângulo em cada articulação analisada. Os
+     rótulos disputam lugar sem se sobrepor: cada um testa posições
+     ao redor da articulação e fica na primeira livre, fora da
+     faixa do HUD no topo */
+  var placed=[];
+  var jobs=jointsDraw.slice().sort(function(a,b){
+    return (b.primary?1:0)-(a.primary?1:0)});
+  jobs.forEach(function(j){
     var A=kp[j.chain[0]],B=kp[j.chain[1]],C=kp[j.chain[2]];
     if(!A||!B||!C||A.s<0.15||B.s<0.15||C.s<0.15)return;
     var bx=X(B),by=Y(B),r=Math.max(22,W/(j.primary?9:11));
@@ -4619,18 +4738,39 @@ function drawOverlayOn(ctx2,W,H,t,clear){
     while(dif>Math.PI)dif-=2*Math.PI;
     while(dif<-Math.PI)dif+=2*Math.PI;
     ctx2.arc(bx,by,r,a1,a1+dif,dif<0);ctx2.stroke();
-    var mid=a1+dif/2,lx=bx+Math.cos(mid)*(r+16),ly=by+Math.sin(mid)*(r+16);
-    var txt=j.joint+" "+Math.round(jointAt(j,t))+"°"+(B.est?" (est.)":"");
-    var fs=Math.max(14,W/(j.primary?20:24));
+    var txt=j.joint+" "+Math.round(jointAt(j,t))+"°"+(B.est?" est.":"");
+    var fs=Math.max(13,W/(j.primary?22:26));
     ctx2.font="700 "+fs+"px 'IBM Plex Mono',monospace";
     var tw=ctx2.measureText(txt).width;
-    lx=Math.max(tw/2+6,Math.min(W-tw/2-6,lx));
-    ly=Math.max(16,Math.min(H-8,ly));
+    var pad=7,bw=tw+pad*2,bh=fs+pad*1.4;
+    var mid=a1+dif/2;
+    var dirs=[mid,mid+Math.PI,-Math.PI/2,Math.PI/2,Math.PI,0,
+      -Math.PI*0.75,-Math.PI*0.25,Math.PI*0.75,Math.PI*0.25];
+    var bestPos=null;
+    [r+18,r+46,r+76].forEach(function(dist){
+      dirs.forEach(function(dir,di){
+        var lx=bx+Math.cos(dir)*dist,ly=by+Math.sin(dir)*dist;
+        lx=Math.max(bw/2+6,Math.min(W-bw/2-6,lx));
+        ly=Math.max(bh/2+6,Math.min(H-bh/2-6,ly));
+        var box={x0:lx-bw/2,y0:ly-bh/2,x1:lx+bw/2,y1:ly+bh/2};
+        var overlap=0;
+        placed.forEach(function(o){
+          var ox2=Math.max(0,Math.min(box.x1,o.x1)-Math.max(box.x0,o.x0));
+          var oy2=Math.max(0,Math.min(box.y1,o.y1)-Math.max(box.y0,o.y0));
+          overlap+=ox2*oy2;
+        });
+        var hudPenalty=box.y0<H*0.11?(H*0.11-box.y0)*bw*0.6:0;
+        var score=overlap*4+hudPenalty+di*40+(dist-r)*2;
+        if(!bestPos||score<bestPos.score)
+          bestPos={lx:lx,ly:ly,box:box,score:score};
+      });
+    });
+    placed.push(bestPos.box);
+    var lx=bestPos.lx,ly=bestPos.ly;
     ctx2.fillStyle="rgba(20,16,13,.88)";
-    var pad=7,bh=fs+pad*1.4;
     ctx2.beginPath();
-    if(ctx2.roundRect)ctx2.roundRect(lx-tw/2-pad,ly-bh/2,tw+pad*2,bh,8);
-    else ctx2.rect(lx-tw/2-pad,ly-bh/2,tw+pad*2,bh);
+    if(ctx2.roundRect)ctx2.roundRect(lx-bw/2,ly-bh/2,bw,bh,8);
+    else ctx2.rect(lx-bw/2,ly-bh/2,bw,bh);
     ctx2.fill();
     ctx2.strokeStyle=j.color;ctx2.lineWidth=1.5;ctx2.stroke();
     ctx2.fillStyle="#fdf3ea";ctx2.textAlign="center";ctx2.textBaseline="middle";
@@ -4733,13 +4873,15 @@ function getDetector(){
          continuidade segurando os saltos */
       try{
         /* multiPoseMaxDimension: o padrão do detector é 256, imagem
-           pequena demais, ponto tremendo e trocando de lugar. 384
-           lê o corpo com bem mais precisão. enableTracking liga o
+           pequena demais, ponto tremendo e trocando de lugar. 512
+           lê o corpo com bem mais precisão (em 384 o aluno de lado
+           ocupava poucos pixels de largura e o quadril colava na
+           barra). enableTracking liga o
            rastreador do próprio detector: cada pessoa ganha um id
            estável entre quadros, que o rastreio daqui usa como pista
            de identidade junto da posição e do tamanho */
         var cfg={modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
-          multiPoseMaxDimension:384,enableTracking:true};
+          multiPoseMaxDimension:512,enableTracking:true};
         if(poseDetection.TrackerType&&poseDetection.TrackerType.BoundingBox)
           cfg.trackerType=poseDetection.TrackerType.BoundingBox;
         var multi=await withTimeout(poseDetection.createDetector(
@@ -4753,7 +4895,7 @@ function getDetector(){
           var multi2=await withTimeout(poseDetection.createDetector(
             poseDetection.SupportedModels.MoveNet,{
               modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
-              multiPoseMaxDimension:384}),60000);
+              multiPoseMaxDimension:512}),60000);
           DETECTOR_MULTI=true;
           return multi2;
         }catch(e2){/* segue para o de uma pessoa */}
@@ -4766,6 +4908,24 @@ function getDetector(){
     detectorPromise.catch(function(){detectorPromise=null});
   }
   return detectorPromise;
+}
+var refineDetectorPromise=null;
+function getRefineDetector(){
+  /* segundo detector, de uma pessoa só e mais preciso, usado só
+     para recuperar os quadros em que o multipose perdeu o aluno:
+     ele lê um recorte apertado ao redor do corpo, então o aluno
+     ocupa o quadro inteiro da leitura em vez de uma faixa estreita */
+  if(!refineDetectorPromise){
+    refineDetectorPromise=(async function(){
+      await getDetector();
+      return withTimeout(poseDetection.createDetector(
+        poseDetection.SupportedModels.MoveNet,{
+          modelType:poseDetection.movenet.modelType.SINGLEPOSE_THUNDER,
+          enableTracking:false}),60000);
+    })();
+    refineDetectorPromise.catch(function(){refineDetectorPromise=null});
+  }
+  return refineDetectorPromise;
 }
 function seekTo(t){
   return new Promise(function(res){
@@ -4905,17 +5065,24 @@ async function handleFile(file){
      sustentar a leitura correndo, volta para a busca quadro a quadro */
   var scan=document.createElement("canvas");
   var vw=vid.videoWidth||360,vh=vid.videoHeight||640;
-  /* fonte em até 640 no lado maior: antes 384 deixava o vídeo
-     vertical com 216 px de largura para o detector, ponto tremendo */
-  var esc=Math.min(1,640/Math.max(vw,vh));
-  scan.width=Math.max(64,Math.round(vw*esc));
-  scan.height=Math.max(64,Math.round(vh*esc));
+  /* fonte em até 960 no lado maior, com margem ao redor do quadro:
+     de pé no topo do stiff a cabeça encosta na borda de cima e o
+     detector perdia a pessoa inteira bem na subida. Com a margem o
+     corpo nunca encosta na borda da imagem lida, e as coordenadas
+     voltam descontando a margem */
+  var esc=Math.min(1,960/Math.max(vw,vh));
+  var scanImgW=Math.max(64,Math.round(vw*esc));
+  var scanImgH=Math.max(64,Math.round(vh*esc));
+  var scanPad=Math.round(0.14*Math.max(scanImgW,scanImgH));
+  scan.width=scanImgW+scanPad*2;
+  scan.height=scanImgH+scanPad*2;
   var sctx=scan.getContext("2d",{willReadFrequently:true});
   function estimateKp(){
-    var fonte=vid,fw=vw,fh=vh;
+    var fonte=vid,fw=vw,fh=vh,padX=0,padY=0;
     if(sctx&&vid.readyState>=2){
-      sctx.drawImage(vid,0,0,scan.width,scan.height);
-      fonte=scan;fw=scan.width;fh=scan.height;
+      sctx.fillStyle="#111";sctx.fillRect(0,0,scan.width,scan.height);
+      sctx.drawImage(vid,scanPad,scanPad,scanImgW,scanImgH);
+      fonte=scan;fw=scanImgW;fh=scanImgH;padX=scanPad;padY=scanPad;
     }
     /* todas as pessoas do quadro: quem é a principal e quem só está
        passando no fundo é decidido depois, pelo rastreio */
@@ -4925,7 +5092,8 @@ async function handleFile(file){
         return (poses||[]).filter(function(p){return p&&p.keypoints})
           .map(function(p){
             var kp=p.keypoints.map(function(pp){
-              return{x:pp.x/(fw||1),y:pp.y/(fh||1),s:pp.score||0}});
+              return{x:(pp.x-padX)/(fw||1),y:(pp.y-padY)/(fh||1),
+                s:pp.score||0}});
             /* id do rastreador do detector, quando ligado */
             if(p.id!=null)kp.poseId=p.id;
             return kp});
@@ -5020,6 +5188,120 @@ async function handleFile(file){
     }
     return frames;
   }
+
+  /* recuperação dos quadros perdidos: onde o multipose caiu (na
+     subida, com a carga na frente do quadril), relê só aquele
+     quadro com o detector preciso, num recorte apertado ao redor
+     de onde o corpo estava. Sem isso o trecho virava interpolação
+     e os traços sumiam bem no topo do movimento */
+  async function recoverLostFrames(frames,token2){
+    function coreConf(kp){
+      if(!kp)return 0;
+      var vals=[5,6,11,12,13,14].map(function(i){
+        return kp[i]?kp[i].s||0:0}).sort(function(a,b){return a-b});
+      return vals[1];
+    }
+    function bboxOf(kp){
+      var pts=(kp||[]).filter(function(q){
+        return q&&q.s>0.25&&isFinite(q.x)&&isFinite(q.y)});
+      if(pts.length<4)return null;
+      var xs=pts.map(function(q){return q.x}),
+          ys=pts.map(function(q){return q.y});
+      return{x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),
+             y0:Math.min.apply(null,ys),y1:Math.max.apply(null,ys)};
+    }
+    var goodIdx=[],badIdx=[];
+    frames.forEach(function(fr,i){
+      if(fr.kp&&coreConf(fr.kp)>=0.32&&bboxOf(fr.kp))goodIdx.push(i);
+      else if(!fr.kp||coreConf(fr.kp)<0.30)badIdx.push(i);
+    });
+    if(goodIdx.length<8||!badIdx.length)return 0;
+    if(badIdx.length>frames.length*0.65)return 0;
+    var cap=110,sel=badIdx;
+    if(badIdx.length>cap){
+      sel=[];
+      for(var si=0;si<cap;si++)
+        sel.push(badIdx[Math.round(si*(badIdx.length-1)/(cap-1))]);
+      sel=sel.filter(function(v,ix){return sel.indexOf(v)===ix});
+    }
+    setProgress("indet");
+    setStatus("Recuperando os trechos em que o rastreio caiu, relendo o aluno de perto quadro a quadro…","");
+    var detector;
+    try{detector=await withTimeout(getRefineDetector(),45000)}
+    catch(e){return 0}
+    if(token2!==analysisToken)return 0;
+    var crop=document.createElement("canvas");
+    crop.width=384;crop.height=384;
+    var cctx=crop.getContext("2d",{willReadFrequently:true});
+    if(!cctx)return 0;
+    function predictedBox(i){
+      var prev=null,next=null;
+      goodIdx.forEach(function(gi){
+        if(gi<i)prev=gi;
+        if(gi>i&&next==null)next=gi;
+      });
+      var bPrev=prev!=null?bboxOf(frames[prev].kp):null;
+      var bNext=next!=null?bboxOf(frames[next].kp):null;
+      var box;
+      if(bPrev&&bNext){
+        var span=frames[next].t-frames[prev].t;
+        var f=span>0?(frames[i].t-frames[prev].t)/span:0;
+        box={x0:bPrev.x0+(bNext.x0-bPrev.x0)*f,
+             x1:bPrev.x1+(bNext.x1-bPrev.x1)*f,
+             y0:bPrev.y0+(bNext.y0-bPrev.y0)*f,
+             y1:bPrev.y1+(bNext.y1-bPrev.y1)*f};
+      }else box=bPrev||bNext;
+      if(!box)return null;
+      var cx=(box.x0+box.x1)/2,cy=(box.y0+box.y1)/2;
+      var w=Math.max(0.36,(box.x1-box.x0)*1.9);
+      var h=Math.max(0.44,(box.y1-box.y0)*1.45);
+      return{x0:cx-w/2,x1:cx+w/2,y0:cy-h/2,y1:cy+h/2};
+    }
+    var recovered=0;
+    for(var bi=0;bi<sel.length;bi++){
+      if(token2!==analysisToken)return recovered;
+      var i=sel[bi],box=predictedBox(i);
+      if(!box)continue;
+      await seekTo(frames[i].t);
+      if(token2!==analysisToken)return recovered;
+      if(vid.readyState<2)continue;
+      var sx=Math.max(0,box.x0)*vw,sy=Math.max(0,box.y0)*vh;
+      var sw=Math.min(1,box.x1)*vw-sx,sh=Math.min(1,box.y1)*vh-sy;
+      if(sw<24||sh<24)continue;
+      var scale=Math.min(336/sw,336/sh);
+      var dw=sw*scale,dh=sh*scale;
+      var offX=(384-dw)/2,offY=(384-dh)/2;
+      cctx.fillStyle="#111";cctx.fillRect(0,0,384,384);
+      try{cctx.drawImage(vid,sx,sy,sw,sh,offX,offY,dw,dh)}
+      catch(e){continue}
+      var poses;
+      try{
+        poses=await withTimeout(detector.estimatePoses(crop,{
+          maxPoses:1,flipHorizontal:false}),8000);
+      }catch(e){continue}
+      if(!poses||!poses.length||!poses[0].keypoints)continue;
+      var kp=poses[0].keypoints.map(function(pp){
+        return{x:(sx+(pp.x-offX)/scale)/vw,
+               y:(sy+(pp.y-offY)/scale)/vh,s:pp.score||0}});
+      if(coreConf(kp)<0.34)continue;
+      /* só aceita se for o mesmo corpo: centro do tronco dentro do
+         recorte previsto, sem pular para quem está no fundo */
+      var torso=[5,6,11,12].map(function(ix){return kp[ix]})
+        .filter(function(q){return q&&q.s>0.3});
+      if(torso.length>=3){
+        var tcx=torso.reduce(function(a,q){return a+q.x},0)/torso.length;
+        var tcy=torso.reduce(function(a,q){return a+q.y},0)/torso.length;
+        if(tcx<box.x0-0.10||tcx>box.x1+0.10||
+           tcy<box.y0-0.10||tcy>box.y1+0.10)continue;
+      }
+      frames[i].kp=kp;
+      recovered++;
+      if(bi%12===11)
+        setStatus("Recuperando os trechos em que o rastreio caiu… "+
+          Math.round((bi+1)/sel.length*100)+"%","");
+    }
+    return recovered;
+  }
   setProgress(0);
   var frames=null;
   if(vid.requestVideoFrameCallback&&DUR>=4){
@@ -5045,6 +5327,12 @@ async function handleFile(file){
      outra trilha e sai da leitura, em vez de roubar a marcação */
   var tracked=trackSubject(frames,aspect);
   frames=tracked.frames;TRACK_INFO=tracked.info;
+  /* relê de perto os quadros em que o rastreio caiu (subida/topo)
+     antes de qualquer interpolação: leitura de verdade primeiro */
+  try{
+    TRACK_INFO.recovered=await recoverLostFrames(frames,token);
+  }catch(e){TRACK_INFO.recovered=0}
+  if(token!==analysisToken)return;
   var detected=frames.filter(function(f){return f.kp}).length;
   /* ponto colado em outra pessoa ou na máquina perde a confiança e
      o ângulo daquele quadro é interpolado dos vizinhos */
@@ -5054,6 +5342,13 @@ async function handleFile(file){
      ponto pelo ombro e pelo joelho visíveis, marcado como
      estimado, em vez de a análise morrer ou medir a carga */
   repairOccludedHips(frames,aspect);
+  /* o que nem a recuperação leu é preenchido entre os quadros bons,
+     marcado como estimado: o traço acompanha o corpo tracejado em
+     vez de sumir no meio da subida */
+  var fillInfo=fillTrackingGaps(frames,aspect);
+  TRACK_INFO.filledFrames=fillInfo.filledFrames;
+  TRACK_INFO.filledPct=frames.length?
+    fillInfo.filledFrames/frames.length*100:0;
   /* antes de desenhar e de medir: tira a tremida quadro a quadro dos
      pontos, para a linha ficar parada quando a perna está parada e
      acompanhar sem atraso quando ela se move. Ângulo e repetições
@@ -5092,7 +5387,7 @@ function chainStats(chain,invert){
      (vértice quadril, joelho ou tornozelo); braço fica como está */
   var corrF=(VIEW_INFO&&VIEW_INFO.factor>1&&
     [11,12,13,14,15,16].indexOf(chain[1])>=0)?VIEW_INFO.factor:1;
-  var angles=[],valid=[],conf=0,confN=0;
+  var angles=[],valid=[],conf=0,confN=0,qualityN=0,minConfSum=0;
   overlayFrames.forEach(function(fr){
     var a=null;
     if(fr.kp){
@@ -5105,7 +5400,17 @@ function chainStats(chain,invert){
         return q?{x:corrF>1?diagonalCorrectX(q.x*aspect,cxF,corrF)
                             :q.x*aspect,y:q.y,s:q.s}:null});
       p.forEach(function(q){if(q){conf+=q.s;confN++}});
-      if(p.every(function(q){return q&&q.s>0.15}))a=angleDeg(p[0],p[1],p[2]);
+      if(p.every(function(q){return q&&q.s>0.15})){
+        a=angleDeg(p[0],p[1],p[2]);
+        var minS=Math.min(p[0].s,p[1].s,p[2].s);
+        minConfSum+=minS;
+        /* qualidade de verdade: os três pontos lidos (não
+           estimados) com confiança. É isso que separa o lado da
+           câmera do lado escondido atrás do corpo/carga */
+        var raw=chain.map(function(i){return fr.kp[i]});
+        if(minS>=0.3&&raw.every(function(q){return q&&!q.est}))
+          qualityN++;
+      }
     }
     if(a!=null){if(invert)a=180-a;valid.push(a)}
     angles.push(a);
@@ -5115,7 +5420,10 @@ function chainStats(chain,invert){
   var avgConf=confN?conf/confN:0;
   /* pontua pelo movimento: num exercício de um braço só, o lado que
      trabalha vence o lado parado, mesmo com confiança um pouco menor */
+  var quality=overlayFrames.length?qualityN/overlayFrames.length:0;
   return{angles:angles,range:range,coverage:coverage,avgConf:avgConf,
+         quality:quality,
+         minConfAvg:valid.length?minConfSum/valid.length:0,
          score:range*(0.3+0.7*avgConf)*Math.sqrt(coverage)};
 }
 var AUTO_CANDIDATES=[
@@ -5156,8 +5464,15 @@ function seriesFor(chain,invert){
   for(i=0;i<angles.length;i++){
     if(angles[i]==null)continue;
     if(lastIdx>=0&&i-lastIdx>1)
-      for(j=lastIdx+1;j<i;j++)
-        angles[j]=angles[lastIdx]+(angles[i]-angles[lastIdx])*((j-lastIdx)/(i-lastIdx));
+      for(j=lastIdx+1;j<i;j++){
+        /* pelo tempo, não pelo índice: quadro espaçado no buraco
+           de rastreio não pode arrastar o ângulo devagar */
+        var span=times[i]-times[lastIdx];
+        var f=span>0?(times[j]-times[lastIdx])/span:
+          (j-lastIdx)/(i-lastIdx);
+        f=f*f*(3-2*f);
+        angles[j]=angles[lastIdx]+(angles[i]-angles[lastIdx])*f;
+      }
     lastIdx=i;
   }
   for(i=0;i<first;i++)angles[i]=angles[first];
@@ -5396,7 +5711,8 @@ function computeFromFrames(recalc){
           legFocusFactor(cand.joint,chain,LEG_FOCUS)*
           uniFactor(cand.joint,chain)*nearSideFactor(chain)*
           Math.sqrt(Math.max(0,ser.stats.coverage))*
-          (0.4+0.6*ser.stats.avgConf)*
+          (0.35+0.65*(ser.stats.quality||0))*
+          (0.4+0.6*(ser.stats.minConfAvg||ser.stats.avgConf))*
           (0.08+cycleQuality(res));
         if(!best||score>best.score)
           best={cand:cand,chain:chain,ser:ser,res:res,score:score};
@@ -5419,7 +5735,9 @@ function computeFromFrames(recalc){
       var score=legFocusFactor(ex.joint,chain,LEG_FOCUS)*
         nearSideFactor(chain)*
         Math.sqrt(Math.max(0,ser.stats.coverage))*
-        (0.4+0.6*ser.stats.avgConf)*(0.08+cycleQuality(res));
+        (0.35+0.65*(ser.stats.quality||0))*
+        (0.4+0.6*(ser.stats.minConfAvg||ser.stats.avgConf))*
+        (0.08+cycleQuality(res));
       if(!best||score>best.score)
         best={chain:chain,ser:ser,res:res,score:score,side:idx===0?"L":"R"};
     });
@@ -5498,6 +5816,10 @@ function computeFromFrames(recalc){
     (TRACK_INFO&&TRACK_INFO.otherPct>=3?
       ". Outra pessoa apareceu no fundo em "+Math.round(TRACK_INFO.otherPct)+
       "% dos quadros e foi ignorada: o rastreio ficou travado na pessoa principal, sem pular para quem passou atrás":"")+
+    (TRACK_INFO&&TRACK_INFO.recovered?
+      ". Em "+TRACK_INFO.recovered+" quadro(s) o rastreio tinha caído e foi recuperado relendo o aluno de perto, para não perder a subida nem o topo":"")+
+    (TRACK_INFO&&TRACK_INFO.filledPct>=2?
+      ". Em "+Math.round(TRACK_INFO.filledPct)+"% dos quadros a leitura caiu de vez e o traço foi estimado entre os quadros bons (tracejado no vídeo): confira esse trecho com o olho":"")+
     (VIEW_INFO&&VIEW_INFO.angle>=18?
       ". Vídeo em "+VIEW_INFO.kind+" (cerca de "+Math.round(VIEW_INFO.angle)+
       "°): a análise foi feita no lado voltado para a câmera"+
@@ -6180,7 +6502,7 @@ function shareHtmlData(){
     return{t:shareRound(fr.t,3),
       kp:fr.kp?fr.kp.map(function(p){
         return p?[shareRound(p.x,3),shareRound(p.y,3),
-                  shareRound(p.s,2),p.est?1:0]:null}):null};
+                  shareRound(p.s,2),(p.est||p.gap)?1:0]:null}):null};
   });
   return{
     exercicio:exerciseLabel,aluno:alunoNome(),
@@ -6392,7 +6714,8 @@ border-radius:18px 18px 0 0}
 flex-wrap:wrap;justify-content:space-between;gap:8px;pointer-events:none}
 .hud .pill{background:rgba(20,16,13,.88);color:#fdf3ea;
 border:1px solid rgba(224,122,69,.65);border-radius:10px;padding:7px 11px;
-font-family:ui-monospace,monospace;font-size:13px;font-weight:600}
+font-family:ui-monospace,monospace;font-size:13px;font-weight:600;
+max-width:64%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .pill b{color:var(--acc-soft);font-size:17px}
 .hud .pill.joints{flex:1 1 100%;text-align:center;font-size:12.5px}
 .hud .fase{color:#f6cfae;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
@@ -6952,12 +7275,15 @@ function kpAt(t){
     if(v[mid].t<t)lo=mid+1;else hi=mid}
   var b=v[lo],a=v[lo-1],gap=b.t-a.t;
   var f=gap>0?(t-a.t)/gap:0;
-  var fade=gap<=0.8?1:Math.max(0,1-Math.min(t-a.t,b.t-t)/0.9);
+  if(gap>0.8)f=f*f*(3-2*f);
+  var fade=gap<=0.8?1:Math.max(0.6,1-Math.min(t-a.t,b.t-t)/2.5);
   return a.kp.map(function(p,i){
     var q=b.kp[i];
     if(!p||!q)return p||q;
-    return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,Math.min(p[2],q[2])*fade,
-      (p[3]||q[3])?1:0];
+    return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,
+      gap>0.8?Math.max(0.26,Math.min(p[2],q[2])*fade):
+        Math.min(p[2],q[2])*fade,
+      (p[3]||q[3]||gap>0.8)?1:0];
   });
 }
 function drawOverlay(t){
@@ -6970,22 +7296,32 @@ function drawOverlay(t){
   else{dh=H;dw=H*vr;oy=0;ox=(W-dw)/2}
   function X(p){return ox+p[0]*dw}
   function Y(p){return oy+p[1]*dh}
-  function inChain(i,j){return j.chain.indexOf(i)>=0}
+  /* só a cadeia analisada, sem duplicar o lado escondido */
+  var jointsDraw=D.joints.filter(function(j){
+    return view==="geral"||j.joint===view});
+  if(!jointsDraw.length)jointsDraw=D.joints;
+  var segSeen={},segments=[],pointSeen={},points=[];
+  jointsDraw.forEach(function(j){
+    [[j.chain[0],j.chain[1]],[j.chain[1],j.chain[2]]].forEach(function(b){
+      var key=Math.min(b[0],b[1])+"-"+Math.max(b[0],b[1]);
+      if(!segSeen[key]){segSeen[key]=true;segments.push(b)}
+    });
+    j.chain.forEach(function(i){
+      if(!pointSeen[i]){pointSeen[i]=true;points.push(i)}});
+  });
   ctx.lineCap="round";
-  BONES.forEach(function(b){
+  segments.forEach(function(b){
     var a=kp[b[0]],c=kp[b[1]];
-    if(!a||!c||a[2]<0.2||c[2]<0.2)return;
-    var hot=D.joints.some(function(j){
-      return(view==="geral"||j.joint===view)&&
-        inChain(b[0],j)&&inChain(b[1],j)});
-    ctx.strokeStyle=hot?"#e07a45":"rgba(237,169,106,.8)";
-    ctx.lineWidth=hot?Math.max(3,W/110):Math.max(2,W/170);
+    if(!a||!c||a[2]<0.18||c[2]<0.18)return;
+    ctx.strokeStyle="#e07a45";
+    ctx.lineWidth=Math.max(3,W/110);
     if(ctx.setLineDash)ctx.setLineDash(a[3]||c[3]?[7,6]:[]);
     ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(c),Y(c));ctx.stroke();
     if(ctx.setLineDash)ctx.setLineDash([]);
   });
-  kp.forEach(function(p,i){
-    if(!p||p[2]<0.2)return;
+  points.forEach(function(i){
+    var p=kp[i];
+    if(!p||p[2]<0.18)return;
     if(p[3]){
       ctx.strokeStyle="#eda96a";ctx.lineWidth=Math.max(2,W/170);
       ctx.beginPath();ctx.arc(X(p),Y(p),Math.max(6,W/70),0,7);ctx.stroke();
@@ -6993,15 +7329,15 @@ function drawOverlay(t){
       ctx.beginPath();ctx.arc(X(p),Y(p),Math.max(2,W/220),0,7);ctx.fill();
       return;
     }
-    var hot=D.joints.some(function(j){return inChain(i,j)});
-    ctx.fillStyle=hot?"#fff":"#eda96a";
+    ctx.fillStyle="#fff";
     ctx.beginPath();ctx.arc(X(p),Y(p),Math.max(2.5,W/150),0,7);ctx.fill();
   });
-  D.joints.forEach(function(j){
+  var placed=[];
+  var jobs=jointsDraw.slice().sort(function(a,b){
+    return (b.primary?1:0)-(a.primary?1:0)});
+  jobs.forEach(function(j){
     var A=kp[j.chain[0]],B=kp[j.chain[1]],C=kp[j.chain[2]];
     if(!A||!B||!C||A[2]<0.15||B[2]<0.15||C[2]<0.15)return;
-    var dim=view!=="geral"&&j.joint!==view;
-    ctx.save();ctx.globalAlpha=dim?0.35:1;
     var bx=X(B),by=Y(B),r=Math.max(22,W/(j.primary?9:11));
     var a1=Math.atan2(Y(A)-by,X(A)-bx),a2=Math.atan2(Y(C)-by,X(C)-bx);
     var dif=a2-a1;
@@ -7009,23 +7345,43 @@ function drawOverlay(t){
     while(dif<-Math.PI)dif+=2*Math.PI;
     ctx.strokeStyle=j.color;ctx.lineWidth=Math.max(2,W/220);
     ctx.beginPath();ctx.arc(bx,by,r,a1,a1+dif,dif<0);ctx.stroke();
-    var mid=a1+dif/2,lx=bx+Math.cos(mid)*(r+16),ly=by+Math.sin(mid)*(r+16);
-    var txt=j.joint+" "+Math.round(jointAt(j,t))+"°"+(B[3]?" (est.)":"");
-    var fs=Math.max(14,W/(j.primary?20:24));
+    var txt=j.joint+" "+Math.round(jointAt(j,t))+"°"+(B[3]?" est.":"");
+    var fs=Math.max(13,W/(j.primary?22:26));
     ctx.font="700 "+fs+"px ui-monospace,monospace";
     var tw=ctx.measureText(txt).width;
-    lx=Math.max(tw/2+6,Math.min(W-tw/2-6,lx));
-    ly=Math.max(16,Math.min(H-8,ly));
+    var pad=7,bw=tw+pad*2,bh=fs+pad*1.4;
+    var mid=a1+dif/2;
+    var dirs=[mid,mid+Math.PI,-Math.PI/2,Math.PI/2,Math.PI,0,
+      -Math.PI*0.75,-Math.PI*0.25,Math.PI*0.75,Math.PI*0.25];
+    var bestPos=null;
+    [r+18,r+46,r+76].forEach(function(dist){
+      dirs.forEach(function(dir,di){
+        var lx=bx+Math.cos(dir)*dist,ly=by+Math.sin(dir)*dist;
+        lx=Math.max(bw/2+6,Math.min(W-bw/2-6,lx));
+        ly=Math.max(bh/2+6,Math.min(H-bh/2-6,ly));
+        var box={x0:lx-bw/2,y0:ly-bh/2,x1:lx+bw/2,y1:ly+bh/2};
+        var overlap=0;
+        placed.forEach(function(o){
+          var ox2=Math.max(0,Math.min(box.x1,o.x1)-Math.max(box.x0,o.x0));
+          var oy2=Math.max(0,Math.min(box.y1,o.y1)-Math.max(box.y0,o.y0));
+          overlap+=ox2*oy2;
+        });
+        var hudPenalty=box.y0<H*0.11?(H*0.11-box.y0)*bw*0.6:0;
+        var score=overlap*4+hudPenalty+di*40+(dist-r)*2;
+        if(!bestPos||score<bestPos.score)
+          bestPos={lx:lx,ly:ly,box:box,score:score};
+      });
+    });
+    placed.push(bestPos.box);
+    var lx=bestPos.lx,ly=bestPos.ly;
     ctx.fillStyle="rgba(20,16,13,.88)";
-    var pad=7,bh=fs+pad*1.4;
     ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(lx-tw/2-pad,ly-bh/2,tw+pad*2,bh,8);
-    else ctx.rect(lx-tw/2-pad,ly-bh/2,tw+pad*2,bh);
+    if(ctx.roundRect)ctx.roundRect(lx-bw/2,ly-bh/2,bw,bh,8);
+    else ctx.rect(lx-bw/2,ly-bh/2,bw,bh);
     ctx.fill();
     ctx.strokeStyle=j.color;ctx.lineWidth=1.5;ctx.stroke();
     ctx.fillStyle="#fdf3ea";ctx.textAlign="center";
     ctx.textBaseline="middle";ctx.fillText(txt,lx,ly+1);
-    ctx.restore();
   });
 }
 /* sincronização com o vídeo */
@@ -7047,7 +7403,7 @@ function tick(force){
   if(jTxt!==lastJointTxt){
     lastJointTxt=jTxt;
     if(D.joints.length>1){
-      $("hudJoints").textContent=jTxt;$("hudJoints").hidden=false;
+      $("hudJoints").hidden=true;
     }
     D.joints.forEach(function(j){
       var n=document.querySelector('[data-joint-val="'+j.joint+'"]');
@@ -7057,7 +7413,8 @@ function tick(force){
   if(r.n!==lastRep||fase!==lastFase){
     var prevRep=lastRep;lastRep=r.n;lastFase=fase;
     $("hudRepN").textContent=r.n;
-    $("hudFase").textContent=D.faseLabel[fase]||fase;
+    $("hudFase").textContent={Topo:"Topo",Descida:"Descida",
+      Fundo:"Fundo",Subida:"Subida"}[fase]||fase;
     $("liveNow").textContent="Rep "+r.n+" · "+(D.faseLabel[fase]||fase)+
       (r.incompleta?" (incompleta)":"");
     $("liveHint").textContent=
