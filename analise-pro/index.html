@@ -566,7 +566,7 @@ body.splash-open{overscroll-behavior:none}
     <h2>Analisar meu vídeo</h2>
     <button class="sec-toggle mini" type="button" aria-expanded="false" aria-controls="uploadInfo" data-topic-toggle><span>Como funciona e orientação de velocidade</span><span class="chev" aria-hidden="true">+</span></button>
     <div id="uploadInfo" hidden>
-    <p class="sub">Análise de execução de qualquer exercício: envie o vídeo da série, sua ou do aluno, e o app escaneia o movimento, conta as repetições e mede os ângulos de todas as articulações que trabalham juntas, além de velocidade, pausas e esforço, com o resultado pronto para compartilhar. Tudo no próprio aparelho, sem enviar o vídeo para servidor nenhum.</p>
+    <p class="sub">Análise de execução de qualquer exercício: envie o vídeo da série, sua ou do aluno, e o app escaneia o movimento, conta as repetições e mede os ângulos de todas as articulações que trabalham juntas, além de velocidade, pausas e esforço, com o resultado pronto para compartilhar em HTML interativo, com vídeo clicável e câmera lenta. Tudo no próprio aparelho, sem enviar o vídeo para servidor nenhum.</p>
     <p class="sub">Envie o vídeo da série e aguarde a leitura quadro a quadro. Antes de enviar, escreva qual é o padrão do exercício e o que avaliar, do seu jeito: o app interpreta o texto e trava a leitura nas articulações certas. Por exemplo, agachamento em geral avaliando inclinação do tronco, quanto o quadril tem de movimento e o joelho; stiff avaliando inclinação do tronco, quanto o quadril gira e se o joelho está estático; elevação pélvica somente o quadril, pelo ângulo entre o tronco e o fêmur; panturrilha só o tornozelo; abdômen na curvatura do tronco; lombar no quadril; superiores no ombro e no cotovelo. Se deixar em branco, ele detecta pelo vídeo. Não precisa de corpo inteiro: vale só o braço que trabalha, só as pernas, ou o corpo todo, filmado de lado ou em diagonal leve, com o celular parado. Em diagonal, o app usa o lado voltado para a câmera e corrige parte do achatamento do ângulo da perna e do tronco; se passar alguém no fundo, o rastreio fica travado na pessoa principal e ignora quem passa atrás. A análise roda no próprio aparelho: o vídeo não sai daqui.</p>
     <div class="speed-note" role="note">
       <span class="st">Orientação: analise em <span class="mono">0,5×</span> ou <span class="mono">0,25×</span></span>
@@ -583,7 +583,7 @@ body.splash-open{overscroll-behavior:none}
       <p class="pattern-note" id="patternNote" role="status"></p>
       <div class="aluno-row">
         <label for="alunoNome">Aluno:</label>
-        <input id="alunoNome" type="text" placeholder="Nome do aluno (para histórico, PDF e vídeo exportado)" autocomplete="off">
+        <input id="alunoNome" type="text" placeholder="Nome do aluno (para histórico e HTML interativo)" autocomplete="off">
       </div>
     </div>
     <div class="drop" id="drop">
@@ -817,7 +817,7 @@ body.splash-open{overscroll-behavior:none}
             <li>A <b>nota</b> de cada rep parte de 100 e desconta principalmente a fase excêntrica rápida demais (a correção mais importante) e a amplitude inconsistente na série. Rep incompleta fica sem nota e fora das médias. Se a articulação for lida em menos de 70% dos quadros, o app avisa que a leitura está menos confiável.</li>
             <li><b>Esforço/RIR</b> é estimativa pela perda de velocidade da fase concêntrica (a que vence a carga: subida no agachamento e no supino, flexão do cotovelo na rosca e na puxada, extensão do cotovelo no tríceps), não medição exata.</li>
             <li>Ângulos são estimativas da câmera: compare séries filmadas <b>do mesmo ângulo</b>.</li>
-            <li><b>Nota por repetição com motivo curto</b> em cada cartão (excêntrica rápida, amplitude curta, sem pausa e afins), <b>alerta de compensação</b> quando outra articulação ajuda demais (ombro balançando na rosca, joelho dobrando na panturrilha, tronco inclinando demais), <b>correção manual do ponto</b> da articulação tocando no lugar certo sobre o vídeo, <b>comparar duas execuções lado a lado</b> guardando uma e enviando a outra, <b>exportar o vídeo com a análise</b> por cima, <b>resumo em PDF</b> e <b>histórico por aluno</b> com exportação e importação em arquivo.</li>
+            <li><b>Nota por repetição com motivo curto</b> em cada cartão (excêntrica rápida, amplitude curta, sem pausa e afins), <b>alerta de compensação</b> quando outra articulação ajuda demais (ombro balançando na rosca, joelho dobrando na panturrilha, tronco inclinando demais), <b>correção manual do ponto</b> da articulação tocando no lugar certo sobre o vídeo, <b>comparar duas execuções lado a lado</b> guardando uma e enviando a outra, <b>histórico por aluno</b> com exportação e importação em arquivo. Para enviar a análise, a única opção é <b>compartilhar em HTML interativo</b>: um arquivo único com o vídeo embutido, traços, ângulos, reps e fases clicáveis e botões para desacelerar o vídeo em 0,5× ou 0,25×.</li>
           </ul>
         </div>
       </div>
@@ -907,11 +907,9 @@ body.splash-open{overscroll-behavior:none}
 
   <section class="card tools" id="toolsCard" aria-label="Ferramentas da análise">
     <h2>Ferramentas da análise</h2>
-    <p class="sub">Nota de cada rep com o motivo, contagem automática com correção manual nos cartões, comparação de duas execuções, correção manual do ponto, vídeo exportado com a análise e resumo em PDF.</p>
+    <p class="sub">Nota de cada rep com o motivo, contagem automática com correção manual nos cartões, comparação de duas execuções e correção manual do ponto. Para enviar a análise, use <b>Compartilhar análise interativa (HTML)</b> no fim da página: é a única forma de compartilhamento.</p>
     <div class="tools-grid">
       <button type="button" id="saveExecBtn">Guardar execução para comparar<small>Depois envie o segundo vídeo: os dois aparecem lado a lado.</small></button>
-      <button type="button" id="exportVideoBtn">Exportar vídeo com análise<small>Grava o vídeo com traços, ângulos e nota por cima.</small></button>
-      <button type="button" id="pdfBtn">Baixar resumo em PDF<small>Aluno, padrão, reps, nota com motivo e alertas.</small></button>
       <button type="button" id="saveHistoryBtn">Salvar no histórico do aluno<small>Usa o nome do aluno preenchido no topo.</small></button>
     </div>
     <div class="correct-row">
@@ -1113,14 +1111,10 @@ body.splash-open{overscroll-behavior:none}
       </section>
 
       <section class="card" id="sec-share">
-        <h2>Compartilhar resultado</h2>
-        <p class="sub">Envie o resumo da análise para o aluno junto com a sua própria avaliação, em texto, PDF ou vídeo com os traços e ângulos por cima.</p>
+        <h2>Compartilhar análise</h2>
+        <p class="sub">A única forma de compartilhar é o <b>HTML interativo</b>: um arquivo único com o vídeo embutido e tudo que foi analisado. Quem recebe abre no navegador, clica nas articulações, nas reps, nas fases e no gráfico, e desacelera o vídeo em <b>0,5× ou 0,25×</b> para rever o movimento com calma, com traços e ângulos acompanhando. O arquivo fica do tamanho do vídeo, um pouco maior, porque o vídeo vai dentro dele.</p>
         <div class="share-row">
-          <button class="btn-acc" id="shareBtn" type="button">Compartilhar resultado</button>
-          <button class="btn-ghost" id="copyBtn" type="button">Copiar resumo</button>
-          <button class="btn-ghost" id="downloadBtn" type="button">Baixar relatório (.txt)</button>
-          <button class="btn-ghost" id="pdfBtn2" type="button">Baixar resumo em PDF</button>
-          <button class="btn-ghost" id="exportVideoBtn2" type="button">Exportar vídeo com análise</button>
+          <button class="btn-acc btn-big" id="shareHtmlBtn" type="button">Compartilhar análise interativa (HTML)</button>
         </div>
         <p class="status hidden" id="shareStatus" role="status"></p>
       </section>
@@ -4280,7 +4274,7 @@ function setProgress(frac){
 /* ===== análise do vídeo enviado (pose no aparelho, uma vez só) ===== */
 var fileInput=document.getElementById("fileInput"),drop=document.getElementById("drop");
 var userURL=null,analysisToken=0,detectorPromise=null,lastPickSig="",lastPickAt=0;
-var CURRENT_FILE_SIG="",CURRENT_FILE_NAME="";
+var CURRENT_FILE_SIG="",CURRENT_FILE_NAME="",CURRENT_FILE=null;
 var cancelBtn=document.getElementById("cancelBtn");
 function showCancel(on){cancelBtn.classList.toggle("hidden",!on)}
 cancelBtn.addEventListener("click",function(){
@@ -4436,6 +4430,7 @@ async function handleFile(file){
   var mb=file.size/1048576;
   CURRENT_FILE_SIG=file.name+"|"+file.size+"|"+(file.lastModified||0);
   CURRENT_FILE_NAME=file.name;
+  CURRENT_FILE=file;
   if(window.resetCorrection)resetCorrection();
   overlayFrames=null;JOINTS=[];LEG_FOCUS=null;UNI_FOCUS=null;lastJointTxt="";
   TRACK_INFO=null;VIEW_INFO=null;
@@ -5101,8 +5096,8 @@ function computeFromFrames(recalc){
 }
 
 /* ===== ferramentas: histórico por aluno, comparar execuções,
-   alerta de compensação, correção manual do ponto, exportar vídeo
-   com análise e resumo em PDF. Tudo no aparelho: o histórico fica
+   alerta de compensação e correção manual do ponto. Tudo no
+   aparelho: o histórico fica
    nesta sessão e pode ser exportado/importado em arquivo. ===== */
 var HISTORY=[],SAVED_EXEC=null;
 function escapeHtml(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){
@@ -5435,175 +5430,6 @@ function applyCorrection(nx,ny){
   else
     toolsStatus("Ponto do "+nome+" corrigido, mas a contagem não fechou com ele. Toque em Desfazer correção para voltar.","err");
 }
-/* ===== exportar vídeo com análise ===== */
-var EXPORTING=false,exportStopFn=null;
-function exportButtons(text){
-  ["exportVideoBtn","exportVideoBtn2"].forEach(function(id){
-    var b=document.getElementById(id);if(b)b.textContent=text});
-}
-async function exportVideo(){
-  if(EXPORTING){if(exportStopFn)exportStopFn();return}
-  if(!overlayFrames||!overlayFrames.length||!REPS.length){
-    toolsStatus("Analise um vídeo primeiro para exportar com a análise por cima.","err");
-    return;
-  }
-  if(!window.MediaRecorder||!document.createElement("canvas").captureStream){
-    toolsStatus("Este aparelho não grava vídeo pelo navegador. Baixe o resumo em PDF ou o relatório em texto.","err");
-    return;
-  }
-  var vw=vid.videoWidth||540,vh=vid.videoHeight||960;
-  var esc=Math.min(1,960/Math.max(vw,vh));
-  var W=Math.max(2,Math.round(vw*esc/2)*2),H=Math.max(2,Math.round(vh*esc/2)*2);
-  var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
-  var ctx=canvas.getContext("2d");
-  var mimes=["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
-  var mime=mimes.filter(function(m){
-    try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0]||"";
-  var rec;
-  try{rec=new MediaRecorder(canvas.captureStream(30),
-    mime?{mimeType:mime,videoBitsPerSecond:6000000}:{videoBitsPerSecond:6000000})}
-  catch(e){
-    toolsStatus("Este aparelho não grava vídeo pelo navegador. Baixe o resumo em PDF ou o relatório em texto.","err");
-    return;
-  }
-  var chunks=[],stopped=false;
-  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-  var done=new Promise(function(res){rec.onstop=res});
-  EXPORTING=true;
-  exportButtons("Parar e baixar vídeo");
-  toolsStatus("Gravando o vídeo com a análise por cima, em tempo real ("+fmt(DUR,0)+
-    " s). Toque em Parar e baixar vídeo para encerrar antes.","");
-  vid.pause();stopAt=null;setRate(1);vid.muted=true;
-  try{vid.currentTime=0}catch(e){}
-  function draw(){
-    var t=vid.currentTime;
-    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-    try{ctx.drawImage(vid,0,0,W,H)}catch(e){}
-    drawOverlayOn(ctx,W,H,t,false);
-    var bh=Math.max(44,H*0.085);
-    ctx.fillStyle="rgba(20,16,13,.88)";ctx.fillRect(0,0,W,bh);
-    ctx.fillStyle="#fdf3ea";ctx.textAlign="left";ctx.textBaseline="middle";
-    ctx.font="800 "+Math.max(17,W/24)+"px Archivo,sans-serif";
-    var titulo="Análise Pro · "+exerciseLabel+(alunoNome()?" · "+alunoNome():"");
-    ctx.fillText(titulo,16,bh/2,W-32);
-    ctx.fillRect(0,H-bh,W,bh);
-    var r=REPS.length?repAt(t):null;
-    var fase=r?faseLabel[phaseAt(t,r)]:"";
-    var angs=JOINTS.map(function(j){
-      return j.joint+" "+Math.round(jointAt(j,t))+"°"}).join(" · ");
-    ctx.font="700 "+Math.max(15,W/28)+"px 'IBM Plex Mono',monospace";
-    ctx.fillText((r?"Rep "+r.n+"/"+activeReps().length+" · "+fase+" · ":"")+angs+
-      (notaMedia()!=null?" · nota "+notaMedia():""),16,H-bh/2,W-32);
-  }
-  function stop(){
-    if(stopped)return;stopped=true;
-    try{vid.pause()}catch(e){}
-    try{rec.stop()}catch(e){}
-  }
-  exportStopFn=stop;
-  rec.start(250);
-  draw();
-  var raf=null;
-  function loop(){
-    if(stopped)return;
-    draw();
-    if(vid.ended||vid.currentTime>=DUR-0.05){
-      setTimeout(stop,300);return;
-    }
-    raf=requestAnimationFrame(loop);
-  }
-  try{await vid.play()}catch(e){}
-  raf=requestAnimationFrame(loop);
-  setTimeout(stop,(DUR+4)*1000);
-  await done;
-  if(raf)cancelAnimationFrame(raf);
-  EXPORTING=false;exportStopFn=null;
-  exportButtons("Exportar vídeo com análise");
-  var ext=(rec.mimeType||mime).indexOf("mp4")>=0?"mp4":"webm";
-  var blob=new Blob(chunks,{type:rec.mimeType||mime||"video/webm"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="analise-pro-video."+ext;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  toolsStatus("Vídeo com análise exportado (."+ext+"), com traços, ângulos, rep e nota por cima.","ok");
-  shareStatus("Vídeo com análise exportado (."+ext+").");
-}
-/* ===== resumo em PDF (gerado no aparelho, sem biblioteca) ===== */
-function pdfSanitize(t){
-  return String(t).replace(/→/g,"->").replace(/✓/g,"OK")
-    .replace(/[—–]/g,"-").replace(/[“”]/g,'"').replace(/…/g,"...")
-    .split("").filter(function(c){return c.charCodeAt(0)<=255}).join("");
-}
-function makePdfBlob(lines){
-  var wrapped=[];
-  lines.forEach(function(line){
-    var t=pdfSanitize(line);
-    if(!t){wrapped.push("");return}
-    while(t.length>92){
-      var corte=t.lastIndexOf(" ",92);
-      if(corte<40)corte=92;
-      wrapped.push(t.slice(0,corte));
-      t="  "+t.slice(corte).trim();
-    }
-    wrapped.push(t);
-  });
-  var pages=[];
-  for(var i=0;i<wrapped.length;i+=46)pages.push(wrapped.slice(i,i+46));
-  if(!pages.length)pages=[["Análise Pro"]];
-  function esc(t){return t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
-  var objects=[];
-  function addObj(body){objects.push(body);return objects.length}
-  var fontId=addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
-  var pageIds=[];
-  pages.forEach(function(pageLines,pi){
-    var content="BT /F1 16 Tf 48 800 Td ("+esc(pi===0?"Análise Pro":"Análise Pro (continuação)")+") Tj ET\n";
-    content+="BT /F1 10.5 Tf 48 772 Td 15 TL\n";
-    pageLines.forEach(function(l){
-      content+="("+esc(l)+") Tj T*\n";
-    });
-    content+="ET";
-    var contentId=addObj("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
-    var pageId=addObj("<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 595 842] "+
-      "/Resources << /Font << /F1 "+fontId+" 0 R >> >> /Contents "+contentId+" 0 R >>");
-    pageIds.push(pageId);
-  });
-  var pagesId=addObj("<< /Type /Pages /Kids ["+
-    pageIds.map(function(id){return id+" 0 R"}).join(" ")+
-    "] /Count "+pageIds.length+" >>");
-  objects=objects.map(function(o){return o.replace(/PAGES_ID/g,String(pagesId))});
-  var catalogId=addObj("<< /Type /Catalog /Pages "+pagesId+" 0 R >>");
-  var pdf="%PDF-1.4\n",offsets=[0];
-  objects.forEach(function(body,i){
-    offsets.push(pdf.length);
-    pdf+=(i+1)+" 0 obj\n"+body+"\nendobj\n";
-  });
-  var xref=pdf.length;
-  pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
-  for(var k=1;k<=objects.length;k++)
-    pdf+=String(offsets[k]).padStart(10,"0")+" 00000 n \n";
-  pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root "+catalogId+
-    " 0 R >>\nstartxref\n"+xref+"\n%%EOF";
-  var bytes=new Uint8Array(pdf.length);
-  for(var b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;
-  return new Blob([bytes],{type:"application/pdf"});
-}
-function downloadPdf(){
-  if(!REPS.length){
-    toolsStatus("Analise um vídeo primeiro para baixar o resumo em PDF.","err");
-    return;
-  }
-  var lines=resultSummary().split("\n");
-  lines.splice(1,0,"Data: "+new Date().toLocaleString("pt-BR"));
-  var blob=makePdfBlob(lines);
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="analise-pro-resumo.pdf";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  toolsStatus("Resumo em PDF baixado, com reps, nota com motivo e alertas.","ok");
-  shareStatus("Resumo em PDF baixado.");
-}
 /* ===== botões das ferramentas ===== */
 (function(){
   var campo=document.getElementById("patternText"),timer=null;
@@ -5644,10 +5470,6 @@ document.getElementById("playBothBtn").addEventListener("click",function(){
     if(v&&v.src){try{v.currentTime=0}catch(e){}v.play().catch(function(){})}
   });
 });
-document.getElementById("exportVideoBtn").addEventListener("click",exportVideo);
-document.getElementById("exportVideoBtn2").addEventListener("click",exportVideo);
-document.getElementById("pdfBtn").addEventListener("click",downloadPdf);
-document.getElementById("pdfBtn2").addEventListener("click",downloadPdf);
 document.getElementById("saveHistoryBtn").addEventListener("click",function(){
   saveToHistory(true);
 });
@@ -5857,35 +5679,1097 @@ function resultSummary(){
   lines.push("As fases contam só o movimento; pausas (isométrica) medidas à parte. "+JOINTS.map(function(j){return j.joint+": "+angleReading(j.joint)}).join("; ")+".");
   return lines.join("\n");
 }
+/* ===== compartilhar: única opção, HTML interativo =====
+   Gera um arquivo .html único com o vídeo embutido, os traços e
+   ângulos sincronizados, as opções clicáveis (análise geral ou por
+   articulação, fases, reps, gráfico) e os botões de velocidade para
+   desacelerar o vídeo (0,25× e 0,5×). Quem recebe abre o arquivo no
+   navegador, sem precisar do app nem de internet. Não há outra forma
+   de compartilhamento: sem texto solto, sem PDF, sem vídeo exportado. */
+var SHARE_GENERATING=false;
 function shareStatus(msg){
   var s=document.getElementById("shareStatus");
+  if(!s)return;
   s.textContent=msg;s.classList.toggle("hidden",!msg);
 }
-document.getElementById("shareBtn").addEventListener("click",async function(){
-  var text=resultSummary();
-  if(navigator.share){
-    try{await navigator.share({title:"Análise Pro: resultado",text:text});
-      shareStatus("Resultado compartilhado.");return}
-    catch(e){if(e&&e.name==="AbortError")return}
+function shareRound(v,d){
+  if(v==null||isNaN(v))return null;
+  var f=Math.pow(10,d||0);return Math.round(v*f)/f;
+}
+function shareDownsample(arr,max){
+  if(!arr||arr.length<=max)return arr||[];
+  var out=[],step=(arr.length-1)/(max-1);
+  for(var i=0;i<max;i++)out.push(arr[Math.round(i*step)]);
+  return out;
+}
+function capturedHtml(id){
+  var n=document.getElementById(id);
+  if(!n)return "";
+  return String(n.innerHTML||"")
+    .replace(/<script[\s\S]*?<\/script>/gi,"")
+    .replace(/\son\w+="[^"]*"/gi,"")
+    .replace(/\son\w+='[^']*'/gi,"");
+}
+function shareHtmlData(){
+  var ok=completas(),act=activeReps();
+  var notas=ok.filter(function(r){return r.nota!=null});
+  var media=notas.length?Math.round(notas.reduce(function(s,r){
+    return s+r.nota},0)/notas.length):null;
+  var frames=shareDownsample(overlayFrames||[],420).map(function(fr){
+    return{t:shareRound(fr.t,3),
+      kp:fr.kp?fr.kp.map(function(p){
+        return p?[shareRound(p.x,3),shareRound(p.y,3),
+                  shareRound(p.s,2)]:null}):null};
+  });
+  return{
+    exercicio:exerciseLabel,aluno:alunoNome(),
+    data:new Date().toLocaleString("pt-BR",
+      {day:"2-digit",month:"2-digit",year:"numeric",
+       hour:"2-digit",minute:"2-digit"}),
+    padrao:WRITTEN_PATTERN?WRITTEN_PATTERN.text:"",
+    padraoLabel:patternDisplayLabel(),
+    principal:jointLabel,notaMedia:media,
+    repsCompletas:ok.length,repsTotal:act.length,dur:shareRound(DUR,2),
+    videoW:vid.videoWidth||9,videoH:vid.videoHeight||16,
+    faseLabel:faseLabel,descLbl:descPhaseLbl(),subLbl:subPhaseLbl(),
+    pausaTopoLbl:pausaTopoLbl,pausaFundoLbl:pausaFundoLbl,
+    eccLbl:eccLbl(),concLbl:concLbl(),
+    joints:JOINTS.map(function(j){
+      var idx=shareDownsample(j.times.map(function(_,i){return i}),420);
+      return{joint:j.joint,chain:j.chain,color:j.color,
+        primary:!!j.primary,foco:!!j.foco,
+        times:idx.map(function(i){return shareRound(j.times[i],3)}),
+        angles:idx.map(function(i){return shareRound(j.angles[i],1)})};
+    }),
+    reps:act.map(function(r){
+      return{n:r.n,t0:shareRound(r.t0,3),t1:shareRound(r.t1,3),
+        tPico:shareRound(r.tPico,3),
+        tDescStart:shareRound(r.tDescStart,3),
+        tFundoIn:shareRound(r.tFundoIn,3),
+        tFundoOut:shareRound(r.tFundoOut,3),
+        tSubEnd:shareRound(r.tSubEnd,3),
+        desc:shareRound(r.desc,2),sub:shareRound(r.sub,2),
+        pausa:shareRound(r.pausa,2),pausaFundo:shareRound(r.pausaFundo,2),
+        topo:r.topo,fundo:r.fundo,ampl:r.ampl,
+        vDesc:shareRound(r.vDesc,0),vSub:shareRound(r.vSub,0),
+        nota:r.nota,motivo:r.motivoNota||"",incompleta:!!r.incompleta,
+        joints:JOINTS.map(function(j){var st=jointRepStats(j,r);
+          return{joint:j.joint,color:j.color,topo:st.topo,fundo:st.fundo,
+            ampl:st.ampl,vDesc:shareRound(st.vDesc,0),
+            vSub:shareRound(st.vSub,0)}})};
+    }),
+    frames:frames
+  };
+}
+function buildShareHtml(videoB64,mime){
+  var data=shareHtmlData();
+  var summary=contextSummaryData();
+  var alerts=compensationAlerts();
+  var focusEl=document.getElementById("focusNote");
+  var focusHtml=(focusEl&&!focusEl.classList.contains("hidden"))?
+    '<section class="focus">'+capturedHtml("focusNote")+"</section>":"";
+  var summaryHtml="";
+  if(summary){
+    function col(cls,titulo,itens){
+      return '<div class="sum-col '+cls+'"><h3><i></i>'+titulo+"</h3><ul>"+
+        itens.map(function(t){return "<li>"+t+"</li>"}).join("")+"</ul></div>";
+    }
+    summaryHtml='<section class="card"><h2>Resumo de contexto da série</h2>'+
+      '<p class="verdict">'+escapeHtml(summary.verdict)+"</p>"+
+      '<p class="verdict-sub">'+summary.verdictSub+"</p>"+
+      '<div class="sum-grid">'+
+      col("boa","Por que a série foi boa",summary.boa)+
+      col("nao","Por que não foi tão boa",summary.nao)+
+      col("mais","Daria para ir mais?",summary.mais)+
+      "</div></section>";
   }
-  try{await navigator.clipboard.writeText(text);
-    shareStatus("Compartilhamento direto indisponível aqui, resumo copiado, é só colar onde quiser.")}
-  catch(e){shareStatus("Não consegui compartilhar nem copiar neste aparelho. Use o botão de baixar o relatório.")}
+  var alertsHtml=alerts.length?
+    '<section class="alert"><h2>Alerta de compensação</h2><ul>'+
+    alerts.map(function(a){
+      return "<li><b>"+escapeHtml(a.title)+":</b> "+
+        escapeHtml(a.detail)+"</li>"}).join("")+"</ul></section>":"";
+  var failEl=document.getElementById("failLoss");
+  var effortHtml='<div class="effort-grid">'+
+    '<div class="effort-box"><div class="k">Repetições na reserva (RIR estimado)</div>'+
+    '<div class="v">'+escapeHtml(document.getElementById("rirV").textContent)+"</div>"+
+    '<div class="d">'+escapeHtml(document.getElementById("rirD").textContent)+"</div></div>"+
+    '<div class="effort-box"><div class="k">Esforço estimado da série</div>'+
+    '<div class="v">'+escapeHtml(document.getElementById("rpeV").textContent)+"</div>"+
+    '<div class="d">'+escapeHtml(document.getElementById("rpeD").textContent)+"</div></div></div>"+
+    '<p class="sub">Estimativa pela perda de velocidade da fase concêntrica, com limiar de falha de '+
+    escapeHtml(failEl?failEl.value:"70")+'% de perda de velocidade. É estimativa, não medição exata.</p>'+
+    '<ul class="insights">'+capturedHtml("effortNotes")+"</ul>";
+  var checksHtml='<ul class="checks">'+capturedHtml("checkList")+"</ul>"+
+    '<div class="correcao">'+
+    escapeHtml(document.getElementById("correcaoBox").textContent)+"</div>"+
+    '<p class="foot">'+escapeHtml(document.getElementById("checksFoot").textContent)+"</p>";
+  var bioHtml='<ul class="insights">'+capturedHtml("bioList")+"</ul>";
+  var titulo="Análise Pro: "+data.exercicio+
+    (data.aluno?" · "+data.aluno:"");
+  var alunoLinha=(data.aluno?escapeHtml(data.aluno)+" · ":"")+
+    escapeHtml(data.data)+" · "+data.repsCompletas+" rep(s) completa(s)"+
+    (data.repsTotal>data.repsCompletas?
+      " + "+(data.repsTotal-data.repsCompletas)+" incompleta":"")+
+    " · vídeo de "+fmt(data.dur,0)+" s";
+  var padraoLinha=data.padrao?
+    "Padrão escrito: <b>"+escapeHtml(data.padrao)+"</b> (interpretado como "+
+      escapeHtml(data.padraoLabel)+")":
+    "Padrão detectado pelo vídeo: <b>"+escapeHtml(data.padraoLabel)+"</b>";
+  var json=JSON.stringify(data).replace(/</g,"\\u003c");
+  var aspect=data.videoW+" / "+data.videoH;
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>${escapeHtml(titulo)}</title>
+<style>
+:root{--bg:#262626;--panel:#303030;--panel2:#383838;--ink:#f4efe9;--mut:#bcb3a8;
+--line:#4a4a4a;--acc:#e07a45;--acc-deep:#c15f38;--acc-soft:#eda96a;
+--steel:#a8bfca;--amber:#eda96a;--stage:#171717;--chip:#3a3a3a}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 44px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;
+justify-content:space-between;margin-bottom:12px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;
+text-transform:uppercase;color:var(--acc-soft);margin:0 0 4px}
+h1{font-size:clamp(24px,4.5vw,38px);line-height:1.05;margin:0;
+font-weight:800;letter-spacing:-.02em}
+.lead{margin:8px 0 0;color:var(--mut);font-size:14.5px;line-height:1.55;max-width:680px}
+.lead b{color:var(--acc-soft)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{background:var(--chip);border:1px solid var(--line);
+border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.meta b{color:var(--acc-soft)}
+.scorebox{text-align:right}
+.scorebox .big{font-family:ui-monospace,monospace;font-size:46px;
+font-weight:700;line-height:1;color:var(--acc)}
+.scorebox .lbl{font-size:12px;color:var(--mut);font-weight:600;
+text-transform:uppercase;letter-spacing:.08em}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:16px;padding:16px;margin-bottom:14px;min-width:0}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800}
+.sub{font-size:13.5px;color:var(--mut);line-height:1.55;margin:6px 0 0}
+.sub b{color:var(--acc-soft)}
+.focus{border:2px solid var(--acc);
+background:color-mix(in srgb,var(--acc) 15%,var(--panel));
+border-radius:16px;padding:16px 18px;margin-bottom:14px;
+font-size:15.5px;line-height:1.55}
+.focus b{color:var(--acc-soft)}
+.alert{border:2px solid var(--amber);
+background:color-mix(in srgb,var(--amber) 14%,var(--panel));
+border-radius:16px;padding:15px 17px;margin-bottom:14px}
+.alert h2{font-size:17px;margin:0 0 8px}
+.alert ul{margin:0;padding-left:19px;line-height:1.55;font-size:14.5px}
+.alert b{color:var(--amber)}
+.verdict{font-size:19px;font-weight:800;line-height:1.3;margin:4px 0}
+.verdict-sub{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 12px}
+.verdict-sub b{color:var(--ink)}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.sum-col{padding:2px 16px 2px 0;min-width:0}
+.sum-col+.sum-col{border-left:1px solid var(--line);padding-left:16px}
+.sum-col h3{margin:0 0 9px;font-size:15px;line-height:1.3}
+.sum-col h3 i{display:inline-block;width:10px;height:10px;
+border-radius:50%;margin-right:7px}
+.sum-col.boa h3 i{background:var(--acc)}
+.sum-col.nao h3 i{background:var(--amber)}
+.sum-col.mais h3 i{background:var(--steel)}
+.sum-col ul{margin:0;padding-left:18px;color:var(--mut);
+font-size:13.5px;line-height:1.55}
+.sum-col li{margin-bottom:8px}
+.sum-col b{color:var(--ink)}
+.view-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.view-tabs button{border:1.5px solid var(--line);background:var(--panel2);
+color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;
+font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.view-tabs button i{width:10px;height:10px;border-radius:50%;flex:none}
+.view-tabs button[aria-pressed="true"]{background:var(--acc-deep);
+border-color:var(--acc);color:#fff}
+.context-note{margin-top:10px;background:var(--panel2);
+border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+font-size:14px;line-height:1.55}
+.context-note b{color:var(--acc-soft)}
+.what-panel{border:2px solid var(--acc);
+background:color-mix(in srgb,var(--acc) 12%,var(--panel2));
+border-radius:14px;padding:14px 16px;margin:0 0 14px;
+font-size:14px;line-height:1.55}
+.what-panel h3{margin:0 0 8px;font-size:16.5px}
+.what-panel .row{margin:7px 0}
+.what-panel b{color:var(--acc-soft)}
+.jchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);
+border:1px solid var(--line);border-radius:999px;padding:4px 10px;
+margin:2px 4px 2px 0;font-weight:800;text-transform:capitalize}
+.jchip i{width:10px;height:10px;border-radius:50%;flex:none}
+.jchip small{color:var(--mut);text-transform:uppercase;font-size:10px}
+.phase-def{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.phase-def .pd{background:var(--panel);border:1px solid var(--line);
+border-radius:11px;padding:10px 12px}
+.phase-def .pd.ecc{border-color:var(--steel)}
+.phase-def .pd.conc{border-color:var(--acc)}
+.phase-def .pt{font-weight:800;font-size:14.5px}
+.phase-def .pd.ecc .pt{color:var(--steel)}
+.phase-def .pd.conc .pt{color:var(--acc-soft)}
+.grid{display:grid;grid-template-columns:minmax(300px,430px) 1fr;
+gap:16px;align-items:start}
+.grid>*{min-width:0}
+.col{display:flex;flex-direction:column;gap:0;min-width:0}
+.stage{position:sticky;top:10px;background:var(--stage);
+border-radius:18px;border:1px solid var(--line);margin-bottom:14px}
+.vidbox{position:relative;background:#000;border-radius:18px 18px 0 0}
+video{display:block;width:100%;aspect-ratio:${aspect};
+max-height:min(74vh,760px);object-fit:contain;background:#000;
+border-radius:18px 18px 0 0}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;
+flex-wrap:wrap;justify-content:space-between;gap:8px;pointer-events:none}
+.hud .pill{background:rgba(20,16,13,.88);color:#fdf3ea;
+border:1px solid rgba(224,122,69,.65);border-radius:10px;padding:7px 11px;
+font-family:ui-monospace,monospace;font-size:13px;font-weight:600}
+.hud .pill b{color:var(--acc-soft);font-size:17px}
+.hud .pill.joints{flex:1 1 100%;text-align:center;font-size:12.5px}
+.hud .fase{color:#f6cfae;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.transport{padding:12px 12px 14px;color:#f0e9e1}
+.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tbtn{background:#2c2c2c;color:#fff;border:1px solid #4a4a4a;
+border-radius:10px;min-width:46px;padding:8px 10px;font-weight:700;font-size:14px}
+.tbtn.main{background:var(--acc);color:#221005;border-color:var(--acc);
+min-width:60px;font-size:17px}
+.tbtn[aria-pressed="true"]{background:#fff;color:#221005}
+.time{font-family:ui-monospace,monospace;font-size:13px;color:#cfc4b8}
+.seekwrap{position:relative;margin:10px 2px 2px}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--acc);cursor:pointer}
+.repticks{position:relative;height:18px;margin:0 2px}
+.repticks span{position:absolute;transform:translateX(-50%);
+font-family:ui-monospace,monospace;font-size:10.5px;color:#a99c8e}
+.repticks span::before{content:"";position:absolute;left:50%;top:-7px;
+width:2px;height:6px;background:#5a5148}
+.speedrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+margin-top:10px;padding-top:12px;border-top:1px solid #3a3a3a}
+.slbl{font-size:12px;font-weight:800;text-transform:uppercase;
+letter-spacing:.09em;color:#cfc4b8}
+.speeds{display:flex;gap:6px;flex-wrap:wrap}
+.speeds .tbtn{min-width:52px;padding:9px 10px;font-size:13.5px}
+.speeds .tbtn.normal{min-width:96px}
+.speeds .tbtn[aria-pressed="true"]{background:var(--acc);
+border-color:var(--acc);color:#221005}
+.speedhint{font-size:12.5px;color:#a99c8e;width:100%;line-height:1.5}
+.speedhint b{color:var(--acc-soft)}
+.live-grid{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.angle-big{font-family:ui-monospace,monospace;font-size:64px;
+font-weight:700;line-height:.95;color:var(--acc-soft)}
+.angle-big small{font-size:26px}
+.live-lbl{font-size:12px;color:var(--mut);text-transform:uppercase;
+letter-spacing:.09em;font-weight:700}
+.joints-title{font-size:13px;font-weight:800;text-transform:uppercase;
+letter-spacing:.08em;color:var(--mut);margin:16px 0 8px}
+.joint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+.joint-card{background:var(--panel2);border:1.5px solid var(--line);
+border-radius:11px;padding:10px 12px;text-align:left;color:var(--ink);min-width:0}
+.joint-card .jn{font-weight:800;font-size:13.5px;text-transform:capitalize;
+display:flex;align-items:center;gap:7px}
+.joint-card .jn i{width:10px;height:10px;border-radius:50%;flex:none}
+.joint-card .jn small{font-size:10.5px;color:var(--mut);text-transform:uppercase}
+.joint-card .ja{font-family:ui-monospace,monospace;font-size:27px;
+font-weight:700;line-height:1.15}
+.joint-card .ja small{font-size:15px;color:var(--mut)}
+.joint-card.sel{border-color:var(--acc)}
+.joint-card.dim,.rep-joints .rj.dim{opacity:.45}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.phases button{text-align:center;font-size:11.5px;font-weight:800;
+letter-spacing:.04em;padding:9px 2px;border-radius:9px;background:var(--panel2);
+border:1px solid var(--line);color:var(--mut);line-height:1.3}
+.phases button.on{background:var(--acc-deep);color:#fff;border-color:var(--acc)}
+.live-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.live-stats button{background:var(--panel2);border:1px solid var(--line);
+border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink)}
+.live-stats .k{font-size:11px;color:var(--mut);font-weight:700;
+text-transform:uppercase;letter-spacing:.06em;line-height:1.35}
+.live-stats .v{font-family:ui-monospace,monospace;font-size:19px;
+font-weight:700;margin-top:2px}
+svg.chart{width:100%;height:auto;display:block;cursor:pointer;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.legend button{border:1.5px solid var(--line);background:var(--panel2);
+color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;
+display:inline-flex;gap:7px;align-items:center;text-transform:capitalize}
+.legend button i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.legend button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc-soft)}
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.rep{border:1.5px solid var(--line);border-radius:14px;padding:13px;background:var(--panel2)}
+.rep.active{border-color:var(--acc);
+outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:-2px}
+.rep.incomplete{opacity:.8;border-style:dashed}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rep-head .rn{font-weight:800;font-size:16px}
+.rep-head .rt{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--mut)}
+.nota{font-family:ui-monospace,monospace;font-weight:700;font-size:30px;
+line-height:1;color:var(--acc);text-align:right}
+.nota small{display:block;font-size:10px;color:var(--mut);
+letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.rep-motivo{margin-top:9px;background:var(--panel);border:1px solid var(--line);
+border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.45;color:var(--mut)}
+.rep-motivo b{color:var(--acc-soft)}
+.rep-meta{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:11px;
+font-size:12.5px;color:var(--mut);font-weight:600}
+.rep-meta b{color:var(--ink);font-family:ui-monospace,monospace}
+.rep-joints{margin-top:11px;display:flex;flex-direction:column;gap:5px}
+.rep-joints .rj{display:flex;justify-content:space-between;align-items:center;
+gap:8px;font-size:12.5px;background:var(--panel);border:1px solid var(--line);
+border-radius:8px;padding:8px 9px;color:var(--ink);text-align:left;width:100%}
+.rep-joints .rj.sel{border-color:var(--acc);
+background:color-mix(in srgb,var(--acc) 14%,var(--panel))}
+.rep-joints .rn2{font-weight:800;text-transform:capitalize;
+display:flex;align-items:center;gap:6px}
+.rep-joints .rn2 i{width:9px;height:9px;border-radius:50%;flex:none}
+.rep-joints .rv{font-family:ui-monospace,monospace;font-weight:600;text-align:right}
+.rep-actions{display:flex;gap:7px;margin-top:12px}
+.rep-actions button{flex:1;border-radius:10px;border:1.5px solid var(--line);
+background:var(--stage);color:#fff;font-weight:800;font-size:14px;padding:10px 4px}
+details.card{padding:0}
+details.card summary{font-weight:800;font-size:16px;cursor:pointer;
+padding:16px;min-height:44px;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:" +";color:var(--acc-soft)}
+details.card[open ] summary::after{content:" −"}
+details .body{padding:0 16px 16px}
+.effort-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.effort-box{background:var(--stage);color:#fdf3ea;border-radius:14px;
+padding:16px;border:1px solid var(--line)}
+.effort-box .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;
+color:var(--acc-soft);font-weight:800}
+.effort-box .v{font-family:ui-monospace,monospace;font-size:40px;
+font-weight:700;line-height:1.05;color:var(--acc)}
+.effort-box .d{font-size:13px;color:#d8cbbd;line-height:1.45;margin-top:4px}
+.insights{margin:14px 0 0;padding:0;list-style:none;
+display:flex;flex-direction:column;gap:9px}
+.insights li{background:var(--panel2);border:1px solid var(--line);
+border-radius:11px;padding:11px 13px;font-size:14px;line-height:1.55}
+.insights b{color:var(--acc-soft)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.checks li{display:flex;gap:11px;padding:11px 2px;
+border-bottom:1px solid var(--line);align-items:flex-start}
+.checks li:last-child{border-bottom:0}
+.checks .ic{flex:none;width:26px;height:26px;border-radius:50%;
+display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:1px}
+.checks .ok{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc-soft)}
+.checks .warn{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
+.checks .t{font-weight:800;font-size:14.5px}
+.checks .d{font-size:13.5px;color:var(--mut);line-height:1.45;margin-top:1px}
+.correcao{margin-top:14px;background:var(--acc-deep);color:#fff;
+border-radius:12px;padding:14px 16px;font-weight:800;font-size:16px;line-height:1.4}
+.foot{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:14px}
+pre.resumo{white-space:pre-wrap;word-break:break-word;font-size:13px;
+line-height:1.6;color:var(--mut);margin:0;font-family:inherit}
+.erro{border:2px solid #ff8a7a;border-radius:14px;padding:14px 16px;
+margin-bottom:14px;line-height:1.55;font-size:14.5px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}
+.stage{position:static}video{max-height:72vh}
+.live-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.sum-grid{grid-template-columns:1fr}
+.sum-col{padding:12px 0 0}.sum-col:first-child{padding-top:0}
+.sum-col+.sum-col{border-left:0;border-top:1px solid var(--line);padding-left:0}
+.phase-def,.effort-grid{grid-template-columns:1fr}
+.phases{grid-template-columns:repeat(2,1fr)}
+.angle-big{font-size:52px}.scorebox .big{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div>
+<p class="kicker">Análise Pro · JP Company</p>
+<h1>${escapeHtml(data.exercicio)}</h1>
+<p class="lead">${alunoLinha}<br>${padraoLinha}.<br>
+Tudo neste arquivo é clicável: toque numa <b>articulação</b>, numa
+<b>rep</b>, numa <b>fase</b> ou no <b>gráfico</b> para ver aquele trecho,
+e desacelere o vídeo em <b>0,5× ou 0,25×</b> nos botões de velocidade
+logo abaixo dele.</p>
+<div class="meta">${capturedHtml("metaChips")}</div>
+</div>
+<div class="scorebox"><div class="big">${data.notaMedia==null?"-":data.notaMedia}</div>
+<div class="lbl">nota do contexto / 100</div></div>
+</header>
+${focusHtml}
+${summaryHtml}
+${alertsHtml}
+<section class="card">
+<h2>O que você quer analisar?</h2>
+<p class="sub">Toque para dividir a leitura: <b>análise geral</b> da execução
+ou <b>uma articulação de cada vez</b>. O ângulo grande, o gráfico, os
+traços sobre o vídeo e os cartões de cada rep passam a destacar a
+articulação escolhida. A nota do contexto continua sendo a nota geral.</p>
+<div class="view-tabs" id="viewTabs" role="group" aria-label="Análise geral ou por articulação"></div>
+<div class="context-note" id="viewNote"></div>
+</section>
+<div class="grid">
+<div>
+<div class="stage" id="stage">
+<div class="vidbox" id="vidbox">
+<video id="vid" playsinline muted preload="auto" disablepictureinpicture></video>
+<canvas id="overlay"></canvas>
+<div class="hud">
+<span class="pill">Rep <b id="hudRepN">-</b>/<span id="hudRepTot">${data.repsTotal}</span></span>
+<span class="pill"><span class="fase" id="hudFase">-</span> · <b id="hudAngle">-</b></span>
+<span class="pill joints" id="hudJoints" hidden></span>
+</div>
+</div>
+<div class="transport">
+<div class="seekwrap">
+<input type="range" id="seek" min="0" max="${data.dur}" step="0.01" value="0" aria-label="Posição no vídeo">
+<div class="repticks" id="repticks"></div>
+</div>
+<div class="trow">
+<button class="tbtn main" id="playBtn" type="button" aria-label="Reproduzir ou pausar">▶</button>
+<button class="tbtn" id="backBtn" type="button" aria-label="Voltar 5 segundos">−5s</button>
+<button class="tbtn" id="fwdBtn" type="button" aria-label="Avançar 5 segundos">+5s</button>
+<span class="time"><span id="tCur">0,0</span> / <span id="tDur">${fmt(data.dur)}</span> s</span>
+<button class="tbtn" id="tracesBtn" type="button" aria-pressed="true" style="margin-left:auto">Traços</button>
+</div>
+<div class="speedrow">
+<span class="slbl">Velocidade</span>
+<div class="speeds" id="speeds">
+<button class="tbtn" type="button" data-rate="0.25" aria-pressed="false">0,25×</button>
+<button class="tbtn" type="button" data-rate="0.5" aria-pressed="false">0,5×</button>
+<button class="tbtn normal" type="button" data-rate="1" aria-pressed="true">1× Normal</button>
+<button class="tbtn" type="button" data-rate="1.5" aria-pressed="false">1,5×</button>
+</div>
+<span class="speedhint">Para analisar melhor, deixe em <b>0,5× ou 0,25×</b>:
+em câmera lenta dá para ver o movimento com calma, rep por rep, com os
+ângulos acompanhando. Em 1× ele passa rápido demais.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col">
+<section class="card">
+<h2>Dados ao vivo</h2>
+<p class="sub">Sincronizado com o vídeo. Toque numa <b>articulação</b>,
+numa <b>fase</b> ou num <b>tempo</b> para assistir só aquele trecho da
+rep atual, na velocidade escolhida.</p>
+<div class="what-panel">${capturedHtml("liveWhat")}</div>
+<div class="live-grid">
+<div><div class="live-lbl" id="liveAngleLbl">Ângulo</div>
+<div class="angle-big"><span id="liveAngle">-</span><small>°</small></div></div>
+<div><div class="live-lbl">Agora</div>
+<div style="font-size:21px;font-weight:800" id="liveNow">-</div>
+<div style="font-size:13.5px;color:var(--mut);margin-top:3px" id="liveHint"></div></div>
+</div>
+<div class="joints-title">Articulações analisadas nesta série</div>
+<div class="joint-grid" id="jointGrid"></div>
+<div class="phases" id="phases">
+<button type="button" data-f="Topo"></button>
+<button type="button" data-f="Descida"></button>
+<button type="button" data-f="Fundo"></button>
+<button type="button" data-f="Subida"></button>
+</div>
+<div class="live-stats">
+<button type="button" data-go="Descida"><div class="k" id="lsDescLbl"></div><div class="v" id="lsDesc">-</div></button>
+<button type="button" data-go="Subida"><div class="k" id="lsSubLbl"></div><div class="v" id="lsSub">-</div></button>
+<button type="button" data-go="Topo"><div class="k" id="lsPausaLbl"></div><div class="v" id="lsPausa">-</div></button>
+<button type="button" data-go="Rep"><div class="k">Nota do contexto (geral) ▶</div><div class="v" id="lsNota" style="color:var(--acc)">-</div></button>
+</div>
+</section>
+<section class="card">
+<h2>Gráfico dos ângulos</h2>
+<p class="sub">Uma linha para cada articulação analisada, em graus, no
+mesmo tempo. Toque no gráfico para pular para aquele momento do vídeo,
+ou toque no nome da articulação para destacar só ela.</p>
+<div id="chartBox"></div>
+<div class="legend" id="chartLegend"></div>
+</section>
+<section class="card">
+<h2>Velocidade, ângulos e nota de cada rep</h2>
+<p class="sub">Toque em <b>Ver rep</b> para assistir só aquela repetição,
+na velocidade escolhida abaixo do vídeo. Toque numa linha de articulação
+do cartão para analisar só ela.</p>
+<div class="reps" id="repGrid"></div>
+</section>
+</div>
+</div>
+<details class="card"><summary>Esforço e reserva (RIR)</summary>
+<div class="body">${effortHtml}</div></details>
+<details class="card"><summary>Checagens da série</summary>
+<div class="body">${checksHtml}</div></details>
+<details class="card"><summary>Leitura biomecânica da série</summary>
+<div class="body">${bioHtml}</div></details>
+<details class="card"><summary>Resumo completo da análise</summary>
+<div class="body"><pre class="resumo">${escapeHtml(resultSummary())}</pre></div></details>
+<p class="foot">Análise Pro by JP Company. Este arquivo guarda o vídeo e a
+análise juntos e funciona sem internet: é só abrir no navegador, clicar
+nas opções e desacelerar o vídeo para rever o movimento com calma.</p>
+</div>
+<script type="application/json" id="dados">${json}<\/script>
+<script type="text/plain" id="video64" data-mime="${escapeHtml(mime)}">${videoB64}<\/script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("dados").textContent);
+var vid=document.getElementById("vid"),
+    overlay=document.getElementById("overlay"),
+    seek=document.getElementById("seek");
+var rate=1,stopAt=null,view="geral",tracesOn=true,rafId=null;
+var lastRep=0,lastFase="",lastAng=null,lastJointTxt="";
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(v,d){return v==null||isNaN(v)?"-":
+  Number(v).toFixed(d==null?1:d).replace(".",",")}
+function primaryJoint(){
+  for(var i=0;i<D.joints.length;i++)if(D.joints[i].primary)return D.joints[i];
+  return D.joints[0]||null;
+}
+function viewJoint(){
+  if(view==="geral")return primaryJoint();
+  for(var i=0;i<D.joints.length;i++)
+    if(D.joints[i].joint===view)return D.joints[i];
+  return primaryJoint();
+}
+function angleAtSeries(times,angles,t){
+  if(!angles||!angles.length)return 0;
+  if(t<=times[0])return angles[0];
+  var lo=0,hi=times.length-1;
+  if(t>=times[hi])return angles[hi];
+  while(lo<hi){var mid=(lo+hi)>>1;
+    if(times[mid]<t)lo=mid+1;else hi=mid}
+  var t1=times[lo],t0=times[lo-1];
+  var f=t1>t0?(t-t0)/(t1-t0):0;
+  return angles[lo-1]*(1-f)+angles[lo]*f;
+}
+function jointAt(j,t){return angleAtSeries(j.times,j.angles,t)}
+function repAt(t){
+  for(var i=0;i<D.reps.length;i++)
+    if(t<D.reps[i].t1||i===D.reps.length-1)return D.reps[i];
+  return D.reps[D.reps.length-1];
+}
+function phaseAt(t,r){
+  if(!r)return"Topo";
+  if(r.tDescStart!=null){
+    if(t<r.tDescStart)return"Topo";
+    if(t<r.tFundoIn)return"Descida";
+    if(t<r.tFundoOut)return"Fundo";
+    if(t<r.tSubEnd)return"Subida";
+    return"Topo";
+  }
+  return"Topo";
+}
+function phaseRange(r,fase){
+  if(!r||r.tDescStart==null)return null;
+  return{Topo:[r.t0,r.tDescStart],Descida:[r.tDescStart,r.tFundoOut],
+    Fundo:[r.tFundoIn,r.tFundoOut],Subida:[r.tFundoOut,r.tSubEnd]}[fase];
+}
+function setRate(r){
+  rate=r;
+  try{vid.playbackRate=r}catch(e){}
+  try{vid.preservesPitch=true}catch(e){}
+  var btns=document.querySelectorAll("#speeds button");
+  for(var i=0;i<btns.length;i++)
+    btns[i].setAttribute("aria-pressed",
+      String(parseFloat(btns[i].getAttribute("data-rate"))===r));
+}
+function playRange(a,b){
+  if(a==null)return;
+  try{vid.currentTime=Math.max(0,a)}catch(e){}
+  stopAt=(b!=null&&b>a)?b:null;
+  setRate(rate);
+  var p=vid.play();if(p&&p.catch)p.catch(function(){});
+  $("stage").scrollIntoView({block:"nearest"});
+}
+function setView(v){
+  view=v;
+  var tabs=document.querySelectorAll("#viewTabs button");
+  for(var i=0;i<tabs.length;i++)
+    tabs[i].setAttribute("aria-pressed",
+      String(tabs[i].getAttribute("data-view")===v));
+  var leg=document.querySelectorAll("#chartLegend button");
+  for(var k=0;k<leg.length;k++)
+    leg[k].setAttribute("aria-pressed",
+      String(leg[k].getAttribute("data-view")===v));
+  var lines=document.querySelectorAll("[data-joint-line]");
+  for(var m=0;m<lines.length;m++){
+    var on=v==="geral"||lines[m].getAttribute("data-joint-line")===v;
+    lines[m].setAttribute("opacity",on?"1":"0.18");
+    lines[m].setAttribute("stroke-width",on?"3":"2");
+  }
+  var cards=document.querySelectorAll(".joint-card");
+  for(var c=0;c<cards.length;c++){
+    var cj=cards[c].getAttribute("data-joint");
+    cards[c].classList.toggle("sel",v!=="geral"&&cj===v);
+    cards[c].classList.toggle("dim",v!=="geral"&&cj!==v);
+  }
+  var rows=document.querySelectorAll(".rep-joints .rj");
+  for(var q=0;q<rows.length;q++){
+    var rj=rows[q].getAttribute("data-joint");
+    rows[q].classList.toggle("sel",v!=="geral"&&rj===v);
+    rows[q].classList.toggle("dim",v!=="geral"&&rj!==v);
+  }
+  var vj=viewJoint();
+  $("liveAngleLbl").textContent="Ângulo do "+(vj?vj.joint:D.principal)+
+    (v==="geral"?" (principal)":" (em análise)");
+  $("viewNote").innerHTML=v==="geral"?
+    "Análise geral: <b>"+esc(D.joints.map(function(j){return j.joint})
+      .join(" + "))+"</b> ao mesmo tempo. <b>"+esc(D.eccLbl)+
+      "</b> <b>"+esc(D.concLbl)+"</b> A nota e a velocidade do contexto "+
+      "saem da articulação principal ("+esc(D.principal)+").":
+    "Analisando só o <b>"+esc(v)+"</b>: ângulo grande, gráfico, traços e "+
+      "cartões destacam essa articulação. Toque em <b>Análise geral</b> "+
+      "para voltar a ver todas juntas.";
+  lastAng=null;lastJointTxt="";tick(true);
+}
+/* abas de articulação */
+$("viewTabs").innerHTML=
+  '<button type="button" data-view="geral" aria-pressed="true">Análise geral</button>'+
+  D.joints.map(function(j){
+    return '<button type="button" data-view="'+esc(j.joint)+
+      '" aria-pressed="false"><i style="background:'+esc(j.color)+
+      '"></i>Análise do '+esc(j.joint)+
+      (j.primary?" (principal)":j.foco?" (foco)":"")+"</button>";
+  }).join("");
+$("viewTabs").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-view]");if(!b)return;
+  setView(b.getAttribute("data-view"));
 });
-document.getElementById("copyBtn").addEventListener("click",async function(){
-  try{await navigator.clipboard.writeText(resultSummary());
-    shareStatus("Resumo copiado. Cole na conversa com o aluno junto da sua análise.")}
-  catch(e){shareStatus("Não consegui copiar neste aparelho. Use o botão de baixar o relatório.")}
+/* cartões de articulação ao vivo */
+$("jointGrid").innerHTML=D.joints.map(function(j){
+  return '<button type="button" class="joint-card" data-joint="'+
+    esc(j.joint)+'"><span class="jn"><i style="background:'+esc(j.color)+
+    '"></i>'+esc(j.joint)+"<small>"+
+    (j.primary?"principal":j.foco?"foco":"junto")+
+    '</small></span><span class="ja"><span data-joint-val="'+
+    esc(j.joint)+'">-</span><small>°</small></span></button>';
+}).join("");
+$("jointGrid").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-joint]");if(!b)return;
+  var j=b.getAttribute("data-joint");
+  setView(view===j?"geral":j);
 });
-document.getElementById("downloadBtn").addEventListener("click",function(){
-  var blob=new Blob([resultSummary()],{type:"text/plain;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="analise-pro-resultado.txt";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  shareStatus("Relatório baixado.");
+/* fases e tempos */
+var phaseBtns=document.querySelectorAll("#phases button");
+for(var pi=0;pi<phaseBtns.length;pi++){
+  var pf=phaseBtns[pi].getAttribute("data-f");
+  phaseBtns[pi].textContent=(D.faseLabel[pf]||pf)+" ▶";
+}
+$("lsDescLbl").textContent=D.descLbl+" da rep ▶";
+$("lsSubLbl").textContent=D.subLbl+" da rep ▶";
+$("lsPausaLbl").textContent=D.pausaTopoLbl+" ▶";
+$("phases").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-f]");if(!b)return;
+  var r=repAt(vid.currentTime),rg=phaseRange(r,b.getAttribute("data-f"));
+  if(rg)playRange(rg[0],rg[1]);
 });
+document.querySelector(".live-stats").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-go]");if(!b)return;
+  var r=repAt(vid.currentTime),go=b.getAttribute("data-go");
+  if(go==="Rep"){playRange(r.t0,r.tSubEnd!=null?r.tSubEnd:r.t1);return}
+  var rg=phaseRange(r,go);if(rg)playRange(rg[0],rg[1]);
+});
+/* gráfico dos ângulos */
+var CW=640,CH=220,PADL=34,PADR=10,PADT=12,PADB=26;
+var yMin=1e9,yMax=-1e9;
+D.joints.forEach(function(j){j.angles.forEach(function(a){
+  if(a<yMin)yMin=a;if(a>yMax)yMax=a})});
+if(yMax<=yMin){yMin=0;yMax=180}
+var yPad=Math.max(6,(yMax-yMin)*0.08);yMin-=yPad;yMax+=yPad;
+function cx(t){return PADL+(CW-PADL-PADR)*(D.dur?t/D.dur:0)}
+function cy(a){return PADT+(CH-PADT-PADB)*(1-(a-yMin)/(yMax-yMin))}
+(function buildChart(){
+  var s='<svg class="chart" id="chartSvg" viewBox="0 0 '+CW+" "+CH+
+    '" role="img" aria-label="Gráfico dos ângulos ao longo do vídeo">';
+  [0,0.25,0.5,0.75,1].forEach(function(f){
+    var a=yMin+(yMax-yMin)*f,y=cy(a);
+    s+='<line x1="'+PADL+'" y1="'+y+'" x2="'+(CW-PADR)+'" y2="'+y+
+      '" stroke="#4a4a4a" stroke-width="1"/>'+
+      '<text x="'+(PADL-5)+'" y="'+(y+4)+'" text-anchor="end" '+
+      'font-size="11" fill="#bcb3a8">'+Math.round(a)+"°</text>";
+  });
+  D.reps.forEach(function(r){
+    s+='<line x1="'+cx(r.tPico)+'" y1="'+PADT+'" x2="'+cx(r.tPico)+
+      '" y2="'+(CH-PADB)+'" stroke="#5a5148" stroke-dasharray="3 4"/>'+
+      '<text x="'+cx(r.tPico)+'" y="'+(CH-8)+'" text-anchor="middle" '+
+      'font-size="11" fill="#a99c8e">'+r.n+"</text>";
+  });
+  D.joints.forEach(function(j){
+    var pts=j.times.map(function(t,i){
+      return cx(t).toFixed(1)+","+cy(j.angles[i]).toFixed(1)}).join(" ");
+    s+='<polyline data-joint-line="'+esc(j.joint)+'" fill="none" stroke="'+
+      esc(j.color)+'" stroke-width="'+(j.primary?3:2)+
+      '" stroke-linejoin="round" points="'+pts+'"/>';
+  });
+  s+='<line id="playhead" x1="'+PADL+'" y1="'+PADT+'" x2="'+PADL+
+    '" y2="'+(CH-PADB)+'" stroke="#f4efe9" stroke-width="2"/></svg>';
+  $("chartBox").innerHTML=s;
+  $("chartLegend").innerHTML=D.joints.map(function(j){
+    return '<button type="button" data-view="'+esc(j.joint)+
+      '" aria-pressed="false"><i style="background:'+esc(j.color)+
+      '"></i>'+esc(j.joint)+(j.primary?" (principal)":"")+"</button>";
+  }).join("");
+  $("chartLegend").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-view]");if(!b)return;
+    var j=b.getAttribute("data-view");
+    setView(view===j?"geral":j);
+  });
+  $("chartSvg").addEventListener("click",function(e){
+    var rect=this.getBoundingClientRect();
+    var x=(e.clientX-rect.left)/rect.width*CW;
+    var t=(x-PADL)/(CW-PADL-PADR)*D.dur;
+    stopAt=null;
+    try{vid.currentTime=Math.max(0,Math.min(D.dur,t))}catch(err){}
+    tick(true);
+  });
+})();
+/* cartões de rep */
+$("repGrid").innerHTML=D.reps.map(function(r){
+  var joints=r.joints.map(function(j){
+    return '<button type="button" class="rj" data-joint="'+esc(j.joint)+
+      '"><span class="rn2"><i style="background:'+esc(j.color)+'"></i>'+
+      esc(j.joint)+'</span><span class="rv">'+j.topo+"° → "+j.fundo+
+      "° · ampl. "+j.ampl+"°</span></button>";
+  }).join("");
+  return '<article class="rep'+(r.incompleta?" incomplete":"")+
+    '" data-rep="'+r.n+'"><div class="rep-head"><div>'+
+    '<div class="rn">Rep '+r.n+(r.incompleta?" (incompleta)":"")+"</div>"+
+    '<div class="rt">'+fmt(r.t0)+" s a "+fmt(r.t1)+" s</div></div>"+
+    '<div class="nota">'+(r.nota==null?"-":r.nota)+
+    "<small>nota</small></div></div>"+
+    (r.motivo?'<div class="rep-motivo"><b>Motivo da nota:</b> '+
+      esc(r.motivo)+"</div>":"")+
+    '<div class="rep-meta"><span>'+esc(D.descLbl)+": <b>"+fmt(r.desc)+
+    " s</b>"+(r.vDesc?" ("+fmt(r.vDesc,0)+" °/s)":"")+"</span>"+
+    "<span>"+esc(D.subLbl)+": <b>"+fmt(r.sub)+" s</b>"+
+    (r.vSub?" ("+fmt(r.vSub,0)+" °/s)":"")+"</span>"+
+    "<span>"+esc(D.pausaTopoLbl)+": <b>"+fmt(r.pausa)+" s</b></span>"+
+    "<span>"+esc(D.pausaFundoLbl)+": <b>"+fmt(r.pausaFundo)+
+    " s</b></span></div>"+
+    '<div class="rep-joints">'+joints+"</div>"+
+    '<div class="rep-actions"><button type="button" data-ver-rep="'+
+    r.n+'">▶ Ver rep '+r.n+"</button></div></article>";
+}).join("");
+$("repGrid").addEventListener("click",function(e){
+  var ver=e.target.closest("button[data-ver-rep]");
+  if(ver){
+    var n=parseInt(ver.getAttribute("data-ver-rep"),10),r=null;
+    D.reps.forEach(function(x){if(x.n===n)r=x});
+    if(r)playRange(r.t0,r.tSubEnd!=null?r.tSubEnd:r.t1);
+    return;
+  }
+  var row=e.target.closest("button[data-joint]");
+  if(row){
+    var j=row.getAttribute("data-joint");
+    setView(view===j?"geral":j);
+  }
+});
+/* marcas das reps na barra */
+$("repticks").innerHTML=D.reps.map(function(r){
+  return '<span style="left:'+(D.dur?r.tPico/D.dur*100:0)+'%">'+r.n+"</span>";
+}).join("");
+/* traços sobre o vídeo */
+var BONES=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],
+  [11,13],[13,15],[15,17],[12,14],[14,16],[16,18]];
+function sizeOverlay(){
+  var box=$("vidbox"),dpr=Math.min(1.5,window.devicePixelRatio||1);
+  overlay.width=Math.max(2,Math.round(box.clientWidth*dpr));
+  overlay.height=Math.max(2,Math.round(box.clientHeight*dpr));
+  tick(true);
+}
+window.addEventListener("resize",sizeOverlay);
+function kpAt(t){
+  var fr=D.frames;
+  if(!fr||!fr.length)return null;
+  if(t<=fr[0].t)return fr[0].kp;
+  var lo=0,hi=fr.length-1;
+  if(t>=fr[hi].t)return fr[hi].kp;
+  while(lo<hi){var mid=(lo+hi)>>1;
+    if(fr[mid].t<t)lo=mid+1;else hi=mid}
+  var b=fr[lo],a=fr[lo-1];
+  if(!a.kp||!b.kp)return(t-a.t<b.t-t?a:b).kp;
+  if(b.t-a.t>0.8)return(t-a.t<b.t-t?a:b).kp;
+  var f=(t-a.t)/(b.t-a.t);
+  return a.kp.map(function(p,i){
+    var q=b.kp[i];
+    if(!p||!q)return p||q;
+    return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,Math.min(p[2],q[2])];
+  });
+}
+function drawOverlay(t){
+  var ctx=overlay.getContext("2d"),W=overlay.width,H=overlay.height;
+  ctx.clearRect(0,0,W,H);
+  if(!tracesOn)return;
+  var kp=kpAt(t);if(!kp)return;
+  var vr=(D.videoW||9)/(D.videoH||16),br=W/H,dw,dh,ox,oy;
+  if(vr>br){dw=W;dh=W/vr;ox=0;oy=(H-dh)/2}
+  else{dh=H;dw=H*vr;oy=0;ox=(W-dw)/2}
+  function X(p){return ox+p[0]*dw}
+  function Y(p){return oy+p[1]*dh}
+  function inChain(i,j){return j.chain.indexOf(i)>=0}
+  ctx.lineCap="round";
+  BONES.forEach(function(b){
+    var a=kp[b[0]],c=kp[b[1]];
+    if(!a||!c||a[2]<0.2||c[2]<0.2)return;
+    var hot=D.joints.some(function(j){
+      return(view==="geral"||j.joint===view)&&
+        inChain(b[0],j)&&inChain(b[1],j)});
+    ctx.strokeStyle=hot?"#e07a45":"rgba(237,169,106,.8)";
+    ctx.lineWidth=hot?Math.max(3,W/110):Math.max(2,W/170);
+    ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(c),Y(c));ctx.stroke();
+  });
+  kp.forEach(function(p,i){
+    if(!p||p[2]<0.2)return;
+    var hot=D.joints.some(function(j){return inChain(i,j)});
+    ctx.fillStyle=hot?"#fff":"#eda96a";
+    ctx.beginPath();ctx.arc(X(p),Y(p),Math.max(2.5,W/150),0,7);ctx.fill();
+  });
+  D.joints.forEach(function(j){
+    var A=kp[j.chain[0]],B=kp[j.chain[1]],C=kp[j.chain[2]];
+    if(!A||!B||!C||A[2]<0.15||B[2]<0.15||C[2]<0.15)return;
+    var dim=view!=="geral"&&j.joint!==view;
+    ctx.save();ctx.globalAlpha=dim?0.35:1;
+    var bx=X(B),by=Y(B),r=Math.max(22,W/(j.primary?9:11));
+    var a1=Math.atan2(Y(A)-by,X(A)-bx),a2=Math.atan2(Y(C)-by,X(C)-bx);
+    var dif=a2-a1;
+    while(dif>Math.PI)dif-=2*Math.PI;
+    while(dif<-Math.PI)dif+=2*Math.PI;
+    ctx.strokeStyle=j.color;ctx.lineWidth=Math.max(2,W/220);
+    ctx.beginPath();ctx.arc(bx,by,r,a1,a1+dif,dif<0);ctx.stroke();
+    var mid=a1+dif/2,lx=bx+Math.cos(mid)*(r+16),ly=by+Math.sin(mid)*(r+16);
+    var txt=j.joint+" "+Math.round(jointAt(j,t))+"°";
+    var fs=Math.max(14,W/(j.primary?20:24));
+    ctx.font="700 "+fs+"px ui-monospace,monospace";
+    var tw=ctx.measureText(txt).width;
+    lx=Math.max(tw/2+6,Math.min(W-tw/2-6,lx));
+    ly=Math.max(16,Math.min(H-8,ly));
+    ctx.fillStyle="rgba(20,16,13,.88)";
+    var pad=7,bh=fs+pad*1.4;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(lx-tw/2-pad,ly-bh/2,tw+pad*2,bh,8);
+    else ctx.rect(lx-tw/2-pad,ly-bh/2,tw+pad*2,bh);
+    ctx.fill();
+    ctx.strokeStyle=j.color;ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle="#fdf3ea";ctx.textAlign="center";
+    ctx.textBaseline="middle";ctx.fillText(txt,lx,ly+1);
+    ctx.restore();
+  });
+}
+/* sincronização com o vídeo */
+function tick(force){
+  var t=vid.currentTime||0;
+  if(stopAt!=null&&t>=stopAt){vid.pause();stopAt=null}
+  if(!D.reps.length)return;
+  var r=repAt(t),fase=phaseAt(t,r),vj=viewJoint();
+  var ang=Math.round(vj?jointAt(vj,t):0);
+  if(document.activeElement!==seek)seek.value=t;
+  $("tCur").textContent=fmt(t);
+  if(ang!==lastAng){
+    lastAng=ang;
+    $("hudAngle").textContent=(vj?vj.joint+" ":"")+ang+"°";
+    $("liveAngle").textContent=ang;
+  }
+  var jTxt=D.joints.map(function(j){
+    return j.joint+" "+Math.round(jointAt(j,t))+"°"}).join(" · ");
+  if(jTxt!==lastJointTxt){
+    lastJointTxt=jTxt;
+    if(D.joints.length>1){
+      $("hudJoints").textContent=jTxt;$("hudJoints").hidden=false;
+    }
+    D.joints.forEach(function(j){
+      var n=document.querySelector('[data-joint-val="'+j.joint+'"]');
+      if(n)n.textContent=Math.round(jointAt(j,t));
+    });
+  }
+  if(r.n!==lastRep||fase!==lastFase){
+    var prevRep=lastRep;lastRep=r.n;lastFase=fase;
+    $("hudRepN").textContent=r.n;
+    $("hudFase").textContent=D.faseLabel[fase]||fase;
+    $("liveNow").textContent="Rep "+r.n+" · "+(D.faseLabel[fase]||fase)+
+      (r.incompleta?" (incompleta)":"");
+    $("liveHint").textContent=
+      fase==="Descida"?D.descLbl+" em "+fmt(r.desc)+" s de movimento.":
+      fase==="Fundo"?(D.faseLabel.Fundo||"Fundo")+" da rep: "+D.principal+
+        " a "+r.fundo+"°, amplitude de "+r.ampl+"°, pausa de "+
+        fmt(r.pausaFundo)+" s.":
+      fase==="Subida"?D.subLbl+" em "+fmt(r.sub)+" s de movimento.":
+      D.pausaTopoLbl+" de "+fmt(r.pausa)+" s, "+D.principal+
+        " a "+r.topo+"°.";
+    for(var i=0;i<phaseBtns.length;i++)
+      phaseBtns[i].classList.toggle("on",
+        phaseBtns[i].getAttribute("data-f")===fase);
+    $("lsDesc").textContent=fmt(r.desc)+" s";
+    $("lsSub").textContent=r.incompleta?"-":fmt(r.sub)+" s";
+    $("lsPausa").textContent=fmt(r.pausa)+" s";
+    $("lsNota").textContent=r.nota==null?"-":r.nota;
+    var cards=document.querySelectorAll(".rep[data-rep]");
+    for(var c=0;c<cards.length;c++)
+      cards[c].classList.toggle("active",
+        parseInt(cards[c].getAttribute("data-rep"),10)===r.n);
+  }
+  var head=$("playhead");
+  if(head){head.setAttribute("x1",cx(t));head.setAttribute("x2",cx(t))}
+  drawOverlay(t);
+}
+function loop(){
+  if(vid.paused){rafId=null;tick(true);return}
+  tick(false);rafId=requestAnimationFrame(loop);
+}
+vid.addEventListener("play",function(){
+  $("playBtn").textContent="❚❚";
+  if(rafId==null)rafId=requestAnimationFrame(loop);
+});
+vid.addEventListener("pause",function(){$("playBtn").textContent="▶";tick(true)});
+vid.addEventListener("timeupdate",function(){if(vid.paused)tick(true)});
+vid.addEventListener("seeked",function(){tick(true)});
+vid.addEventListener("loadedmetadata",function(){
+  if(isFinite(vid.duration)&&vid.duration>0){
+    seek.max=vid.duration;$("tDur").textContent=fmt(vid.duration);
+  }
+  sizeOverlay();tick(true);
+});
+$("playBtn").addEventListener("click",function(){
+  if(vid.paused){stopAt=null;setRate(rate);
+    var p=vid.play();if(p&&p.catch)p.catch(function(){})}
+  else vid.pause();
+});
+$("backBtn").addEventListener("click",function(){
+  stopAt=null;vid.currentTime=Math.max(0,vid.currentTime-5);tick(true)});
+$("fwdBtn").addEventListener("click",function(){
+  stopAt=null;
+  vid.currentTime=Math.min(D.dur,vid.currentTime+5);tick(true)});
+seek.addEventListener("input",function(){
+  stopAt=null;vid.currentTime=parseFloat(seek.value)||0;tick(true)});
+$("speeds").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-rate]");if(!b)return;
+  setRate(parseFloat(b.getAttribute("data-rate")));
+});
+$("tracesBtn").addEventListener("click",function(){
+  tracesOn=!tracesOn;
+  this.setAttribute("aria-pressed",String(tracesOn));
+  overlay.style.display=tracesOn?"":"none";
+  tick(true);
+});
+/* vídeo embutido: decodifica e reproduz deste próprio arquivo */
+try{
+  var b64=document.getElementById("video64").textContent.replace(/\s+/g,"");
+  var mime=document.getElementById("video64").getAttribute("data-mime")||
+    "video/mp4";
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var bi=0;bi<bin.length;bi++)bytes[bi]=bin.charCodeAt(bi);
+  vid.src=URL.createObjectURL(new Blob([bytes],{type:mime}));
+}catch(err){
+  var aviso=document.createElement("div");
+  aviso.className="erro";
+  aviso.textContent="Não consegui abrir o vídeo embutido neste aparelho. "+
+    "Abra este arquivo no navegador (Safari ou Chrome) e tente de novo. "+
+    "Os números da análise continuam logo abaixo.";
+  document.querySelector(".wrap").insertBefore(aviso,
+    document.querySelector(".grid"));
+}
+setRate(1);setView("geral");sizeOverlay();tick(true);
+})();
+<\/script>
+</body>
+</html>`;
+}
+function shareHtmlFileName(){
+  var base=(alunoNome()||exerciseLabel||"analise")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-+|-+$/g,"")||"analise";
+  return "analise-pro-"+base+".html";
+}
+function readFileAsBase64(file){
+  return new Promise(function(resolve,reject){
+    var reader=new FileReader();
+    reader.onload=function(){
+      var s=String(reader.result||"");
+      resolve(s.slice(s.indexOf(",")+1));
+    };
+    reader.onerror=function(){reject(reader.error)};
+    reader.readAsDataURL(file);
+  });
+}
+async function shareInteractiveHtml(){
+  if(SHARE_GENERATING)return;
+  if(!REPS.length||!overlayFrames||!overlayFrames.length){
+    shareStatus("Analise um vídeo primeiro: o HTML interativo sai da "+
+      "análise pronta, com vídeo, traços, ângulos e reps clicáveis.");
+    return;
+  }
+  var btn=document.getElementById("shareHtmlBtn");
+  var file=CURRENT_FILE;
+  SHARE_GENERATING=true;
+  if(btn){btn.disabled=true;btn.textContent="Gerando o HTML interativo…"}
+  shareStatus("Gerando o HTML interativo com o vídeo embutido. "+
+    "Pode levar alguns segundos.");
+  try{
+    if(!file&&userURL){
+      var resp=await fetch(userURL);
+      file=await resp.blob();
+    }
+    if(!file)throw new Error("sem arquivo de vídeo");
+    var mb=file.size/1048576;
+    if(file.size>75*1048576){
+      shareStatus("Esse vídeo tem "+fmt(mb,0)+" MB e o HTML interativo "+
+        "guarda o vídeo dentro do arquivo, então ele ficaria pesado "+
+        "demais para abrir e enviar. Corte só o trecho da série ou "+
+        "exporte em qualidade menor, analise de novo e compartilhe.");
+      return;
+    }
+    var mime=file.type||(/\.mov$/i.test(CURRENT_FILE_NAME)?
+      "video/quicktime":/\.webm$/i.test(CURRENT_FILE_NAME)?
+      "video/webm":"video/mp4");
+    var b64=await readFileAsBase64(file);
+    var html=buildShareHtml(b64,mime);
+    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    var nome=shareHtmlFileName();
+    var tamanho=fmt(blob.size/1048576,blob.size<10485760?1:0);
+    var arquivo=null;
+    try{arquivo=new File([blob],nome,{type:"text/html"})}catch(e){}
+    if(arquivo&&navigator.share&&navigator.canShare&&
+       navigator.canShare({files:[arquivo]})){
+      try{
+        await navigator.share({files:[arquivo],
+          title:"Análise Pro: "+exerciseLabel,
+          text:"Análise interativa do Análise Pro: abra o arquivo no "+
+            "navegador, clique nas articulações e nas reps e desacelere "+
+            "o vídeo em 0,5× ou 0,25×."});
+        shareStatus("HTML interativo compartilhado ("+tamanho+" MB). "+
+          "Quem receber abre o arquivo no navegador, clica nas opções "+
+          "e desacelera o vídeo em 0,5× ou 0,25×.");
+        return;
+      }catch(e){
+        if(e&&e.name==="AbortError"){
+          shareStatus("Compartilhamento cancelado. Toque de novo quando "+
+            "quiser gerar o HTML interativo.");
+          return;
+        }
+        /* aparelho recusou compartilhar o arquivo: baixa o HTML */
+      }
+    }
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=nome;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},8000);
+    shareStatus("HTML interativo baixado ("+tamanho+" MB): envie esse "+
+      "arquivo para a pessoa. Ela abre no navegador, clica nas "+
+      "articulações, nas reps e nas fases, e desacelera o vídeo em "+
+      "0,5× ou 0,25×. No iPhone, se ele abrir só como visualização, "+
+      "salve em Arquivos e abra no Safari.");
+  }catch(e){
+    shareStatus("Não consegui gerar o HTML interativo neste aparelho. "+
+      "Confira se a análise terminou e tente de novo; se o vídeo for "+
+      "muito pesado, corte só o trecho da série e analise outra vez.");
+  }finally{
+    SHARE_GENERATING=false;
+    if(btn){btn.disabled=false;
+      btn.textContent="Compartilhar análise interativa (HTML)"}
+  }
+}
+document.getElementById("shareHtmlBtn")
+  .addEventListener("click",shareInteractiveHtml);
 
 /* ===== início: entrada limpa, esperando o vídeo ===== */
 setRate(1);
