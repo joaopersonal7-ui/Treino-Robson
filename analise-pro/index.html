@@ -810,7 +810,7 @@ body.splash-open{overscroll-behavior:none}
             <li>O app lê o movimento quadro a quadro <b>no próprio aparelho</b> e conta as repetições pelo fundo de cada rep (ponto de maior flexão) da articulação principal do exercício (joelho, quadril, cotovelo, ombro ou tornozelo), respeitando o <b>padrão do exercício escrito por você</b> (o app interpreta o texto: agachamento com inclinação do tronco, quadril e joelho; stiff com inclinação do tronco, giro do quadril e joelho estático; elevação pélvica só no quadril, tronco em relação ao fêmur; panturrilha no tornozelo; abdômen na curvatura do tronco; lombar no quadril; superiores em ombro e cotovelo; em branco, ele detecta sozinho) e o <b>lado com o ciclo mais limpo</b>, num exercício unilateral, é o braço ou a perna que trabalha, mesmo com o outro lado aparecendo parado. Movimento de posicionamento e ajuste, de amplitude bem menor, fica fora da conta, e rep que trava no meio e volta a descer conta como uma só. Se a contagem não bater, dá para descartar a rep errada ou marcar a que faltou nos cartões, e tudo recalcula.</li>
             <li><b>Afundo e recuo: a análise é na perna da frente. Búlgaro: na perna que está no chão.</b> É ela que faz a força e recebe o foco do exercício; a outra perna é só apoio e equilíbrio. Quando o app reconhece a base afastada, ele força a contagem, os ângulos e a nota nessa perna (quadril, joelho e tornozelo dela, com foco maior em joelho e quadril) e mostra um aviso grande na tela confirmando isso. Nos outros unilaterais de perna, como o leg press unilateral, a análise é da <b>perna com mais movimento</b>. Para a leitura ficar boa, filme de lado com a perna analisada voltada para a câmera, sem a outra escondendo ela. Vale o mesmo raciocínio nos unilaterais de braço: remada, rosca, tríceps e elevação unilateral são analisados no braço que trabalha.</li>
             <li><b>As articulações analisadas são as da biblioteca de cada exercício</b>, medidas ao mesmo tempo, não só a principal. O app lê o padrão do movimento e aplica a regra daquele exercício: articulação que a biblioteca manda analisar entra na conta, e articulação fora da regra fica fora mesmo se balançar um pouco junto, para não poluir a leitura. A lista completa está logo abaixo, em <b>Biblioteca: articulações de cada exercício</b>.</li>
-            <li><b>Rastreio travado na pessoa principal:</b> o app lê todas as pessoas do quadro e segue só quem está fazendo a série, pela continuidade de posição e tamanho. Quem passa no fundo é ignorado; se alguém cruzar na frente cobrindo o corpo por um instante, aquele trecho é interpolado dos quadros bons, sem a marcação pular para a outra pessoa. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril, a análise vai para o lado voltado para a câmera e o achatamento do ângulo da perna e do tronco é corrigido em parte. Ponto que o detector cola na máquina ou em outra pessoa, esticando um segmento além do plausível, também é descartado e interpolado.</li>
+            <li><b>Rastreio travado na pessoa principal:</b> o app lê todas as pessoas do quadro, quadro a quadro no ritmo do detector para não perder leitura, e segue só quem está fazendo a série, pela identidade, posição e tamanho do corpo. Quem passa no fundo é ignorado; se alguém cruzar na frente cobrindo o corpo por um instante, aquele trecho é interpolado dos quadros bons, sem a marcação pular para a outra pessoa. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril, a análise vai para o lado voltado para a câmera e o achatamento do ângulo da perna e do tronco é corrigido em parte. Ponto que o detector cola na máquina ou em outra pessoa, esticando um segmento além do plausível, também é descartado e interpolado.</li>
             <li>Movimento pequeno também vale: tríceps na polia, panturrilha e outros exercícios de amplitude curta são analisados do mesmo jeito. O exercício é detectado automaticamente pelo vídeo: o app lê sozinho as articulações que se movem e você confirma o padrão no resultado.</li>
             <li><b>Ângulo</b> é o ângulo interno da articulação: <b>180° = articulação estendida</b> (joelho, quadril ou cotovelo). Quanto menor, maior a flexão dessa articulação: 31°, por exemplo, significa flexão de ~149°, flexão bem grande mesmo. No <b>ombro</b>, o ângulo é entre o tronco e o braço: perto de 0° com o braço ao lado do corpo, ~90° com o braço na horizontal e perto de 180° com o braço acima da cabeça, como no início da puxada alta.</li>
             <li><b>As fases são excêntrica e concêntrica, nomeadas pela articulação</b>: não existe fase de fechamento/abertura. No agachamento, a <b>excêntrica é a descida</b> (flexão de quadril e joelho, dorsiflexão do tornozelo) e a <b>concêntrica é a subida</b> (extensão de quadril e joelho). Na rosca, a <b>concêntrica é a subida da carga</b> (flexão do cotovelo) e a excêntrica é a descida controlada. O tempo parado é pausa (isométrica), medido à parte. A lista completa está em <b>Pesquisar exercícios [JF]</b>, acima.</li>
@@ -1941,18 +1941,33 @@ function stabilizeFrames(frames,aspect){
     var w=ss.map(function(s){
       return Math.max(0.06,Math.min(1,(s-0.05)/0.55));
     });
-    /* referência centrada: reconhece salto isolado e mede a
-       velocidade real do ponto */
-    var refX,refY,volta;
-    for(volta=0;volta<2;volta++){
-      var ref=mediaCentrada(ts,X,Y,w,0.07,0.24);
-      refX=ref[0];refY=ref[1];
-      for(i=0;i<m;i++){
-        var dx=X[i]-refX[i],dy=Y[i]-refY[i],d=Math.hypot(dx,dy);
-        var lim=ss[i]<0.3?0.02:0.04;
-        if(d>lim){X[i]=refX[i]+dx*lim/d;Y[i]=refY[i]+dy*lim/d}
+    /* salto isolado de um quadro só (ponto colou em outra coisa e
+       voltou) é trocado pela interpolação dos vizinhos. Antes todo
+       ponto era puxado para a média centrada com um teto fixo: no
+       fundo e no topo da rep, onde o movimento inverte, a média
+       corta a esquina e o teto achatava o extremo de verdade, que
+       é justamente o ângulo que a análise mede. Agora só sai quem
+       destoa dos DOIS vizinhos e os vizinhos concordam entre si;
+       movimento sustentado, mesmo rápido, não é tocado */
+    for(var volta=0;volta<2;volta++){
+      var cX=X.slice(),cY=Y.slice();
+      for(i=1;i<m-1;i++){
+        if(ts[i]-ts[i-1]>0.3||ts[i+1]-ts[i]>0.3)continue;
+        var f=(ts[i]-ts[i-1])/(ts[i+1]-ts[i-1]||1);
+        var ix=cX[i-1]+(cX[i+1]-cX[i-1])*f,
+            iy=cY[i-1]+(cY[i+1]-cY[i-1])*f;
+        var dev=Math.hypot(cX[i]-ix,cY[i]-iy);
+        var passo=Math.hypot(cX[i+1]-cX[i-1],cY[i+1]-cY[i-1]);
+        var lim=ss[i]<0.3?0.018:0.03;
+        if(dev>lim&&dev>1.8*passo+0.012){
+          X[i]=ix;Y[i]=iy;
+          w[i]=Math.min(w[i],0.25);
+        }
       }
     }
+    /* referência centrada curta, só para medir a velocidade real */
+    var ref=mediaCentrada(ts,X,Y,w,0.055,0.19);
+    var refX=ref[0],refY=ref[1];
     /* velocidade média pelo caminho percorrido numa janela de ±0,3 s:
        na pausa fica perto de zero; no fundo da rep, onde o ponto para
        por um instante mas veio e volta, continua alta, então o fundo
@@ -1960,8 +1975,11 @@ function stabilizeFrames(frames,aspect){
     var cum=[0];
     for(i=1;i<m;i++)
       cum.push(cum[i-1]+Math.hypot(refX[i]-refX[i-1],refY[i]-refY[i-1]));
-    var larga=mediaCentrada(ts,X,Y,w,0.16,0.48);
-    var curta=mediaCentrada(ts,X,Y,w,0.06,0.21);
+    /* janelas mais curtas que antes (larga 0,48 s borrava a saída
+       da pausa e a chegada no fundo): parado continua firme pela
+       média larga + zona morta suave abaixo, movendo acompanha */
+    var larga=mediaCentrada(ts,X,Y,w,0.11,0.34);
+    var curta=mediaCentrada(ts,X,Y,w,0.045,0.16);
     var outX=[],outY=[],a2,b2;
     for(i=0;i<m;i++){
       a2=i;while(a2>0&&ts[i]-ts[a2-1]<=0.3)a2--;
@@ -1973,13 +1991,21 @@ function stabilizeFrames(frames,aspect){
       outX.push(larga[0][i]+(curta[0][i]-larga[0][i])*g);
       outY.push(larga[1][i]+(curta[1][i]-larga[1][i])*g);
     }
-    /* microtremida restante em volta do mesmo lugar congela: a linha
-       só anda quando o ponto sai de verdade do lugar (o deslocamento
-       acumulado continua contando, movimento lento não trava) */
+    /* zona morta SUAVE para a microtremida: deslocamento pequeno em
+       volta do mesmo lugar é encolhido, não congelado. Antes o
+       ponto ficava travado até passar do limiar e aí pulava de uma
+       vez para o lugar novo (linha parada, parada, salto), que era
+       parte do acompanhamento bugado. Encolhendo em proporção, o
+       movimento lento anda devagar e contínuo, sem degrau */
     var ax=outX[0],ay=outY[0];
     for(i=0;i<m;i++){
-      if(Math.hypot(outX[i]-ax,outY[i]-ay)<0.0042){outX[i]=ax;outY[i]=ay}
-      else{ax=outX[i];ay=outY[i]}
+      var ddx=outX[i]-ax,ddy=outY[i]-ay,dd=Math.hypot(ddx,ddy);
+      var zona=0.0035;
+      if(dd>0){
+        var anda=dd<=zona?dd*0.18:zona*0.18+(dd-zona);
+        ax+=ddx/dd*anda;ay+=ddy/dd*anda;
+      }
+      outX[i]=ax;outY[i]=ay;
     }
     /* confiança suavizada nos dois sentidos: sem piscar */
     var sF=new Array(m),sB=new Array(m),cs=ss[0];
@@ -2127,27 +2153,39 @@ function trackSubject(rawFrames,aspect){
         var last=tr.items[tr.items.length-1];
         var dt=fr.t-last.t;
         if(dt<=0||dt>0.9)return;
-        /* posição prevista pela velocidade recente do tronco: quem
-           está no meio da rep continua de onde estava, não salta
-           para quem está passando atrás */
+        /* posição prevista pela velocidade do tronco medida numa
+           janela de ~0,3 s, não entre os dois últimos quadros: a
+           tremida do detector entre quadros vizinhos virava uma
+           velocidade inventada enorme e a previsão jogava a trilha
+           para cima de quem passava atrás, trocando as pessoas no
+           cruzamento. Janela maior, teto menor e previsão amortecida */
         var vx=0,vy=0;
-        if(tr.items.length>=2){
-          var prev=tr.items[tr.items.length-2],dtp=last.t-prev.t;
-          if(dtp>0.02){
+        for(var bi=tr.items.length-2;bi>=0;bi--){
+          var prev=tr.items[bi],dtp=last.t-prev.t;
+          if(dtp>=0.22){
             vx=(last.sig.cx-prev.sig.cx)/dtp;
             vy=(last.sig.cy-prev.sig.cy)/dtp;
-            var sp=Math.hypot(vx,vy),cap=1.6*last.sig.scale;
+            var sp=Math.hypot(vx,vy),cap=0.85*last.sig.scale;
             if(sp>cap){vx*=cap/sp;vy*=cap/sp}
+            break;
           }
         }
-        var d=Math.hypot(o.sig.cx-(last.sig.cx+vx*dt),
-                         o.sig.cy-(last.sig.cy+vy*dt));
+        var d=Math.hypot(o.sig.cx-(last.sig.cx+vx*dt*0.7),
+                         o.sig.cy-(last.sig.cy+vy*dt*0.7));
         var scaleRef=Math.max(o.sig.scale,last.sig.scale);
         var scaleRatio=Math.abs(Math.log(o.sig.scale/last.sig.scale));
         var kd=keypointDist(o.kp,last.kp,aspect);
         var cost=d/scaleRef+0.7*scaleRatio+
           (kd!=null?0.8*kd/scaleRef:0);
-        if(d/scaleRef<0.55+1.1*dt&&scaleRatio<0.65)
+        /* o detector multipose com rastreio ligado devolve um id por
+           pessoa: mesmo id é pista forte de ser a mesma pessoa,
+           id diferente pesa contra, sem decidir sozinho (o id do
+           detector também troca numa oclusão longa) */
+        var idNovo=o.kp&&o.kp.poseId!=null?o.kp.poseId:null;
+        var idTrilha=last.kp&&last.kp.poseId!=null?last.kp.poseId:null;
+        if(idNovo!=null&&idTrilha!=null)
+          cost+=idNovo===idTrilha?-0.35:0.35;
+        if(d/scaleRef<0.45+0.9*dt&&scaleRatio<0.65)
           pairs.push({cost:cost,pi:pi,ti:ti});
       });
     });
@@ -2223,6 +2261,10 @@ function trackSubject(rawFrames,aspect){
       var curto=near.gap<=1.5&&dist<(0.6+0.8*near.gap)*scaleRef&&sr<0.5;
       var longo=near.gap>1.5&&tr.items.length>=8&&
         dist<0.5*scaleRef&&sr<0.3;
+      /* corpo parecido no ponto de junção: outra pessoa parada perto
+         do lugar onde a principal sumiu não entra no lugar dela */
+      var kdJ=keypointDist(near.cand.kp,near.it.kp,aspect);
+      if(kdJ!=null&&kdJ>0.85*scaleRef){curto=false;longo=false}
       if(curto||longo){
         mergedTrack[ti]=true;juntou=true;
         tr.items.forEach(function(it){
@@ -2316,14 +2358,17 @@ function estimateView(frames,aspect){
     cx:cxs.length?median(cxs):0.5,samples:rS.length};
 }
 /* ponto que o detector colou em outra pessoa ou na máquina costuma
-   esticar ou encolher um segmento do corpo além do plausível. Esse
-   ponto perde a confiança e o ângulo daquele quadro é interpolado
-   dos vizinhos, em vez de a linha pular para o lugar errado */
+   ESTICAR um segmento do corpo além do plausível: esse ponto perde
+   a confiança e o ângulo daquele quadro é interpolado dos vizinhos,
+   em vez de a linha pular para o lugar errado. Encolher, não:
+   coxa apontando para a câmera (leg press, diagonal, fundo do
+   agachamento) encurta na imagem de verdade, e a regra antiga
+   descartava justamente esses quadros bons do fundo da rep */
 function rejectBoneOutliers(frames,aspect){
   aspect=aspect||1;
   var bones=[[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],
              [11,13],[13,15],[12,14],[14,16]];
-  var marked=0;
+  var marked=0,events=[],votes={};
   bones.forEach(function(b){
     var lens=[];
     (frames||[]).forEach(function(fr){
@@ -2333,17 +2378,55 @@ function rejectBoneOutliers(frames,aspect){
         lens.push(Math.hypot((p.x-q.x)*aspect,p.y-q.y));
     });
     if(lens.length<10)return;
-    var med=median(lens);
-    if(med<0.03)return;
-    (frames||[]).forEach(function(fr){
+    /* referência perto do comprimento real do segmento (percentil
+       alto, não a mediana, que o encurtamento legítimo puxa para
+       baixo e fazia o quadro normal parecer esticado) */
+    var ref=percentile(lens,0.72);
+    if(ref<0.03)return;
+    (frames||[]).forEach(function(fr,fi){
       if(!fr.kp)return;
       var p=fr.kp[b[0]],q=fr.kp[b[1]];
       if(!p||!q||p.s<=0.15||q.s<=0.15)return;
-      var ratio=Math.hypot((p.x-q.x)*aspect,p.y-q.y)/med;
-      if(ratio>1.75||ratio<0.45){
-        var weak=p.s<q.s?p:q;
-        if(weak.s<0.75){weak.s=Math.min(weak.s,0.05);marked++}
+      var ratio=Math.hypot((p.x-q.x)*aspect,p.y-q.y)/ref;
+      if(ratio>1.65){
+        events.push({fi:fi,a:b[0],b:b[1]});
+        votes[fi+":"+b[0]]=(votes[fi+":"+b[0]]||0)+1;
+        votes[fi+":"+b[1]]=(votes[fi+":"+b[1]]||0)+1;
       }
+    });
+  });
+  /* quem é o ponto errado: o que aparece em vários segmentos
+     esticados ao mesmo tempo (joelho colado longe estica a coxa E
+     a canela). Antes caía o de menor confiança, e o ponto colado
+     costuma vir confiante, então caía o ponto certo e o errado
+     ficava. Empate (ponta do membro, um segmento só): menor
+     confiança */
+  function desvioTempo(fi,idx){
+    /* quanto o ponto destoa da própria trajetória (quadros vizinhos):
+       o ponto colado longe salta e volta, o vizinho certo fica */
+    var cur=frames[fi].kp[idx],prev=null,next=null,j;
+    for(j=fi-1;j>=0&&fi-j<=3;j--)
+      if(frames[j].kp&&frames[j].kp[idx]){prev=frames[j].kp[idx];break}
+    for(j=fi+1;j<frames.length&&j-fi<=3;j++)
+      if(frames[j].kp&&frames[j].kp[idx]){next=frames[j].kp[idx];break}
+    if(!prev||!next)return 0;
+    return Math.hypot((cur.x-(prev.x+next.x)/2)*aspect,
+                      cur.y-(prev.y+next.y)/2);
+  }
+  var done={};
+  events.forEach(function(ev){
+    var fr=frames[ev.fi],p=fr.kp[ev.a],q=fr.kp[ev.b];
+    var va=votes[ev.fi+":"+ev.a],vb=votes[ev.fi+":"+ev.b];
+    var da=desvioTempo(ev.fi,ev.a),db=desvioTempo(ev.fi,ev.b);
+    var culprits;
+    if(da>2*db+0.02)culprits=[ev.a];
+    else if(db>2*da+0.02)culprits=[ev.b];
+    else culprits=va>vb?[ev.a]:vb>va?[ev.b]:[p.s<q.s?ev.a:ev.b];
+    culprits.forEach(function(idx){
+      var key=ev.fi+":"+idx;
+      if(done[key])return;
+      done[key]=true;
+      fr.kp[idx].s=Math.min(fr.kp[idx].s,0.08);marked++;
     });
   });
   return marked;
@@ -4190,23 +4273,36 @@ function sizeOverlay(){
   lastOverlayT=-1;
 }
 window.addEventListener("resize",sizeOverlay);
+var kpValidCache=null,kpValidSrc=null;
 function kpAt(t){
   /* pontos interpolados entre os quadros lidos: o traço desliza junto
-     com o corpo em vez de pular de quadro em quadro */
+     com o corpo em vez de pular de quadro em quadro. Num trecho sem
+     leitura (alguém cruzou na frente) interpola entre o último
+     quadro bom e o próximo, com a confiança caindo no meio do
+     buraco: a linha atravessa desvanecendo em vez de ficar colada
+     no corpo parado e teleportar para o outro lado no meio do
+     caminho, que era o salto visível do acompanhamento */
   var fr=overlayFrames;
   if(!fr||!fr.length)return null;
-  if(t<=fr[0].t)return fr[0].kp;
-  var lo=0,hi=fr.length-1;
-  if(t>=fr[hi].t)return fr[hi].kp;
-  while(lo<hi){var mid=(lo+hi)>>1;if(fr[mid].t<t)lo=mid+1;else hi=mid}
-  var b=fr[lo],a=fr[lo-1];
-  if(!a.kp||!b.kp)return (t-a.t<b.t-t?a:b).kp;
-  if(b.t-a.t>0.8)return (t-a.t<b.t-t?a:b).kp;
-  var f=(t-a.t)/(b.t-a.t);
+  if(kpValidSrc!==fr){
+    kpValidSrc=fr;
+    kpValidCache=fr.filter(function(f){return f.kp});
+  }
+  var v=kpValidCache;
+  if(!v.length)return null;
+  if(t<=v[0].t)return v[0].kp;
+  if(t>=v[v.length-1].t)return v[v.length-1].kp;
+  var lo=0,hi=v.length-1;
+  while(lo<hi){var mid=(lo+hi)>>1;if(v[mid].t<t)lo=mid+1;else hi=mid}
+  var b=v[lo],a=v[lo-1],gap=b.t-a.t;
+  var f=gap>0?(t-a.t)/gap:0;
+  /* buraco longo: confiança some no meio e volta nas pontas */
+  var fade=gap<=0.8?1:Math.max(0,1-Math.min(t-a.t,b.t-t)/0.9);
   return a.kp.map(function(p,i){
     var q=b.kp[i];
     if(!p||!q)return p||q;
-    return{x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,s:Math.min(p.s,q.s)};
+    return{x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,
+      s:Math.min(p.s,q.s)*fade};
   });
 }
 function drawOverlay(t){
@@ -4370,12 +4466,31 @@ function getDetector(){
          aparelho, volta para o de uma pessoa, com a mesma trava de
          continuidade segurando os saltos */
       try{
+        /* multiPoseMaxDimension: o padrão do detector é 256, imagem
+           pequena demais, ponto tremendo e trocando de lugar. 384
+           lê o corpo com bem mais precisão. enableTracking liga o
+           rastreador do próprio detector: cada pessoa ganha um id
+           estável entre quadros, que o rastreio daqui usa como pista
+           de identidade junto da posição e do tamanho */
+        var cfg={modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
+          multiPoseMaxDimension:384,enableTracking:true};
+        if(poseDetection.TrackerType&&poseDetection.TrackerType.BoundingBox)
+          cfg.trackerType=poseDetection.TrackerType.BoundingBox;
         var multi=await withTimeout(poseDetection.createDetector(
-          poseDetection.SupportedModels.MoveNet,{
-            modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING}),60000);
+          poseDetection.SupportedModels.MoveNet,cfg),60000);
         DETECTOR_MULTI=true;
         return multi;
       }catch(e){
+        /* se a configuração com rastreio não abrir neste aparelho,
+           tenta o multipose simples antes de cair para uma pessoa */
+        try{
+          var multi2=await withTimeout(poseDetection.createDetector(
+            poseDetection.SupportedModels.MoveNet,{
+              modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
+              multiPoseMaxDimension:384}),60000);
+          DETECTOR_MULTI=true;
+          return multi2;
+        }catch(e2){/* segue para o de uma pessoa */}
         DETECTOR_MULTI=false;
         return withTimeout(poseDetection.createDetector(
           poseDetection.SupportedModels.MoveNet,{
@@ -4524,7 +4639,9 @@ async function handleFile(file){
      sustentar a leitura correndo, volta para a busca quadro a quadro */
   var scan=document.createElement("canvas");
   var vw=vid.videoWidth||360,vh=vid.videoHeight||640;
-  var esc=Math.min(1,384/Math.max(vw,vh));
+  /* fonte em até 640 no lado maior: antes 384 deixava o vídeo
+     vertical com 216 px de largura para o detector, ponto tremendo */
+  var esc=Math.min(1,640/Math.max(vw,vh));
   scan.width=Math.max(64,Math.round(vw*esc));
   scan.height=Math.max(64,Math.round(vh*esc));
   var sctx=scan.getContext("2d",{willReadFrequently:true});
@@ -4541,8 +4658,11 @@ async function handleFile(file){
       .then(function(poses){
         return (poses||[]).filter(function(p){return p&&p.keypoints})
           .map(function(p){
-            return p.keypoints.map(function(pp){
-              return{x:pp.x/(fw||1),y:pp.y/(fh||1),s:pp.score||0}})});
+            var kp=p.keypoints.map(function(pp){
+              return{x:pp.x/(fw||1),y:pp.y/(fh||1),s:pp.score||0}});
+            /* id do rastreador do detector, quando ligado */
+            if(p.id!=null)kp.poseId=p.id;
+            return kp});
       });
   }
   var lastPctShown=-1;
@@ -4550,16 +4670,23 @@ async function handleFile(file){
     var pct=Math.min(100,Math.round(t/DUR*100));
     setProgress(Math.min(1,t/DUR));
     if(pct!==lastPctShown){lastPctShown=pct;
-      setStatus("Analisando o vídeo… "+pct+"%. O vídeo passa acelerado só durante a leitura; depois ele volta ao 1× Normal, fluído.","");}
+      setStatus("Analisando o vídeo… "+pct+"%. Durante a leitura o vídeo anda no ritmo do detector, quadro a quadro, para o acompanhamento não perder o movimento; depois ele volta ao 1× Normal, fluído.","");}
   }
   function captureByPlayback(){
     return new Promise(function(resolve){
       var frames=[],busy=false,done=false,lastT=-1,erros=0;
       var lastFrameAt=performance.now();
-      /* leitura um pouco mais lenta que antes: o detector multipose
-         é mais pesado e quadros mais juntos seguram a trava na
-         pessoa principal quando alguém cruza o fundo */
-      var rateA=DUR>50?2:DUR>28?1.6:1.25;
+      /* o vídeo anda no ritmo do detector, nunca mais rápido que
+         ele: antes a leitura acelerava o vídeo (até 2x) e, com o
+         detector ocupado, os quadros lidos ficavam espaçados e
+         irregulares, o ponto saltava de leitura em leitura e a
+         trava na pessoa principal se perdia no cruzamento. Agora a
+         velocidade é ajustada pelo tempo real de cada leitura para
+         os quadros lidos ficarem a ~0,07 s um do outro no tempo do
+         vídeo: aparelho rápido lê acelerado, aparelho lento lê em
+         câmera lenta, mas ninguém perde quadro */
+      var rateMax=DUR>50?1.6:DUR>28?1.35:1.15;
+      var rateA=Math.min(1,rateMax),inferMs=60;
       function finish(val){
         if(done)return;done=true;
         clearInterval(watch);
@@ -4577,10 +4704,17 @@ async function handleFile(file){
         lastFrameAt=performance.now();
         var t=meta&&isFinite(meta.mediaTime)?meta.mediaTime:vid.currentTime;
         try{vid.requestVideoFrameCallback(onFrame)}catch(e){}
-        if(busy||t-lastT<0.035)return;
+        if(busy||t-lastT<0.05)return;
         busy=true;lastT=t;
+        var t0=performance.now();
         estimateKp().then(function(poses){
           frames.push({t:t,poses:poses});busy=false;analysisProgress(t);
+          inferMs=inferMs*0.7+(performance.now()-t0)*0.3;
+          var alvo=Math.max(0.25,Math.min(rateMax,70/Math.max(20,inferMs)));
+          if(Math.abs(alvo-rateA)>0.08){
+            rateA=alvo;
+            try{vid.playbackRate=rateA}catch(e){}
+          }
         }).catch(function(){
           busy=false;erros++;
           if(erros>=12)finish(frames.length>=24?frames:null);
@@ -4601,7 +4735,7 @@ async function handleFile(file){
     });
   }
   async function captureBySeek(){
-    var step=Math.max(1/12,DUR/480);
+    var step=Math.max(1/15,DUR/720);
     var total=Math.max(1,Math.floor(DUR/step)),frames=[],errosSeguidos=0;
     vid.pause();
     for(var i=0;i<=total;i++){
@@ -6496,22 +6630,25 @@ function sizeOverlay(){
   tick(true);
 }
 window.addEventListener("resize",sizeOverlay);
+var kpValid=null;
 function kpAt(t){
   var fr=D.frames;
   if(!fr||!fr.length)return null;
-  if(t<=fr[0].t)return fr[0].kp;
-  var lo=0,hi=fr.length-1;
-  if(t>=fr[hi].t)return fr[hi].kp;
+  if(!kpValid)kpValid=fr.filter(function(f){return f.kp});
+  var v=kpValid;
+  if(!v.length)return null;
+  if(t<=v[0].t)return v[0].kp;
+  if(t>=v[v.length-1].t)return v[v.length-1].kp;
+  var lo=0,hi=v.length-1;
   while(lo<hi){var mid=(lo+hi)>>1;
-    if(fr[mid].t<t)lo=mid+1;else hi=mid}
-  var b=fr[lo],a=fr[lo-1];
-  if(!a.kp||!b.kp)return(t-a.t<b.t-t?a:b).kp;
-  if(b.t-a.t>0.8)return(t-a.t<b.t-t?a:b).kp;
-  var f=(t-a.t)/(b.t-a.t);
+    if(v[mid].t<t)lo=mid+1;else hi=mid}
+  var b=v[lo],a=v[lo-1],gap=b.t-a.t;
+  var f=gap>0?(t-a.t)/gap:0;
+  var fade=gap<=0.8?1:Math.max(0,1-Math.min(t-a.t,b.t-t)/0.9);
   return a.kp.map(function(p,i){
     var q=b.kp[i];
     if(!p||!q)return p||q;
-    return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,Math.min(p[2],q[2])];
+    return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,Math.min(p[2],q[2])*fade];
   });
 }
 function drawOverlay(t){
