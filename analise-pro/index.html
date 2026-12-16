@@ -812,7 +812,7 @@ body.splash-open{overscroll-behavior:none}
             <li>O app lê o movimento quadro a quadro <b>no próprio aparelho</b> e conta as repetições pelo fundo de cada rep (ponto de maior flexão) da articulação principal do exercício (joelho, quadril, cotovelo, ombro ou tornozelo), respeitando o <b>padrão do exercício escrito por você</b> (o app interpreta o texto: agachamento com inclinação do tronco, quadril e joelho; stiff com inclinação do tronco, giro do quadril e joelho estático; elevação pélvica só no quadril, tronco em relação ao fêmur; panturrilha no tornozelo; abdômen na curvatura do tronco; lombar no quadril; superiores em ombro e cotovelo; em branco, ele detecta sozinho) e o <b>lado com o ciclo mais limpo</b>, num exercício unilateral, é o braço ou a perna que trabalha, mesmo com o outro lado aparecendo parado. Movimento de posicionamento e ajuste, de amplitude bem menor, fica fora da conta, e rep que trava no meio e volta a descer conta como uma só. Se a contagem não bater, dá para descartar a rep errada ou marcar a que faltou nos cartões, e tudo recalcula.</li>
             <li><b>Afundo e recuo: a análise é na perna da frente. Búlgaro: na perna que está no chão.</b> É ela que faz a força e recebe o foco do exercício; a outra perna é só apoio e equilíbrio. Quando o app reconhece a base afastada, ele força a contagem, os ângulos e a nota nessa perna (quadril, joelho e tornozelo dela, com foco maior em joelho e quadril) e mostra um aviso grande na tela confirmando isso. Nos outros unilaterais de perna, como o leg press unilateral, a análise é da <b>perna com mais movimento</b>. Para a leitura ficar boa, filme de lado com a perna analisada voltada para a câmera, sem a outra escondendo ela. Vale o mesmo raciocínio nos unilaterais de braço: remada, rosca, tríceps e elevação unilateral são analisados no braço que trabalha.</li>
             <li><b>As articulações analisadas são as da biblioteca de cada exercício</b>, medidas ao mesmo tempo, não só a principal. O app lê o padrão do movimento e aplica a regra daquele exercício: articulação que a biblioteca manda analisar entra na conta, e articulação fora da regra fica fora mesmo se balançar um pouco junto, para não poluir a leitura. A lista completa está logo abaixo, em <b>Biblioteca: articulações de cada exercício</b>.</li>
-            <li><b>Rastreio travado na pessoa principal:</b> o app lê todas as pessoas do quadro, com margem ao redor da imagem para a cabeça não encostar na borda no topo do movimento, e segue só quem está fazendo a série, pelo <b>lado voltado para a câmera</b>. Quem passa no fundo é ignorado. Se o rastreio cair num trecho (na subida, com a carga na frente do quadril), aqueles quadros são <b>relidos de perto, num recorte ao redor do aluno</b>; o que nem assim ler é estimado entre os quadros bons, com <b>traço tracejado</b>, sem sumir da tela nem pular para outra pessoa. No vídeo aparecem <b>só os traços das articulações analisadas, uma vez cada</b>, com os rótulos separados sem se sobrepor. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril e o achatamento do ângulo da perna e do tronco é corrigido em parte.</li>
+            <li><b>Rastreio travado na pessoa principal:</b> o app segue de perto quem está fazendo a série, com margem ao redor da imagem para a cabeça não encostar na borda no topo do movimento, pelo <b>lado voltado para a câmera</b>. Quem passa no fundo é ignorado, e se a primeira leitura ficar fraca (aluno longe, pequeno no quadro ou corpo parcial atrás da máquina) ele relê com o detector mais preciso e, se ainda ficar fraca, enxergando todas as pessoas, ficando com a leitura melhor. A <b>ponta do pé é estimada</b> a partir do tornozelo, com traço tracejado, para o ângulo do tornozelo existir na panturrilha e no agachamento. Se o rastreio cair num trecho (na subida, com a carga na frente do quadril), aqueles quadros são <b>relidos de perto, num recorte ao redor do aluno</b>; o que nem assim ler é estimado entre os quadros bons, com <b>traço tracejado</b>, sem sumir da tela nem pular para outra pessoa. No vídeo aparecem <b>só os traços das articulações analisadas, uma vez cada</b>, com os rótulos separados sem se sobrepor. Em <b>vídeo em diagonal</b>, o ângulo da câmera é estimado pela abertura dos ombros e do quadril e o achatamento do ângulo da perna e do tronco é corrigido em parte.</li>
             <li><b>Quadril escondido atrás da carga:</b> quando o halter do búlgaro ou as anilhas da elevação pélvica cobrem o quadril, o ponto dele some ou cola na carga. Nesses quadros o app <b>reconstrói o quadril pela geometria do corpo</b>: o comprimento do tronco (ombro até o quadril) e o da coxa (quadril até o joelho), aprendidos nos quadros em que o quadril aparece ou no outro lado da pelve, dizem onde o quadril tem de estar em relação ao ombro e ao joelho visíveis. O ponto reconstruído aparece no vídeo como <b>círculo vazado com traço tracejado</b> e o resultado avisa em quantos quadros o quadril foi estimado, para não fingir leitura direta onde não houve. Se a estimativa ficar fora da pelve, pause o vídeo, marque o quadril no lugar certo em <b>Ferramentas da análise</b> e a estimativa dos outros quadros recalibra a partir da sua marcação. Quadril visível continua mais preciso: a diagonal leve recomendada acima é o que mais ajuda.</li>
             <li>Movimento pequeno também vale: tríceps na polia, panturrilha e outros exercícios de amplitude curta são analisados do mesmo jeito. O exercício é detectado automaticamente pelo vídeo: o app lê sozinho as articulações que se movem e você confirma o padrão no resultado.</li>
             <li><b>Ângulo</b> é o ângulo interno da articulação: <b>180° = articulação estendida</b> (joelho, quadril ou cotovelo). Quanto menor, maior a flexão dessa articulação: 31°, por exemplo, significa flexão de ~149°, flexão bem grande mesmo. No <b>ombro</b>, o ângulo é entre o tronco e o braço: perto de 0° com o braço ao lado do corpo, ~90° com o braço na horizontal e perto de 180° com o braço acima da cabeça, como no início da puxada alta.</li>
@@ -2096,33 +2096,43 @@ function legFocusFactor(joint,chain,info){
 function poseSignature(kp,aspect){
   if(!kp||!kp.length)return null;
   aspect=aspect||1;
-  var torso=[5,6,11,12],pts=[],i,p;
-  for(i=0;i<torso.length;i++){p=kp[torso[i]];
-    if(p&&p.s>0.25&&isFinite(p.x)&&isFinite(p.y))pts.push(p)}
-  var cx=0,cy=0,conf=0,scale=0;
+  var i,p;
+  function ok(q,lim){return q&&q.s>lim&&isFinite(q.x)&&isFinite(q.y)}
+  function avg(idxs,lim){
+    var sx=0,sy=0,sc=0,n=0;
+    idxs.forEach(function(ix){var q=kp[ix];
+      if(ok(q,lim)){sx+=q.x*aspect;sy+=q.y;sc+=q.s;n++}});
+    return n?{x:sx/n,y:sy/n,conf:sc/n,n:n}:null;
+  }
+  /* caixa dos pontos visíveis: tamanho de reserva para vídeo
+     parcial (só o braço, só as pernas, tronco fora do quadro) */
+  var pts=[];
+  for(i=0;i<kp.length;i++){p=kp[i];if(ok(p,0.2))pts.push(p)}
+  var bboxScale=0,bboxCx=0,bboxCy=0;
   if(pts.length>=3){
-    pts.forEach(function(q){cx+=q.x;cy+=q.y;conf+=q.s});
-    cx=cx/pts.length*aspect;cy/=pts.length;conf/=pts.length;
-    if(pts.length===4){
-      var msx=(kp[5].x+kp[6].x)/2*aspect,msy=(kp[5].y+kp[6].y)/2;
-      var mhx=(kp[11].x+kp[12].x)/2*aspect,mhy=(kp[11].y+kp[12].y)/2;
-      scale=Math.hypot(msx-mhx,msy-mhy);
-    }
-  }else{
-    /* vídeo parcial (só o braço, só as pernas): centro e tamanho
-       saem dos pontos visíveis */
-    pts=[];
-    for(i=0;i<kp.length;i++){p=kp[i];
-      if(p&&p.s>0.3&&isFinite(p.x)&&isFinite(p.y))pts.push(p)}
-    if(pts.length<4)return null;
     var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
     pts.forEach(function(q){
-      cx+=q.x*aspect;cy+=q.y;conf+=q.s;
       minX=Math.min(minX,q.x*aspect);maxX=Math.max(maxX,q.x*aspect);
       minY=Math.min(minY,q.y);maxY=Math.max(maxY,q.y)});
-    cx/=pts.length;cy/=pts.length;conf/=pts.length;
-    scale=Math.hypot(maxX-minX,maxY-minY)/2;
+    bboxScale=Math.hypot(maxX-minX,maxY-minY)/2;
+    bboxCx=(minX+maxX)/2;bboxCy=(minY+maxY)/2;
   }
+  var sh=avg([5,6],0.15),hip=avg([11,12],0.15);
+  var torso=avg([5,6,11,12],0.15);
+  var cx,cy,conf,scale=0;
+  if(torso&&torso.n>=2){
+    cx=torso.x;cy=torso.y;conf=torso.conf;
+    /* comprimento do tronco com o que houver de ombro e quadril.
+       Antes, com exatamente 3 pontos do tronco a escala ficava
+       zero e o quadro era descartado: no leg press unilateral e
+       na elevação pélvica na máquina era a maioria dos quadros,
+       e a cobertura despencava mesmo com o aluno lido */
+    if(sh&&hip)scale=Math.hypot(sh.x-hip.x,sh.y-hip.y);
+    if(scale<0.04)scale=bboxScale;
+  }else if(pts.length>=3){
+    cx=bboxCx;cy=bboxCy;scale=bboxScale;
+    conf=pts.reduce(function(a,q){return a+q.s},0)/pts.length;
+  }else return null;
   if(!(scale>0.04))return null;
   return{cx:cx,cy:cy,scale:scale,conf:conf};
 }
@@ -2192,7 +2202,15 @@ function trackSubject(rawFrames,aspect){
         var idTrilha=last.kp&&last.kp.poseId!=null?last.kp.poseId:null;
         if(idNovo!=null&&idTrilha!=null)
           cost+=idNovo===idTrilha?-0.35:0.35;
-        if(d/scaleRef<0.45+0.9*dt&&scaleRatio<0.65)
+        /* portão largo de propósito: em vídeo parcial o centro do
+           tronco pula com o ponto escondido atrás da máquina, e
+           portão apertado partia a trilha do aluno em pedaços. Quem
+           decide entre pessoas é o custo (mais perto vence), o
+           portão só barra salto para outro corpo */
+        /* tamanho pode achatar num quadro ruim (ombro e quadril
+           quase no mesmo ponto) e voltar no seguinte: portão de
+           tamanho largo, quem barra pessoa diferente é o custo */
+        if(d/scaleRef<0.8+1.2*dt&&scaleRatio<1.35)
           pairs.push({cost:cost,pi:pi,ti:ti});
       });
     });
@@ -2213,7 +2231,7 @@ function trackSubject(rawFrames,aspect){
   function emptyOut(){
     return{frames:(rawFrames||[]).map(function(fr){
         return{t:fr.t,kp:null}}),
-      info:{maxPeople:maxPeople,otherPct:0,gapPct:100,coverage:0}};
+      info:{maxPeople:maxPeople,otherPct:0,gapPct:100,coverage:0,medScale:0}};
   }
   if(!tracks.length||!n)return emptyOut();
   tracks.forEach(function(tr){
@@ -2224,7 +2242,10 @@ function trackSubject(rawFrames,aspect){
     tr.coverage=tr.items.length/n;
     tr.medScale=median(scales);
     var centerDist=Math.hypot(median(cxs)-0.5*aspect,median(cys)-0.5);
-    tr.score=Math.pow(tr.coverage,1.5)*(0.35+tr.medScale)*
+    /* tamanho pesa mais e cobertura menos que antes: pessoa
+       pequena e contínua no fundo não pode vencer o aluno grande
+       que o detector perde em alguns quadros com a carga na frente */
+    tr.score=Math.pow(tr.coverage,1.15)*(0.25+1.3*tr.medScale)*
       (0.5+0.5*median(confs))/(1+1.6*centerDist);
   });
   tracks.sort(function(a,b){return b.score-a.score});
@@ -2265,13 +2286,13 @@ function trackSubject(rawFrames,aspect){
       var dist=Math.hypot(near.it.sig.cx-near.cand.sig.cx,
                           near.it.sig.cy-near.cand.sig.cy);
       var sr=Math.abs(Math.log(near.cand.sig.scale/near.it.sig.scale));
-      var curto=near.gap<=1.5&&dist<(0.6+0.8*near.gap)*scaleRef&&sr<0.5;
+      var curto=near.gap<=1.5&&dist<(0.9+0.8*near.gap)*scaleRef&&sr<0.8;
       var longo=near.gap>1.5&&tr.items.length>=8&&
         dist<0.5*scaleRef&&sr<0.3;
       /* corpo parecido no ponto de junção: outra pessoa parada perto
          do lugar onde a principal sumiu não entra no lugar dela */
       var kdJ=keypointDist(near.cand.kp,near.it.kp,aspect);
-      if(kdJ!=null&&kdJ>0.85*scaleRef){curto=false;longo=false}
+      if(kdJ!=null&&kdJ>1.25*scaleRef){curto=false;longo=false}
       if(curto||longo){
         mergedTrack[ti]=true;juntou=true;
         tr.items.forEach(function(it){
@@ -2287,6 +2308,8 @@ function trackSubject(rawFrames,aspect){
     maxPeople:maxPeople,
     otherPct:n?otherFrames/n*100:0,
     gapPct:n?(n-withKp)/n*100:0,
+    medScale:main.medScale||0,
+    medConf:median(main.items.map(function(it){return it.sig.conf}))||0,
     coverage:n?withKp/n*100:0}};
 }
 /* ===== câmera em diagonal: estimativa e correção do achatamento =====
@@ -2746,6 +2769,67 @@ function fillTrackingGaps(frames,aspect){
   });
   return info;
 }
+/* ===== ponta do pé para o tornozelo =====
+   O detector devolve 17 pontos e nenhum é a ponta do pé: sem ela
+   o ângulo do tornozelo (joelho, tornozelo, ponta do pé) nunca
+   existia, panturrilha não contava rep e o tornozelo nunca entrava
+   junto no agachamento. A ponta é estimada: à frente do tornozelo
+   na direção para onde a pessoa está virada, a um comprimento de
+   pé proporcional à canela, marcada como estimada (tracejado).
+   Com o pé plantado (tornozelo quase parado na vertical, como na
+   panturrilha em pé e no agachamento), a ponta fica ancorada no
+   chão: é o tornozelo subindo e descendo sobre ela que forma a
+   flexão plantar e a dorsiflexão. Com o pé andando junto da
+   plataforma (leg press), a ponta acompanha o tornozelo e o
+   ângulo lê a inclinação da canela */
+function addToePoints(frames,aspect){
+  aspect=aspect||1;
+  if(!frames||frames.length<5)return;
+  function P(fr,i){return fr&&fr.kp?fr.kp[i]:null}
+  var face=[];
+  frames.forEach(function(fr){
+    var nose=P(fr,0),sL=P(fr,5),sR=P(fr,6);
+    if(nose&&sL&&sR&&nose.s>0.25&&sL.s>0.2&&sR.s>0.2)
+      face.push(nose.x-(sL.x+sR.x)/2);
+  });
+  var facing=face.length>=5&&Math.abs(median(face))>0.008?
+    (median(face)>0?1:-1):0;
+  TOE_PLANTED={L:false,R:false};
+  [[13,15,17,"L"],[14,16,18,"R"]].forEach(function(sd){
+    var shank=[],ankYs=[];
+    frames.forEach(function(fr){
+      var knee=P(fr,sd[0]),ank=P(fr,sd[1]);
+      if(knee&&ank&&knee.s>0.25&&ank.s>0.25)
+        shank.push(Math.hypot((knee.x-ank.x)*aspect,knee.y-ank.y));
+      if(ank&&ank.s>0.25)ankYs.push(ank.y);
+    });
+    if(shank.length<5||ankYs.length<5)return;
+    var footLen=Math.max(0.03,Math.min(0.16,median(shank)*0.55));
+    var groundY=percentile(ankYs,0.92)+0.015;
+    var planted=(percentile(ankYs,0.92)-percentile(ankYs,0.08))<0.09;
+    TOE_PLANTED[sd[3]]=planted;
+    var dir=facing;
+    if(!dir){
+      /* sem rosto legível: a ponta fica do lado para onde o
+         joelho avança em relação ao tornozelo */
+      var dxs=[];
+      frames.forEach(function(fr){
+        var knee=P(fr,sd[0]),ank=P(fr,sd[1]);
+        if(knee&&ank&&knee.s>0.3&&ank.s>0.3)dxs.push(knee.x-ank.x);
+      });
+      dir=dxs.length&&median(dxs)<0?-1:1;
+    }
+    frames.forEach(function(fr){
+      if(!fr.kp)return;
+      var ank=P(fr,sd[1]);
+      if(!ank||!isFinite(ank.x)||!isFinite(ank.y))return;
+      while(fr.kp.length<=sd[2])fr.kp.push(null);
+      fr.kp[sd[2]]={x:ank.x+dir*footLen/aspect,
+        y:planted?Math.max(ank.y+0.008,groundY):ank.y+0.012,
+        s:Math.min(0.85,(ank.s||0)*0.95),est:true};
+    });
+  });
+}
 /*PURE-END*/
 
 function fmt(v,d){return v==null||isNaN(v)?"-":Number(v).toFixed(d==null?1:d).replace(".",",")}
@@ -2774,6 +2858,9 @@ var TRACK_INFO=null,VIEW_INFO=null;
    elevação pélvica): quantos quadros da análise usaram o ponto
    reconstruído em vez de lido, para o resultado avisar */
 var OCCLUSION_INFO=null;
+/* pé plantado por lado (tornozelo quase parado na vertical): só
+   aí a ponta do pé estimada forma ângulo de tornozelo confiável */
+var TOE_PLANTED={L:false,R:false};
 function occlusionInfoForJoints(){
   if(!overlayFrames||!overlayFrames.length||!JOINTS.length)return null;
   var hipIdx={};
@@ -4811,6 +4898,9 @@ document.getElementById("pickBtn").addEventListener("click",function(){
   /* baixa o detector em paralelo, enquanto a pessoa escolhe o vídeo */
   getDetector().catch(function(){});
 });
+/* e já deixa o detector baixado e aquecido logo depois de abrir,
+   para a análise começar direto quando o vídeo for escolhido */
+setTimeout(function(){getDetector().catch(function(){})},1200);
 document.getElementById("pickBtn").addEventListener("keydown",function(e){
   if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click()}
 });
@@ -4859,69 +4949,107 @@ function loadScript(src){
   });
 }
 var DETECTOR_MULTI=false;
+/* zerar o recorte do detector: no multipose o reset() da
+   biblioteca quebra (filtro de pontos não existe nesse modo) e
+   derrubava a análise inteira na passada de reserva */
+function safeReset(det){try{if(det&&det.reset)det.reset()}catch(e){}}
 function getDetector(){
   if(!detectorPromise){
     detectorPromise=(async function(){
       if(!window.tf)await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js");
       if(!window.poseDetection)await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js");
       try{await withTimeout(tf.setBackend("webgl"),8000)}catch(e){/* segue no backend padrão */}
-      /* multipose: lê todas as pessoas do quadro e o rastreio trava
-         na principal, ignorando quem passa no fundo. Antes era uma
-         pessoa só por quadro e quem passava atrás roubava a
-         marcação no meio da série. Se o multipose não carregar neste
-         aparelho, volta para o de uma pessoa, com a mesma trava de
-         continuidade segurando os saltos */
+      /* detector principal: uma pessoa só, rápido, com recorte que
+         segue o aluno quadro a quadro. O multipose em 512 era o
+         gargalo (lento) e, pior, em vídeo de perto ele não enxergava
+         o aluno grande no quadro (cabeça encostando no topo, halter
+         cobrindo o quadril): devolvia só quem estava no fundo e o
+         rastreio travava na pessoa errada, como no búlgaro com
+         halteres grandes. O de uma pessoa lê esse mesmo quadro com
+         folga e várias vezes mais rápido. Quem passa no fundo não
+         rouba a marcação: se a leitura pular para outra pessoa num
+         trecho, a trava de continuidade separa esse trecho como
+         outra trilha e a análise fica na trilha principal.
+         minPoseScore baixo mantém o recorte seguindo o aluno nos
+         quadros em que a carga cobre o quadril, em vez de perder a
+         pessoa e recomeçar o recorte do zero */
+      DETECTOR_MULTI=false;
+      var det=await withTimeout(poseDetection.createDetector(
+        poseDetection.SupportedModels.MoveNet,{
+          modelType:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
+          enableTracking:false,enableSmoothing:false,
+          minPoseScore:0.1}),60000);
+      /* aquece o detector num quadro vazio: a primeira leitura de
+         verdade não paga a compilação dos shaders da GPU */
       try{
-        /* multiPoseMaxDimension: o padrão do detector é 256, imagem
-           pequena demais, ponto tremendo e trocando de lugar. 512
-           lê o corpo com bem mais precisão (em 384 o aluno de lado
-           ocupava poucos pixels de largura e o quadril colava na
-           barra). enableTracking liga o
-           rastreador do próprio detector: cada pessoa ganha um id
-           estável entre quadros, que o rastreio daqui usa como pista
-           de identidade junto da posição e do tamanho */
-        var cfg={modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
-          multiPoseMaxDimension:512,enableTracking:true};
-        if(poseDetection.TrackerType&&poseDetection.TrackerType.BoundingBox)
-          cfg.trackerType=poseDetection.TrackerType.BoundingBox;
-        var multi=await withTimeout(poseDetection.createDetector(
-          poseDetection.SupportedModels.MoveNet,cfg),60000);
-        DETECTOR_MULTI=true;
-        return multi;
-      }catch(e){
-        /* se a configuração com rastreio não abrir neste aparelho,
-           tenta o multipose simples antes de cair para uma pessoa */
-        try{
-          var multi2=await withTimeout(poseDetection.createDetector(
-            poseDetection.SupportedModels.MoveNet,{
-              modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
-              multiPoseMaxDimension:512}),60000);
-          DETECTOR_MULTI=true;
-          return multi2;
-        }catch(e2){/* segue para o de uma pessoa */}
-        DETECTOR_MULTI=false;
-        return withTimeout(poseDetection.createDetector(
-          poseDetection.SupportedModels.MoveNet,{
-            modelType:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING}),60000);
-      }
+        var wc=document.createElement("canvas");
+        wc.width=256;wc.height=256;
+        var wx=wc.getContext("2d");
+        wx.fillStyle="#888";wx.fillRect(0,0,256,256);
+        await withTimeout(det.estimatePoses(wc,
+          {maxPoses:1,flipHorizontal:false}),8000);
+        safeReset(det);
+      }catch(e){}
+      return det;
     })();
     detectorPromise.catch(function(){detectorPromise=null});
   }
   return detectorPromise;
 }
+var thunderDetectorPromise=null;
+function getThunderDetector(){
+  /* reserva precisa, só quando o rápido lê mal: corpo parcial,
+     máquina na frente e carga cobrindo o quadril leem bem melhor
+     no modelo maior. É mais lento, por isso não é o principal */
+  if(!thunderDetectorPromise){
+    thunderDetectorPromise=(async function(){
+      await getDetector();
+      return withTimeout(poseDetection.createDetector(
+        poseDetection.SupportedModels.MoveNet,
+        {modelType:poseDetection.movenet.modelType.SINGLEPOSE_THUNDER,
+         enableTracking:false,enableSmoothing:false,
+         minPoseScore:0.1}),60000);
+    })();
+    thunderDetectorPromise.catch(function(){thunderDetectorPromise=null});
+  }
+  return thunderDetectorPromise;
+}
+var multiDetectorPromise=null;
+function getMultiDetector(){
+  /* reserva, só quando o detector rápido lê mal (aluno longe e
+     pequeno no quadro, ou cobertura baixa): o multipose lê todas
+     as pessoas e a trava escolhe a principal. 384 em vez de 512:
+     é reserva, não pode custar o dobro do tempo da leitura */
+  if(!multiDetectorPromise){
+    multiDetectorPromise=(async function(){
+      await getDetector();
+      var cfg={modelType:poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING,
+        multiPoseMaxDimension:384,enableTracking:true,
+        enableSmoothing:false,minPoseScore:0.12};
+      if(poseDetection.TrackerType&&poseDetection.TrackerType.BoundingBox)
+        cfg.trackerType=poseDetection.TrackerType.BoundingBox;
+      return withTimeout(poseDetection.createDetector(
+        poseDetection.SupportedModels.MoveNet,cfg),60000);
+    })();
+    multiDetectorPromise.catch(function(){multiDetectorPromise=null});
+  }
+  return multiDetectorPromise;
+}
 var refineDetectorPromise=null;
 function getRefineDetector(){
-  /* segundo detector, de uma pessoa só e mais preciso, usado só
-     para recuperar os quadros em que o multipose perdeu o aluno:
-     ele lê um recorte apertado ao redor do corpo, então o aluno
-     ocupa o quadro inteiro da leitura em vez de uma faixa estreita */
+  /* segundo detector, de uma pessoa só, usado só para recuperar
+     os quadros em que a leitura caiu: ele lê um recorte apertado
+     ao redor do corpo, então o aluno ocupa o quadro inteiro da
+     leitura. Lightning, não thunder: no recorte apertado ele lê
+     igual e bem mais rápido, e o modelo é leve de baixar */
   if(!refineDetectorPromise){
     refineDetectorPromise=(async function(){
       await getDetector();
       return withTimeout(poseDetection.createDetector(
         poseDetection.SupportedModels.MoveNet,{
-          modelType:poseDetection.movenet.modelType.SINGLEPOSE_THUNDER,
-          enableTracking:false}),60000);
+          modelType:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
+          enableTracking:false,enableSmoothing:false,
+          minPoseScore:0.1}),60000);
     })();
     refineDetectorPromise.catch(function(){refineDetectorPromise=null});
   }
@@ -5065,18 +5193,23 @@ async function handleFile(file){
      sustentar a leitura correndo, volta para a busca quadro a quadro */
   var scan=document.createElement("canvas");
   var vw=vid.videoWidth||360,vh=vid.videoHeight||640;
-  /* fonte em até 960 no lado maior, com margem ao redor do quadro:
+  /* fonte em até 640 no lado maior, com margem ao redor do quadro:
      de pé no topo do stiff a cabeça encosta na borda de cima e o
      detector perdia a pessoa inteira bem na subida. Com a margem o
      corpo nunca encosta na borda da imagem lida, e as coordenadas
-     voltam descontando a margem */
-  var esc=Math.min(1,960/Math.max(vw,vh));
+     voltam descontando a margem. 640 basta: o detector reduz a
+     imagem por dentro de qualquer jeito, e quadro menor é desenho
+     e envio para a GPU bem mais rápidos, sem perder ponto */
+  var esc=Math.min(1,640/Math.max(vw,vh));
   var scanImgW=Math.max(64,Math.round(vw*esc));
   var scanImgH=Math.max(64,Math.round(vh*esc));
   var scanPad=Math.round(0.14*Math.max(scanImgW,scanImgH));
   scan.width=scanImgW+scanPad*2;
   scan.height=scanImgH+scanPad*2;
   var sctx=scan.getContext("2d",{willReadFrequently:true});
+  /* detector em uso nesta passada: o rápido de uma pessoa; o
+     multipose só entra se a primeira passada ler mal */
+  var curDetector=detector,curMulti=false;
   function estimateKp(){
     var fonte=vid,fw=vw,fh=vh,padX=0,padY=0;
     if(sctx&&vid.readyState>=2){
@@ -5084,10 +5217,8 @@ async function handleFile(file){
       sctx.drawImage(vid,scanPad,scanPad,scanImgW,scanImgH);
       fonte=scan;fw=scanImgW;fh=scanImgH;padX=scanPad;padY=scanPad;
     }
-    /* todas as pessoas do quadro: quem é a principal e quem só está
-       passando no fundo é decidido depois, pelo rastreio */
-    return detector.estimatePoses(fonte,{
-        maxPoses:DETECTOR_MULTI?4:1,flipHorizontal:false})
+    return curDetector.estimatePoses(fonte,{
+        maxPoses:curMulti?4:1,flipHorizontal:false})
       .then(function(poses){
         return (poses||[]).filter(function(p){return p&&p.keypoints})
           .map(function(p){
@@ -5102,8 +5233,8 @@ async function handleFile(file){
   var lastPctShown=-1;
   function analysisProgress(t){
     var pct=Math.min(100,Math.round(t/DUR*100));
-    setProgress(Math.min(1,t/DUR));
     if(pct!==lastPctShown){lastPctShown=pct;
+      setProgress(Math.min(1,t/DUR));
       setStatus("Analisando o vídeo… "+pct+"%. Durante a leitura o vídeo anda no ritmo do detector, quadro a quadro, para o acompanhamento não perder o movimento; depois ele volta ao 1× Normal, fluído.","");}
   }
   function captureByPlayback(){
@@ -5116,11 +5247,13 @@ async function handleFile(file){
          irregulares, o ponto saltava de leitura em leitura e a
          trava na pessoa principal se perdia no cruzamento. Agora a
          velocidade é ajustada pelo tempo real de cada leitura para
-         os quadros lidos ficarem a ~0,07 s um do outro no tempo do
-         vídeo: aparelho rápido lê acelerado, aparelho lento lê em
-         câmera lenta, mas ninguém perde quadro */
-      var rateMax=DUR>50?1.6:DUR>28?1.35:1.15;
-      var rateA=Math.min(1,rateMax),inferMs=60;
+         os quadros lidos ficarem a ~0,09 s um do outro no tempo do
+         vídeo (umas 11 leituras por segundo: rep, tempo e velocidade
+         saem iguais, com um terço a menos de inferências que a
+         leitura antiga): aparelho rápido lê acelerado, aparelho
+         lento lê em câmera lenta, mas ninguém perde quadro */
+      var rateMax=DUR>50?1.8:DUR>28?1.5:1.25;
+      var rateA=Math.min(1,rateMax),inferMs=40;
       function finish(val){
         if(done)return;done=true;
         clearInterval(watch);
@@ -5138,13 +5271,13 @@ async function handleFile(file){
         lastFrameAt=performance.now();
         var t=meta&&isFinite(meta.mediaTime)?meta.mediaTime:vid.currentTime;
         try{vid.requestVideoFrameCallback(onFrame)}catch(e){}
-        if(busy||t-lastT<0.05)return;
+        if(busy||t-lastT<0.08)return;
         busy=true;lastT=t;
         var t0=performance.now();
         estimateKp().then(function(poses){
           frames.push({t:t,poses:poses});busy=false;analysisProgress(t);
           inferMs=inferMs*0.7+(performance.now()-t0)*0.3;
-          var alvo=Math.max(0.25,Math.min(rateMax,70/Math.max(20,inferMs)));
+          var alvo=Math.max(0.25,Math.min(rateMax,90/Math.max(20,inferMs)));
           if(Math.abs(alvo-rateA)>0.08){
             rateA=alvo;
             try{vid.playbackRate=rateA}catch(e){}
@@ -5168,11 +5301,12 @@ async function handleFile(file){
       try{vid.requestVideoFrameCallback(onFrame)}catch(e){finish(null)}
     });
   }
-  async function captureBySeek(){
-    var step=Math.max(1/15,DUR/720);
+  async function captureBySeek(fromT){
+    var step=Math.max(1/10,DUR/420);
     var total=Math.max(1,Math.floor(DUR/step)),frames=[],errosSeguidos=0;
+    var i0=fromT?Math.max(0,Math.ceil(fromT/step)):0;
     vid.pause();
-    for(var i=0;i<=total;i++){
+    for(var i=i0;i<=total;i++){
       if(token!==analysisToken)return null;
       var t=Math.min(DUR-0.03,i*step);
       await seekTo(t);
@@ -5189,11 +5323,14 @@ async function handleFile(file){
     return frames;
   }
 
-  /* recuperação dos quadros perdidos: onde o multipose caiu (na
+  /* recuperação dos quadros perdidos: onde a leitura caiu (na
      subida, com a carga na frente do quadril), relê só aquele
-     quadro com o detector preciso, num recorte apertado ao redor
-     de onde o corpo estava. Sem isso o trecho virava interpolação
-     e os traços sumiam bem no topo do movimento */
+     quadro num recorte apertado ao redor de onde o corpo estava.
+     Sem isso o trecho virava interpolação e os traços sumiam bem
+     no topo do movimento. Teto curto e orçamento de tempo: cada
+     recuperação é uma busca no vídeo mais uma inferência, e era
+     aqui que a análise arrastava quando muita coisa caía; o que
+     passar do teto é estimado entre os quadros bons */
   async function recoverLostFrames(frames,token2){
     function coreConf(kp){
       if(!kp)return 0;
@@ -5217,7 +5354,7 @@ async function handleFile(file){
     });
     if(goodIdx.length<8||!badIdx.length)return 0;
     if(badIdx.length>frames.length*0.65)return 0;
-    var cap=110,sel=badIdx;
+    var cap=40,sel=badIdx;
     if(badIdx.length>cap){
       sel=[];
       for(var si=0;si<cap;si++)
@@ -5257,9 +5394,10 @@ async function handleFile(file){
       var h=Math.max(0.44,(box.y1-box.y0)*1.45);
       return{x0:cx-w/2,x1:cx+w/2,y0:cy-h/2,y1:cy+h/2};
     }
-    var recovered=0;
+    var recovered=0,recoverStart=performance.now();
     for(var bi=0;bi<sel.length;bi++){
       if(token2!==analysisToken)return recovered;
+      if(bi>0&&performance.now()-recoverStart>9000)break;
       var i=sel[bi],box=predictedBox(i);
       if(!box)continue;
       await seekTo(frames[i].t);
@@ -5276,6 +5414,9 @@ async function handleFile(file){
       catch(e){continue}
       var poses;
       try{
+        /* recorte novo a cada quadro: o detector não pode trazer
+           o recorte do quadro anterior para este */
+        safeReset(detector);
         poses=await withTimeout(detector.estimatePoses(crop,{
           maxPoses:1,flipHorizontal:false}),8000);
       }catch(e){continue}
@@ -5303,29 +5444,90 @@ async function handleFile(file){
     return recovered;
   }
   setProgress(0);
-  var frames=null;
-  if(vid.requestVideoFrameCallback&&DUR>=4){
-    frames=await captureByPlayback();
-    if(token!==analysisToken)return;
-    if(frames&&(frames.length<Math.max(24,DUR*2.5)||frames[frames.length-1].t<DUR-2))
-      frames=null; /* leitura correndo não rendeu: refaz buscando */
-  }
-  if(!frames){
+  var aspect=(vid.videoWidth&&vid.videoHeight)?
+    vid.videoWidth/vid.videoHeight:1;
+  async function captureAll(){
+    /* uma passada de leitura com o detector em uso. A leitura
+       correndo é aproveitada mesmo se o aparelho for lento e os
+       quadros ficarem mais espaçados: antes, quadro espaçado ou
+       fim faltando jogava a passada inteira fora e relia o vídeo
+       todo buscando quadro a quadro, o dobro do tempo. Agora só
+       o rabo que faltou é buscado, e a busca completa é só para
+       quando a leitura correndo não rendeu nada */
+    safeReset(curDetector);
+    lastPctShown=-1;
+    var fr=null;
+    if(vid.requestVideoFrameCallback&&DUR>=4){
+      fr=await captureByPlayback();
+      if(token!==analysisToken)return null;
+    }
+    if(fr&&fr.length>=24){
+      var lastT=fr[fr.length-1].t;
+      if(lastT>=DUR-1.5)return fr;
+      if(lastT>DUR*0.55){
+        setRate(1);
+        var tail=await captureBySeek(lastT+0.05);
+        if(token!==analysisToken)return null;
+        if(tail&&tail.length)return fr.concat(tail);
+        return fr;
+      }
+    }
     setRate(1);
-    frames=await captureBySeek();
-    if(token!==analysisToken)return;
+    safeReset(curDetector);
+    lastPctShown=-1;
+    return captureBySeek(0);
   }
+  var frames=await captureAll();
+  if(token!==analysisToken)return;
   if(!frames||frames.length<12){
     setProgress(null);showCancel(false);
     setStatus("O detector de movimento parou de responder neste aparelho e a análise foi interrompida. Feche e abra o app e envie o vídeo de novo; se repetir, tente um vídeo mais curto ou em MP4. O vídeo continua reproduzível no 1×.","err");
     failPanels();return;
   }
   frames.sort(function(a,b){return a.t-b.t});
-  var aspect=(vid.videoWidth&&vid.videoHeight)?
-    vid.videoWidth/vid.videoHeight:1;
   /* trava o rastreio na pessoa principal: quem passa no fundo vira
      outra trilha e sai da leitura, em vez de roubar a marcação */
   var tracked=trackSubject(frames,aspect);
+  /* leitura rápida fraca (cobertura baixa ou pessoa minúscula no
+     quadro, sinal de aluno longe ou de trava em quem está no
+     fundo): aí sim vale passada reserva, e fica a leitura melhor.
+     Primeiro o detector preciso de uma pessoa (corpo parcial e
+     máquina na frente leem bem melhor nele); o multipose, mais
+     lento, só entra se ainda ficar fraco ou a pessoa estiver
+     minúscula no quadro. No caso comum, de perto, nenhuma passada
+     reserva acontece e a análise é só a rápida */
+  function trackScore(info){
+    return info.coverage*(0.15+1.2*(info.medScale||0))*
+      (0.5+(info.medConf||0.5));
+  }
+  async function fallbackPass(getDet,multi,msg){
+    var det=await withTimeout(getDet(),45000);
+    if(token!==analysisToken)return false;
+    curDetector=det;curMulti=multi;
+    setStatus(msg,"");
+    var fr2=await captureAll();
+    if(token!==analysisToken)return false;
+    if(fr2&&fr2.length>=12){
+      fr2.sort(function(a,b){return a.t-b.t});
+      var tr2=trackSubject(fr2,aspect);
+      if(trackScore(tr2.info)>trackScore(tracked.info)){
+        frames=fr2;tracked=tr2;
+      }
+    }
+    return true;
+  }
+  if(tracked.info.coverage<55||(tracked.info.medScale||0)<0.07||
+     (tracked.info.medConf||1)<0.45){
+    try{
+      if(!await fallbackPass(getThunderDetector,false,
+        "A primeira leitura ficou fraca nesse vídeo, relendo com o detector mais preciso…"))return;
+      if(tracked.info.coverage<35||(tracked.info.medScale||0)<0.07){
+        if(!await fallbackPass(getMultiDetector,true,
+          "Ainda ficou fraca, relendo com o detector que enxerga todas as pessoas do quadro…"))return;
+      }
+    }catch(e){/* fica a melhor leitura até aqui */}
+    curDetector=detector;curMulti=false;
+  }
   frames=tracked.frames;TRACK_INFO=tracked.info;
   /* relê de perto os quadros em que o rastreio caiu (subida/topo)
      antes de qualquer interpolação: leitura de verdade primeiro */
@@ -5342,6 +5544,8 @@ async function handleFile(file){
      ponto pelo ombro e pelo joelho visíveis, marcado como
      estimado, em vez de a análise morrer ou medir a carga */
   repairOccludedHips(frames,aspect);
+  /* ponta do pé estimada para o tornozelo existir na leitura */
+  addToePoints(frames,aspect);
   /* o que nem a recuperação leu é preenchido entre os quadros bons,
      marcado como estimado: o traço acompanha o corpo tracejado em
      vez de sumir no meio da subida */
@@ -5550,8 +5754,19 @@ function detectJoints(primaryJoint,primaryChain){
     if(def.joint===primaryJoint)return;
     if(def.regiao!==pDef.regiao&&
        !(WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.indexOf(def.joint)>=0))return;
-    var sides=side==="L"?["L","R"]:["R","L"],best=null;
+    /* base afastada ou unilateral: articulação da perna sai da
+       MESMA perna da principal (a da frente). O outro lado mistura
+       joelho da frente no fundo com joelho de trás no topo e o
+       ângulo do quadril saía de uma perna que não existe */
+    var sides=((LEG_FOCUS||UNI_FOCUS)&&def.regiao==="perna")?[side]:
+      side==="L"?["L","R"]:["R","L"],best=null;
     sides.forEach(function(sd){
+      /* tornozelo com o pé no ar ou na plataforma que anda: a
+         ponta estimada não forma ângulo confiável, fica fora
+         (salvo se o padrão escrito pedir o tornozelo) */
+      if(def.joint==="tornozelo"&&!TOE_PLANTED[sd]&&
+         !(WRITTEN_PATTERN&&WRITTEN_PATTERN.joints.indexOf("tornozelo")>=0))
+        return;
       var ser=seriesFor(def[sd],false);
       if(!ser.angles)return;
       var ampls=ok.map(function(r){
@@ -5709,6 +5924,9 @@ function computeFromFrames(recalc){
           (WRITTEN_PATTERN&&WRITTEN_PATTERN.primary?
             (cand.joint===WRITTEN_PATTERN.primary?1.7:0.7):1)*
           legFocusFactor(cand.joint,chain,LEG_FOCUS)*
+          (cand.joint==="tornozelo"&&
+           !TOE_PLANTED[chain[1]%2===1?"L":"R"]&&
+           MOVEMENT_PATTERN!=="panturrilha"?0.25:1)*
           uniFactor(cand.joint,chain)*nearSideFactor(chain)*
           Math.sqrt(Math.max(0,ser.stats.coverage))*
           (0.35+0.65*(ser.stats.quality||0))*
