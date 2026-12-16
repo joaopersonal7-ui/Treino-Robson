@@ -3566,6 +3566,10 @@ function buildEffort(){
   }
   function faixa(v){
     if(v==null)return"-";
+    /* teto da leitura: acima de 5 a projeção linear exagera
+       (ex.: cravaria 21 a 22), então fica "mais de 5",
+       série longe da falha, sem número maior */
+    if(v>5)return"mais de 5";
     var lo=Math.max(0,Math.floor(v)),hi=Math.ceil(v);
     return lo===hi?String(lo):lo+" a "+hi;
   }
@@ -3581,25 +3585,29 @@ function buildEffort(){
     document.getElementById("rirD").innerHTML=rir==null?
       "A velocidade da "+concLbl().toLowerCase()+" praticamente não caiu ao longo da série, então não dá para projetar a falha por esse método, sinal de série longe do limite ou de intenção de velocidade variando entre reps.":
       concLbl()+" a <b>"+fmt(concVel(stop))+" °/s</b>, perda de <b>"+perdaStop+"%</b> vs. a rep mais rápida ("+
-      fmt(concVel(fastest))+" °/s na rep "+fastest.n+"). Nesse ritmo de queda ("+fmt(Math.abs(slope))+
-      " °/s por rep), sairiam mais <b>"+faixa(rir)+" rep(s)</b> antes do limiar de falha de "+failLoss+"%.";
+      fmt(concVel(fastest))+" °/s na rep "+fastest.n+"). "+
+      (rir>5?"A projeção passa de 5 rep(s) na reserva, então a leitura fica limitada a <b>RIR maior que 5: série longe da falha</b>, sem cravar um número maior, porque projetar a queda em linha reta exagera quando a velocidade cai pouco.":
+      "Nesse ritmo de queda ("+fmt(Math.abs(slope))+
+      " °/s por rep), sairiam mais <b>"+faixa(rir)+" rep(s)</b> antes do limiar de falha de "+failLoss+"%.");
     if(rir==null){
       document.getElementById("rpeV").textContent="-";
       document.getElementById("rpeD").textContent="Sem queda de velocidade mensurável, o esforço não é estimável por aqui.";
     }else{
-      /* esforço = 10 menos o RIR, mas a escala só vai de 0 a 10:
-         com mais de 10 reps na reserva a conta passaria de zero
-         (ex.: RIR 21 a 22 daria -12 a -11), então trava em
-         "abaixo de 1/10", série muito leve, nunca negativo */
+      /* esforço = 10 menos o RIR, na escala de 0 a 10, nunca
+         negativo. Com o RIR limitado a "mais de 5", o esforço
+         acompanha o mesmo teto: abaixo de 5/10, sem cravar
+         número menor a partir da projeção exagerada */
       var rpeHi=Math.max(0,Math.min(10,Math.round(10-Math.floor(rir)))),
           rpeLo=Math.max(0,Math.min(10,Math.round(10-Math.ceil(rir))));
       document.getElementById("rpeV").innerHTML=
-        (Math.floor(rir)>=10?"&lt; 1":rpeLo===rpeHi?rpeLo:rpeLo+" a "+rpeHi)+
+        (rir>5?"&lt; 5":rpeLo===rpeHi?rpeLo:rpeLo+" a "+rpeHi)+
         '<span style="font-size:20px">/10</span>';
       document.getElementById("rpeD").textContent=(stopN===rows.length?
         "Leitura do fim da série, pela perda de velocidade da "+concLbl().toLowerCase()+".":
-        "Se parasse na rep "+stopN+", ainda restaria fôlego para cerca de "+faixa(rir)+" rep(s) no mesmo padrão.")+
-        (rir>10?" Com mais de 10 repetições na reserva, o esforço fica abaixo de 1/10: a escala vai de 0 a 10, por isso não fica negativo. É série muito leve para esse limiar, longe da falha.":"");
+        "Se parasse na rep "+stopN+", ainda restaria fôlego para "+
+        (rir>5?"mais de 5 rep(s)":"cerca de "+faixa(rir)+" rep(s)")+
+        " no mesmo padrão.")+
+        (rir>5?" Com RIR maior que 5, o esforço fica abaixo de 5/10: série longe da falha para esse limiar.":"");
     }
     document.getElementById("effortTable").innerHTML=
       "<tr><th>Rep</th><th>"+concLbl()+" (°/s)</th><th>Perda vs. mais rápida</th><th class='losscol'></th><th>RIR estimado após</th></tr>"+
@@ -3615,7 +3623,7 @@ function buildEffort(){
       "<li><b>Leitura da série:</b> a perda de velocidade da "+concLbl().toLowerCase()+" chegou a <b>"+perdaDe(ult)+"%</b> na rep "+ult.n+
       (perdaDe(ult)>=failLoss?", no limiar de falha definido ou acima dele.":
        perdaDe(ult)>=failLoss-10?", faixa de esforço alto, perto do limite de "+failLoss+"%.":", ainda com margem de velocidade até o limiar de "+failLoss+"%.")+"</li>"+
-      "<li><b>Transparência:</b> referência = rep "+fastest.n+" ("+fmt(concVel(fastest))+" °/s); queda média = "+fmt(Math.abs(slope))+" °/s por rep; limiar de falha ajustável acima. Mude o limiar e a estimativa muda junto, é faixa provável, não medição.</li>";
+      "<li><b>Transparência:</b> referência = rep "+fastest.n+" ("+fmt(concVel(fastest))+" °/s); queda média = "+fmt(Math.abs(slope))+" °/s por rep; limiar de falha ajustável acima. Mude o limiar e a estimativa muda junto, é faixa provável, não medição. RIR acima de 5 aparece como mais de 5, série longe da falha, sem cravar número maior.</li>";
   }
   document.getElementById("bioFast").textContent="rep "+fastest.n+", a "+fmt(concVel(fastest))+" °/s";
   stopEl.oninput=render;failEl.oninput=function(){render();buildBio();buildContextSummary()};
@@ -3862,7 +3870,8 @@ function effortEstimate(){
 }
 function rirFaixa(v){
   if(v==null)return"-";
-  if(v>=6.5)return"6 ou mais";
+  /* mesmo teto do cartão de esforço: acima de 5, só "mais de 5" */
+  if(v>5)return"mais de 5";
   var lo=Math.max(0,Math.floor(v)),hi=Math.ceil(v);
   return lo===hi?String(lo):lo+" a "+hi;
 }
@@ -3978,7 +3987,9 @@ function contextSummaryData(){
   if(ok.length<3)
     mais.push("Com <b>"+ok.length+" rep(s) completa(s)</b> não dá para estimar o RIR pela perda de velocidade: precisa de pelo menos 3. Filme a série inteira para essa leitura sair.");
   else if(est.rir!=null&&est.rir>=3)
-    mais.push("<b>Daria, com margem:</b> RIR estimado de <b>"+rirFaixa(est.rir)+" rep(s)</b> no fim da série. A perda de velocidade foi de <b>"+
+    mais.push("<b>Daria, com margem:</b> RIR estimado de <b>"+rirFaixa(est.rir)+" rep(s)</b> no fim da série."+
+      (est.rir>5?" Série longe da falha: acima de 5 a leitura fica limitada, sem cravar um número maior.":"")+
+      " A perda de velocidade foi de <b>"+
       est.perda+"%</b>, ainda longe do limiar de falha de <b>"+est.failLoss+"%</b>."+
       (padraoFimOk?" E o padrão aguentou: nota média de <b>"+mediaFim+"/100</b> nas últimas reps, sem a amplitude desmontar. Dá para buscar mais reps ou um pouco mais de carga na próxima série, mantendo esse padrão."
                  :" A margem de velocidade existe, mas o padrão já caiu no fim: ir mais só vale mantendo amplitude e sem compensação, senão as reps extras reforçam o erro."));
