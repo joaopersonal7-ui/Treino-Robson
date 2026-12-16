@@ -3587,11 +3587,19 @@ function buildEffort(){
       document.getElementById("rpeV").textContent="-";
       document.getElementById("rpeD").textContent="Sem queda de velocidade mensurável, o esforço não é estimável por aqui.";
     }else{
-      var rpeHi=Math.min(10,Math.round(10-Math.floor(rir))),rpeLo=Math.min(10,Math.round(10-Math.ceil(rir)));
-      document.getElementById("rpeV").innerHTML=(rpeLo===rpeHi?rpeLo:rpeLo+" a "+rpeHi)+'<span style="font-size:20px">/10</span>';
-      document.getElementById("rpeD").textContent=stopN===rows.length?
+      /* esforço = 10 menos o RIR, mas a escala só vai de 0 a 10:
+         com mais de 10 reps na reserva a conta passaria de zero
+         (ex.: RIR 21 a 22 daria -12 a -11), então trava em
+         "abaixo de 1/10", série muito leve, nunca negativo */
+      var rpeHi=Math.max(0,Math.min(10,Math.round(10-Math.floor(rir)))),
+          rpeLo=Math.max(0,Math.min(10,Math.round(10-Math.ceil(rir))));
+      document.getElementById("rpeV").innerHTML=
+        (Math.floor(rir)>=10?"&lt; 1":rpeLo===rpeHi?rpeLo:rpeLo+" a "+rpeHi)+
+        '<span style="font-size:20px">/10</span>';
+      document.getElementById("rpeD").textContent=(stopN===rows.length?
         "Leitura do fim da série, pela perda de velocidade da "+concLbl().toLowerCase()+".":
-        "Se parasse na rep "+stopN+", ainda restaria fôlego para cerca de "+faixa(rir)+" rep(s) no mesmo padrão.";
+        "Se parasse na rep "+stopN+", ainda restaria fôlego para cerca de "+faixa(rir)+" rep(s) no mesmo padrão.")+
+        (rir>10?" Com mais de 10 repetições na reserva, o esforço fica abaixo de 1/10: a escala vai de 0 a 10, por isso não fica negativo. É série muito leve para esse limiar, longe da falha.":"");
     }
     document.getElementById("effortTable").innerHTML=
       "<tr><th>Rep</th><th>"+concLbl()+" (°/s)</th><th>Perda vs. mais rápida</th><th class='losscol'></th><th>RIR estimado após</th></tr>"+
